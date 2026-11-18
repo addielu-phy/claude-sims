@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>例題 5：金屬球殼上的感應電荷與靜電屏蔽｜12-2 電場（Claude 版）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%2210%22 cy=%228%22 r=%225.2%22 fill=%22none%22 stroke=%22%238d96a3%22 stroke-width=%222.2%22/%3E%3Ccircle cx=%222.5%22 cy=%228%22 r=%222.2%22 fill=%22%232c5fc8%22/%3E%3C/svg%3E">
+<meta name="description" content="高中物理 12-2 電場 例題 5：不帶電金屬球殼旁放一點電荷，感應電荷在球心產生的電場。互動模擬：感應電荷分布、電力線垂直導體表面、球殼內部電場為零（靜電屏蔽）。附三題類題（含 113 分科）。Claude 版。">
+<style>:root{
+  --bg:#f5f2ea; --card:#fffdf8; --ink:#1d2632; --muted:#5b6674; --line:#e2dccd; --soft:#f0ebdf;
+  --accent:#23497a; --accent-soft:#e3ebf6;
+  --pos:#cf3b35; --neg:#2c5fc8; --E1:#e0662a; --E2:#2f8f6b; --E:#7a3db8; --Eext:#2c5fc8; --Eind:#cf3b35;
+  --fl:#9aa1aa; --metal:#c9ced6; --metal-d:#8d96a3;
+  --ok:#1c7a4c; --crit:#b5222b; --warn:#a86400;
+  --r:14px;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;
+  --serif:"Times New Roman","Noto Serif TC",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+i.v,.v{font-family:var(--serif);font-style:italic;font-size:1.07em}
+.rm{font-family:var(--serif);font-style:normal}
+sub,sup{font-size:.72em;line-height:0}
+.wrap{max-width:1320px;margin:0 auto;padding:0 18px}
+header.top{padding:24px 0 6px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#1d2632;color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;letter-spacing:.06em;font-weight:600}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:#e8a33b}
+.crumbs{font-size:13.5px;color:var(--muted);margin-left:10px}
+.crumbs a{color:var(--muted)}
+h1{font-size:clamp(23px,3.2vw,34px);line-height:1.28;margin:12px 0 4px;letter-spacing:.01em}
+.sub{color:var(--muted);margin:0;font-size:15px}
+nav.exnav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+nav.exnav a{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 13px;font-size:14px;text-decoration:none;color:var(--muted)}
+nav.exnav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+nav.exnav a:hover{border-color:#c7bda6}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 0 rgba(0,0,0,.03)}
+/* ---------- page layout ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-areas:"prob sim" "pan sim" "rel sim";gap:16px;align-items:start;margin-top:14px}
+.layout>.problem{grid-area:prob}
+.layout>.lab{grid-area:sim}
+.layout>.panels{grid-area:pan}
+.layout>.related{grid-area:rel}
+@media (min-width:1101px) and (min-height:780px){.layout>.lab{position:sticky;top:10px}}
+@media (max-width:1100px){.layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"prob" "sim" "pan" "rel"}}
+.layout>*{min-width:0}
+.panel,.problem,.related .card{overflow-wrap:anywhere}
+
+/* ---------- problem ---------- */
+.problem{padding:16px 20px 18px}
+.problem h2,.related h2{font-size:16px;margin:0 0 6px;color:var(--accent);letter-spacing:.05em;display:flex;align-items:center;gap:8px}
+.problem h2 .src,.related h2 .src{font-weight:400;color:var(--muted);font-size:12.5px;letter-spacing:0}
+.qtext{margin:4px 0}
+.sq{margin:10px 0 4px}
+.sq>.lead{font-weight:600}
+figure.fig{margin:10px auto 6px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{font-size:12.5px;color:var(--muted)}
+.choices{display:flex;flex-wrap:wrap;gap:6px 8px;margin:8px 0 2px}
+.choices .opt{border:1px solid var(--line);background:#fff;border-radius:10px;padding:5px 12px;font:inherit;font-size:15px;cursor:pointer;color:var(--ink);text-align:left;line-height:1.5}
+.choices .opt:hover{border-color:#b9ae95}
+.choices .opt.right{border-color:var(--ok);background:#eaf6ef;box-shadow:inset 0 0 0 1px var(--ok)}
+.choices .opt.wrong{border-color:var(--crit);background:#fff1f0}
+.fb{min-height:1.4em;margin:4px 0 0;font-size:14.5px}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--crit)}
+.note{font-size:13px;color:var(--muted);margin:6px 0 0}
+.reveal-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rbtn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--accent);background:#fff;color:var(--accent);border-radius:11px;padding:8px 16px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.rbtn:hover{background:var(--accent-soft)}
+.rbtn[aria-expanded="true"]{background:var(--accent);color:#fff}
+.rbtn .chev{display:inline-block;transition:transform .15s}
+.rbtn[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.rbtn small{font-weight:400;opacity:.8;font-size:12.5px}
+
+/* inline answer selects */
+.fillq{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin:8px 0}
+.fillq select{font:inherit;font-size:15px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:#fff;max-width:100%}
+.fillq select.right{border-color:var(--ok);background:#eaf6ef}
+.fillq select.wrong{border-color:var(--crit);background:#fff1f0}
+
+/* ---------- panels ---------- */
+.panels{display:flex;flex-direction:column;gap:14px}
+.panel{padding:16px 20px 18px}
+.panel[hidden]{display:none}
+.panel>h3{margin:0 0 8px;font-size:18px;color:var(--accent);display:flex;align-items:center;gap:8px}
+.panel h4{font-size:16px;margin:16px 0 6px;color:var(--ink)}
+.panel p{margin:6px 0}
+ol.hints{list-style:none;padding:0;margin:6px 0;counter-reset:h}
+ol.hints>li{counter-increment:h;position:relative;padding:9px 12px 9px 66px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
+ol.hints>li::before{content:"提示 " counter(h);position:absolute;left:10px;top:10px;font-size:12.5px;font-weight:700;color:#fff;background:var(--warn);border-radius:6px;padding:0 6px}
+ol.hints>li[hidden]{display:none}
+.hint-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.think{color:var(--muted);font-size:14.5px}
+ol.steps{list-style:none;padding:0;margin:8px 0;counter-reset:st}
+ol.steps>li{counter-increment:st;position:relative;padding:10px 12px 10px 70px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
+ol.steps>li::before{content:"步驟 " counter(st);position:absolute;left:10px;top:11px;font-size:12.5px;font-weight:700;color:#fff;background:var(--accent);border-radius:6px;padding:0 6px}
+.eq{display:block;text-align:center;margin:8px 0;font-family:var(--serif);font-size:18px;line-height:2.1;overflow-x:auto;white-space:nowrap}
+.eq .zh{font-family:var(--sans);font-size:15px}
+.ans{border:1.5px solid var(--ok);background:#eef8f2;border-radius:12px;padding:8px 14px;margin:10px 0;font-weight:600}
+.ans b{color:var(--ok)}
+.warnbox{border-left:5px solid var(--warn);background:#fff7ea;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:15px}
+.tipbox{border-left:5px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:8px 12px;margin:10px 0;font-size:15px}
+table.tb{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+table.tb th,table.tb td{border:1px solid var(--line);padding:5px 8px;text-align:center}
+table.tb th{background:var(--soft);font-weight:600}
+details.more{margin:8px 0;border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px 12px}
+details.more>summary{cursor:pointer;color:var(--accent);font-weight:600}
+details.more[open]>summary{margin-bottom:4px}
+
+/* fractions & roots */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.25}
+.fr>span:first-child{border-bottom:1.2px solid currentColor;padding:0 .2em}
+.fr>span:last-child{padding:0 .2em}
+.sqrt{white-space:nowrap}
+.sqrt>.rad{border-top:1.2px solid currentColor;padding:0 .08em;margin-left:.02em}
+
+/* ---------- buttons ---------- */
+.btn{border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;padding:5px 12px;border-radius:9px;cursor:pointer;color:var(--ink);display:inline-flex;gap:6px;align-items:center;line-height:1.5}
+.btn:hover{border-color:#c9c0ab}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#1b3a63}
+.btn.sm{font-size:13px;padding:2px 10px}
+.btn.demo{border-color:#b9c8de;background:var(--accent-soft);color:var(--accent);font-size:13px;padding:2px 10px;font-weight:600}
+.btn.demo::before{content:"▶";font-size:10px}
+.btn:disabled{opacity:.5;cursor:default}
+
+/* ---------- lab ---------- */
+.lab{padding:12px 12px 14px}
+.lab-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 2px 8px}
+.lab-head h2{font-size:16px;margin:0;color:var(--accent);letter-spacing:.04em;flex:1;min-width:160px}
+.seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font:inherit;font-size:14px;padding:5px 11px;border-radius:8px;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.canvas-box{position:relative;border-radius:10px;overflow:hidden;background:#fbfaf6;border:1px solid var(--soft)}
+.canvas-box canvas{display:block;width:100%;touch-action:none}
+.canvas-box .hud{position:absolute;left:8px;top:8px;right:8px;pointer-events:none;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.hud .pill{background:rgba(255,255,255,.94);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:2px 10px;font-size:13.5px;font-weight:600;max-width:100%}
+.hud .pill.ok{border-left-color:var(--ok)} .hud .pill.warn{border-left-color:var(--warn)}
+.hud .hint{background:rgba(255,255,255,.85);border-radius:6px;padding:1px 8px;font-size:12.5px;color:var(--muted)}
+@media (max-width:620px){.canvas-box .hud{position:static;padding:6px 6px 8px;background:#fff;border-top:1px solid var(--soft)}.hud .pill{font-size:13px}}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 2px 0}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:10px 2px 0}
+@media (max-width:620px){.controls{grid-template-columns:1fr}}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted)}
+.ctl label b{color:var(--ink);font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%;accent-color:var(--accent);height:24px;margin:0}
+.ctl select{font:inherit;font-size:14px;padding:3px 6px;border-radius:8px;border:1px solid var(--line);background:#fff;width:100%}
+.toggles{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--muted)}
+.toggles label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.readout{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:10px 2px 0}
+.readout .rd{background:var(--soft);border-radius:9px;padding:4px 10px;font-size:13px;color:var(--muted);line-height:1.45}
+.readout .rd b{display:block;color:var(--ink);font-size:15.5px;font-variant-numeric:tabular-nums;font-family:var(--serif)}
+.readout .rd.hl{background:#efe7f8}
+.readout .rd.hl b{color:var(--E)}
+.graph-box{margin-top:10px;border:1px solid var(--soft);border-radius:10px;background:#fff;padding:4px}
+.graph-box canvas{display:block;width:100%}
+.legend{font-size:12.5px;color:var(--muted);line-height:1.5;margin:4px 4px 0;display:flex;flex-wrap:wrap;gap:2px 14px}
+.legend .sw{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:5px;vertical-align:3px}
+.legend .sw.dash{background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 9px)!important;height:2px}
+
+/* ---------- related ---------- */
+.related{display:flex;flex-direction:column;gap:14px}
+.related .card{padding:14px 20px 16px}
+.related .reveal-bar{margin-top:10px;padding-top:10px}
+.related .panel{padding:10px 0 0;border:0;background:transparent;box-shadow:none}
+
+footer{margin:34px 0 30px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:13.5px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media print{.lab,.reveal-bar,nav.exnav{display:none}.panel[hidden]{display:block!important}ol.hints>li[hidden]{display:block!important}}
+
+.optfigs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}
+.optfigs .opt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px}
+.optfigs svg{width:100%;max-width:170px;height:auto}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d2632"/></marker>
+</defs></svg>
+<div class="wrap">
+<header class="top">
+  <span class="badge"><span class="dot"></span>Claude 版</span><span class="crumbs"><a href="../../">claude-sims</a> › <a href="../">§12-2 電場與電力線</a> › 例題 5</span>
+  <h1>例題 5｜金屬球殼上的感應電荷</h1>
+  <p class="sub">感應電荷的分布很複雜，但不必算它——導體內部合電場為零，答案就出來了。</p>
+  <nav class="exnav" aria-label="例題切換">
+    <a href="../ex1/">例題 1 兩點電荷</a><a href="../ex2/">例題 2 帶電圓環</a><a href="../ex3/">例題 3 同心球與球殼</a><a href="../ex4/">例題 4 平行板加速</a><a href="./" aria-current="page">例題 5 感應電荷</a><a href="../">↩ 目錄</a>
+  </nav>
+</header>
+
+<main class="layout">
+<section class="problem card" id="problem">
+  <h2>例題 5</h2>
+  <p class="qtext">一不帶電之中空金屬球殼外徑為 <i class="v">R</i>，中心位於 <i class="v">O</i> 點。今在球殼外距球心距離為 <i class="v">d</i> 處放置一點電荷 −<i class="v">Q</i>（<i class="v">Q</i> &gt; 0），則金屬球上會產生感應電荷（如下圖所示）。所有感應電荷在球心 <i class="v">O</i> 點處產生之電場其量值及方向為：</p>
+  <figure class="fig">
+    <svg width="300" height="170" viewBox="0 0 300 170" role="img" aria-label="點電荷 −Q 在左，距球心 d；球殼半徑 R，直徑上有 A、O、B 三點">
+      <circle cx="190" cy="80" r="66" fill="none" stroke="#1d2632" stroke-width="1.4"/>
+      <circle cx="30" cy="80" r="6" fill="#e8913a" stroke="#a85a14"/>
+      <text x="16" y="66" font-size="13" font-family="Times New Roman">−<tspan font-style="italic">Q</tspan></text>
+      <path d="M36 80H190" stroke="#1d2632" stroke-dasharray="3 3"/>
+      <circle cx="157" cy="80" r="2.5" fill="#1d2632"/><circle cx="190" cy="80" r="2.5" fill="#1d2632"/><circle cx="223" cy="80" r="2.5" fill="#1d2632"/>
+      <text x="152" y="98" font-size="12" font-family="Times New Roman">A</text><text x="185" y="98" font-size="12" font-family="Times New Roman">O</text><text x="219" y="98" font-size="12" font-family="Times New Roman">B</text>
+      <path d="M190 80L221 22" stroke="#1d2632"/><text x="210" y="44" font-size="13" font-style="italic" font-family="Times New Roman">R</text>
+      <path d="M30 160H190" stroke="#1d2632"/><path d="M30 155v10M190 155v10" stroke="#1d2632"/>
+      <text x="104" y="155" font-size="13" font-style="italic" font-family="Times New Roman">d</text>
+    </svg>
+    <figcaption>依原題重繪</figcaption>
+  </figure>
+  <div class="choices" data-ans="C" data-fb="fb1" style="flex-direction:column;align-items:flex-start">
+    <button class="opt" data-k="A" data-why="感應電荷雖然在半徑 R 的球面上，但分布不均勻，不能當成「距離 R 的點電荷」。大小要看 −Q 在 O 的電場。">(A) <i class="v">kQ</i>/<i class="v">R</i>²，方向向右</button>
+    <button class="opt" data-k="B" data-why="大小與方向都不對：感應電荷的電場要和 −Q 的電場（向左）抵消。">(B) <i class="v">kQ</i>/<i class="v">R</i>²，方向向左</button>
+    <button class="opt" data-k="C" data-why="對！O 點合電場為 0，所以感應電荷的電場和 −Q 的電場（kQ/d²，向左）等大反向。">(C) <i class="v">kQ</i>/<i class="v">d</i>²，方向向右</button>
+    <button class="opt" data-k="D" data-why="kQ/d² 向左是 −Q 本身在 O 的電場。感應電荷的電場要把它抵消，所以方向相反。">(D) <i class="v">kQ</i>/<i class="v">d</i>²，方向向左</button>
+    <button class="opt" data-k="E" data-why="是 O 點的「合」電場為 0；題目問的是「感應電荷」單獨產生的電場。">(E) 0</button>
+  </div>
+  <p class="fb" id="fb1"></p>
+  <div class="reveal-bar">
+    <button class="rbtn" data-toggle="guide"><span class="chev">▸</span>引導提示 <small>一步一步想</small></button>
+    <button class="rbtn" data-toggle="sol"><span class="chev">▸</span>詳細解說</button>
+  </div>
+</section>
+
+<section class="lab card" id="lab" aria-label="互動模擬">
+  <div class="lab-head">
+    <h2>互動模擬：感應電荷與靜電屏蔽</h2>
+    <div class="seg" id="sgnSeg" role="group" aria-label="點電荷的正負">
+      <button data-v="-1" aria-pressed="true">−Q（例題）</button>
+      <button data-v="1" aria-pressed="false">+Q</button>
+    </div>
+  </div>
+  <div class="canvas-box"><canvas id="scene" aria-label="金屬球殼、外部點電荷、感應電荷與電力線；可拖曳點電荷與球內探測點"></canvas><div class="hud" id="hud"></div></div>
+  <div class="controls">
+    <div class="ctl"><label for="dd">點電荷到球心的距離 d <b id="ddv"></b></label><input type="range" id="dd" min="1.25" max="4" step="0.01" value="2.2"></div>
+    <div class="ctl" style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap">
+      <button class="btn primary" id="indBtn">▶ 感應過程（示意）</button>
+      <button class="btn" id="rstBtn">重設</button>
+    </div>
+    <div class="toggles">
+      <label><input type="checkbox" id="tLines" checked>電力線</label>
+      <label><input type="checkbox" id="tCharges" checked>感應電荷</label>
+      <label><input type="checkbox" id="tExt" checked>−Q 的電場 E<sub>外</sub></label>
+      <label><input type="checkbox" id="tInd" checked>感應電荷的電場 E<sub>感</sub></label>
+      <label><input type="checkbox" id="tAOB">同時看 A、O、B</label>
+    </div>
+  </div>
+  <div class="readout" id="readout" aria-live="polite"></div>
+  <div class="graph-box"><canvas id="graph" aria-label="感應電荷的電場沿直徑的大小"></canvas>
+    <div class="legend"><span><span class="sw" style="background:#cf3b35"></span>球內：感應電荷的電場大小 E<sub>感</sub> = kQ/(到 −Q 的距離)²</span><span style="color:#8a929c"><span class="sw dash" style="background:#8a929c"></span>kQ/R²（選項 A、B 的大小）</span></div>
+  </div>
+</section>
+
+<div class="panels">
+<section class="panel card guide" id="guide" hidden>
+  <h3>引導提示</h3>
+  <p class="think">一次打開一個提示，先自己想，再往下看。</p>
+  <ol class="hints">
+    <li>感應電荷在球面上分布得很不均勻，直接算很難。換個角度：金屬達到<b>靜電平衡</b>之後，金屬內部（以及中空的空腔裡）的<b>合電場</b>是多少？<br><button class="btn demo" data-demo="cancel">看 O 點的電場</button></li>
+    <li>合電場為 0。<i class="v">O</i> 點的合電場是誰和誰加起來的？</li>
+    <li><i class="v">E</i><sub>合</sub> = <i class="v">E</i><sub>−Q</sub> + <i class="v">E</i><sub>感應</sub> = 0，所以 <i class="v">E</i><sub>感應</sub> = −<i class="v">E</i><sub>−Q</sub>：大小相等、方向相反。那麼 −<i class="v">Q</i> 在 <i class="v">O</i> 點的電場有多大？方向呢？（負電荷的電場指向它自己。）</li>
+    <li>−<i class="v">Q</i> 在 <i class="v">O</i>：大小 <i class="v">kQ</i>/<i class="v">d</i>²，方向指向 −<i class="v">Q</i>（向左）。所以感應電荷的電場是……？<br><button class="btn demo" data-demo="induced">只看感應電荷的電場</button></li>
+    <li>檢查方向：近 −<i class="v">Q</i> 的左側感應出正電、右側感應出負電。左邊的正電荷在 <i class="v">O</i> 的電場朝哪？右邊的負電荷呢？兩者是否都和你的答案同向？<br><button class="btn demo" data-demo="charges">看感應電荷分布</button></li>
+  </ol>
+  <div class="hint-ctl">
+    <button class="btn primary next-hint">顯示第 1 個提示</button>
+    <button class="btn all-hints">全部顯示</button>
+    <button class="btn reset-hints">重來</button>
+  </div>
+</section>
+
+<section class="panel card" id="sol" hidden>
+  <h3>詳細解說</h3>
+  <ol class="steps">
+    <li><b>關鍵性質：</b>導體達到靜電平衡時，導體內部（包含中空球殼的空腔）各點的<b>合電場為 0</b>。否則自由電子會繼續移動，就不是平衡。<button class="btn demo" data-demo="cancel">看 O 點</button></li>
+    <li><b>拆成兩部分：</b><i class="v">O</i> 點的合電場 = −<i class="v">Q</i> 的電場 + 所有感應電荷的電場
+      <span class="eq"><i>E</i><sub>−Q</sub> + <i>E</i><sub>感應</sub> = 0　⇒　<i>E</i><sub>感應</sub> = −<i>E</i><sub>−Q</sub></span></li>
+    <li><b>算 −Q 在 O 的電場：</b>距離 <i class="v">d</i>，大小 <i class="v">kQ</i>/<i class="v">d</i>²；負電荷的電場指向自己 → <b>向左</b>。</li>
+    <li><b>所以感應電荷在 O 的電場：</b>大小 <span class="eq"><i>E</i><sub>感應</sub> = <span class="fr"><span><i>kQ</i></span><span><i>d</i><sup>2</sup></span></span>，方向<span class="zh">向右</span></span><button class="btn demo" data-demo="induced">看 E 感</button></li>
+  </ol>
+  <div class="ans">答案：<b>(C)</b>　<i class="v">kQ</i>/<i class="v">d</i>²，方向向右。</div>
+  <h4>方向的直觀檢查</h4>
+  <p>−<i class="v">Q</i> 把球殼裡的自由電子往右推，左半邊（靠近 −<i class="v">Q</i>）留下正電、右半邊聚集負電。左邊的正電荷在 <i class="v">O</i> 的電場指離它們 → 向右；右邊的負電荷在 <i class="v">O</i> 的電場指向它們 → 也向右。兩者同向，合起來向右 ✔ <button class="btn demo" data-demo="charges">看分布</button></p>
+  <h4>為什麼不是 kQ/R²？</h4>
+  <p>感應電荷雖然都在半徑 <i class="v">R</i> 的球面上，但正負各半、而且分布不均勻，總電量是 0（球殼原本不帶電）。它們的電場不能用一個 <i class="v">kQ</i>/<i class="v">R</i>² 的點電荷公式來算。真正決定答案的是「必須抵消 −<i class="v">Q</i> 的電場」，所以只跟 <i class="v">d</i> 有關。改變模擬中的 <i class="v">d</i>，看看讀值。<button class="btn demo" data-demo="near">把 −Q 移近</button></p>
+  <div class="tipbox">進階（課外）：模擬中的電力線用「影像電荷法」精確算出——球外的電場等於 −<i class="v">Q</i>、球內距球心 <i class="v">R</i>²/<i class="v">d</i> 處的 +<i class="v">QR</i>/<i class="v">d</i>、球心的 −<i class="v">QR</i>/<i class="v">d</i> 三者的合成。你可以看到電力線都<b>垂直</b>地進出球面，球內沒有任何電力線。</div>
+  <h4>常見錯誤</h4>
+  <div class="warnbox">
+    ① 選 (E)：0 是 <i class="v">O</i> 點的<b>合</b>電場；題目問的是感應電荷<b>單獨</b>產生的電場。<br>
+    ② 選 (D)：那是 −<i class="v">Q</i> 自己在 <i class="v">O</i> 的電場，方向剛好相反。<br>
+    ③ 選 (A)：把感應電荷當成集中在距離 <i class="v">R</i> 的點電荷。
+  </div>
+</section>
+</div>
+
+<div class="related">
+<section class="card">
+  <h2>類題 1</h2>
+  <p class="qtext">承例題，金屬球上所有感應電荷在 A、O、B 點造成的電場強度大小順序為？</p>
+  <div class="choices" data-ans="1" data-fb="fbr1">
+    <button class="opt" data-k="1" data-why="對！每一點 E感 = E−Q 的大小，離 −Q 越近越大：A 最近、B 最遠。">E<sub>A</sub> &gt; E<sub>O</sub> &gt; E<sub>B</sub></button>
+    <button class="opt" data-k="2" data-why="A 離 −Q 最近，−Q 在 A 的電場最強，感應電荷要抵消它，所以 E感 在 A 最大。">E<sub>B</sub> &gt; E<sub>O</sub> &gt; E<sub>A</sub></button>
+    <button class="opt" data-k="3" data-why="球殼內合電場為 0，但感應電荷「單獨」的電場不是 0，也不是處處相等。">E<sub>A</sub> = E<sub>O</sub> = E<sub>B</sub></button>
+  </div>
+  <p class="fb" id="fbr1"></p>
+  <div class="reveal-bar"><button class="rbtn" data-toggle="r1sol"><span class="chev">▸</span>類題 1 解說</button></div>
+  <div class="panel" id="r1sol" hidden>
+    <p>A、O、B 都在球殼的空腔內，合電場都是 0，所以每一點都滿足 <i class="v">E</i><sub>感</sub> = −<i class="v">E</i><sub>−Q</sub>，大小 = <i class="v">kQ</i>/(到 −<i class="v">Q</i> 的距離)²。</p>
+    <p>A 最靠近 −<i class="v">Q</i>、B 最遠 → <b><i class="v">E</i><sub>A</sub> &gt; <i class="v">E</i><sub>O</sub> &gt; <i class="v">E</i><sub>B</sub></b>（方向都向右）。</p>
+    <p><button class="btn demo" data-demo="aob">在模擬中同時看 A、O、B</button></p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>類題 2</h2>
+  <p class="qtext">設有一接地之金屬球殼，殼內以絕緣線繫一正電荷 +<i class="v">Q</i> 於球心。如將另一正電荷 +<i class="v">q</i> 由遠處移近球殼（如圖示），則下列哪些現象會發生？（多選）</p>
+  <figure class="fig">
+    <svg width="230" height="150" viewBox="0 0 230 150" role="img" aria-label="接地金屬球殼，中心以絕緣線懸掛 +Q，右方 +q 靠近">
+      <circle cx="80" cy="62" r="44" fill="none" stroke="#1d2632" stroke-width="2"/>
+      <path d="M80 18V58" stroke="#1d2632"/><circle cx="80" cy="62" r="4" fill="#1d2632"/>
+      <text x="68" y="82" font-size="13" font-family="Times New Roman">+<tspan font-style="italic">Q</tspan></text>
+      <path d="M80 106V126M66 126H94M71 131H89M76 136H84" stroke="#1d2632" stroke-width="1.4"/>
+      <circle cx="196" cy="44" r="6" fill="#cf3b35"/><text x="186" y="32" font-size="13" font-family="Times New Roman">+<tspan font-style="italic">q</tspan></text>
+      <path d="M186 46H146" stroke="#1d2632" marker-end="url(#ah)"/>
+    </svg>
+  </figure>
+  <div class="choices" data-ans="B,C" data-multi data-fb="fbr2" style="flex-direction:column;align-items:flex-start">
+    <button class="opt" data-k="A" data-why="球殼接地：靠近 +q 的一面會帶負電，但另一端的正電荷會流入大地，不會留在球殼外表面。">(A) 球殼鄰近 +q 之一面會帶負電，球殼另一端則會帶正電</button>
+    <button class="opt" data-k="B" data-why="對！靜電屏蔽：殼外的電荷影響不到殼內，+Q 受力仍為 0。">(B) 當 +q 移近時，電荷 +Q 仍靜止</button>
+    <button class="opt" data-k="C" data-why="對！球殼外表面感應出負電，和 +q 互相吸引。">(C) 球殼與 +q 之間會產生吸引力</button>
+    <button class="opt" data-k="D" data-why="靜電屏蔽：接地的金屬殼把內外隔開，殼內電場只由 +Q 和內表面的 −Q 決定。">(D) 球殼內部之電場因 +q 之移近而改變</button>
+    <button class="opt" data-k="E" data-why="+q 被吸引；要慢慢移近，外力必須「拉住」它（方向向外），位移向內，所以外力做負功。">(E) 將電荷 +q 移近球殼時須以外力對 +q 做正功</button>
+  </div>
+  <p class="fb" id="fbr2"></p>
+  <p class="note">多選題：每個選項可以分別點選核對。</p>
+  <div class="reveal-bar"><button class="rbtn" data-toggle="r2sol"><span class="chev">▸</span>類題 2 解說</button></div>
+  <div class="panel" id="r2sol" hidden>
+    <p><b>先想清楚電荷分布：</b>+<i class="v">Q</i> 在球心 → 球殼內表面感應 −<i class="v">Q</i>（均勻）。外表面本來會有 +<i class="v">Q</i>，但球殼接地，這些正電荷流入大地。+<i class="v">q</i> 靠近時，大地再送電子上來，外表面靠近 +<i class="v">q</i> 的一側帶<b>負電</b>。</p>
+    <table class="tb">
+      <tr><th>選項</th><th>判斷</th><th>理由</th></tr>
+      <tr><td>(A)</td><td>✘</td><td>接地後遠端不會留正電</td></tr>
+      <tr><td>(B)</td><td>✔</td><td>靜電屏蔽：殼內電場不受外部影響，+<i class="v">Q</i> 受力仍為 0</td></tr>
+      <tr><td>(C)</td><td>✔</td><td>外表面的負電吸引 +<i class="v">q</i></td></tr>
+      <tr><td>(D)</td><td>✘</td><td>殼內電場只由 +<i class="v">Q</i> 與內表面 −<i class="v">Q</i> 決定</td></tr>
+      <tr><td>(E)</td><td>✘</td><td>受吸引力，慢慢移近時外力向外、位移向內 → 負功</td></tr>
+    </table>
+    <div class="ans">答案：<b>(B)(C)</b></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>類題 3 <span class="src">113 分科</span></h2>
+  <p class="qtext">某科學博物館有一個令人印象深刻的實驗演示：將人安置在一個巨大的金屬籠內，即使外加於金屬籠的高電壓產生巨大火花，金屬籠內的人依然毫髮無傷。依據前述實驗結果，若將一導體球殼置於電場中，則下列電力線分布示意圖，何者正確？（各選項中實線代表不偏折的電力線，虛線代表垂直射入或穿出導體球殼表面的電力線）</p>
+  <div class="choices optfigs" data-ans="D" data-fb="fbr3">
+    <button class="opt" data-k="A" data-why="上下兩條電力線碰到球殼時並不垂直於表面；導體表面的電場一定垂直於表面。">(A)
+      <svg viewBox="0 0 150 90"><circle cx="75" cy="45" r="26" fill="#bbb"/><circle cx="75" cy="45" r="11" fill="#fff"/>
+      <g stroke="#1d2632" stroke-width="1.6" marker-end="url(#ah)"><path d="M6 27H50"/><path d="M6 45H47"/><path d="M6 63H50"/><path d="M100 27H144"/><path d="M103 45H144"/><path d="M100 63H144"/></g></svg></button>
+    <button class="opt" data-k="B" data-why="空腔內不會有電場：外電場被導體屏蔽了。">(B)
+      <svg viewBox="0 0 150 90"><circle cx="75" cy="45" r="26" fill="#bbb"/><circle cx="75" cy="45" r="11" fill="#fff"/>
+      <g stroke="#1d2632" stroke-width="1.6" marker-end="url(#ah)"><path d="M6 27H50"/><path d="M6 45H47"/><path d="M6 63H50"/><path d="M100 27H144"/><path d="M103 45H144"/><path d="M100 63H144"/><path d="M68 45H83"/></g></svg></button>
+    <button class="opt" data-k="C" data-why="電力線不會穿過導體：導體內部電場為 0。">(C)
+      <svg viewBox="0 0 150 90"><circle cx="75" cy="45" r="26" fill="#bbb"/><circle cx="75" cy="45" r="11" fill="#fff"/>
+      <g stroke="#1d2632" stroke-width="1.6" marker-end="url(#ah)"><path d="M6 27H144"/><path d="M6 45H144"/><path d="M6 63H144"/></g></svg></button>
+    <button class="opt" data-k="D" data-why="對！電力線垂直進出導體表面，導體與空腔內都沒有電場。">(D)
+      <svg viewBox="0 0 150 90"><circle cx="75" cy="45" r="26" fill="#bbb"/><circle cx="75" cy="45" r="11" fill="#fff"/>
+      <g fill="none" stroke="#1d2632" stroke-width="1.6" marker-end="url(#ah)"><path d="M6 45H47"/><path d="M103 45H144"/>
+      <path d="M6 18H34Q48 18 56.6 26.6" stroke-dasharray="4 3"/><path d="M93.4 26.6Q102 18 116 18H144" stroke-dasharray="4 3"/>
+      <path d="M6 72H34Q48 72 56.6 63.4" stroke-dasharray="4 3"/><path d="M93.4 63.4Q102 72 116 72H144" stroke-dasharray="4 3"/></g></svg></button>
+    <button class="opt" data-k="E" data-why="外面畫對了，但空腔內不應該有電力線。">(E)
+      <svg viewBox="0 0 150 90"><circle cx="75" cy="45" r="26" fill="#bbb"/><circle cx="75" cy="45" r="11" fill="#fff"/>
+      <g fill="none" stroke="#1d2632" stroke-width="1.6" marker-end="url(#ah)"><path d="M6 45H47"/><path d="M103 45H144"/>
+      <path d="M6 18H34Q48 18 56.6 26.6" stroke-dasharray="4 3"/><path d="M93.4 26.6Q102 18 116 18H144" stroke-dasharray="4 3"/>
+      <path d="M6 72H34Q48 72 56.6 63.4" stroke-dasharray="4 3"/><path d="M93.4 63.4Q102 72 116 72H144" stroke-dasharray="4 3"/>
+      <path d="M67 41H82" stroke-dasharray="3 2"/><path d="M67 49H82" stroke-dasharray="3 2"/></g></svg></button>
+  </div>
+  <p class="fb" id="fbr3"></p>
+  <p class="note">選項圖依原題重繪。</p>
+  <div class="reveal-bar"><button class="rbtn" data-toggle="r3sol"><span class="chev">▸</span>類題 3 解說</button></div>
+  <div class="panel" id="r3sol" hidden>
+    <p>金屬籠裡的人安然無恙，就是<b>靜電屏蔽</b>：導體在電場中達到靜電平衡後，</p>
+    <p>① 導體內部與空腔內的電場為 0 → 刪去 (B)、(C)、(E)。<br>② 導體表面是等電位面，電場（電力線）必須<b>垂直</b>於表面 → 刪去 (A)（上下兩條線碰到球殼時不垂直）。</p>
+    <div class="ans">答案：<b>(D)</b></div>
+    <p>在上面的模擬中也能看到同樣的現象：每一條電力線都垂直地進出球面，球殼內一條線也沒有。<button class="btn demo" data-demo="lines">看電力線</button></p>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <p>Claude 版｜屬於 <a href="../../">claude-sims 互動物理模擬總庫</a> › <a href="../">12-2 電場例題</a>。題目取自高雄中學物理講義第 12 章靜電學 §12-2（例題 5、類題 1–3；類題 3 為 113 學年度分科測驗物理考題），圖依原題重繪，答案依講義。解說與模擬由 Claude 製作；電力線以影像電荷法計算。物理核心稽核見 <a href="https://github.com/addielu-phy/claude-sims/tree/main/efield-12-2">VALIDATION.md</a>。MIT License。</p>
+</footer>
+</div>
+
+<script>/* 共用工具：畫布、箭頭、圖表、電力線追蹤、顯示/隱藏、選擇題核對 */
+var U = (function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var SANS = '"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif';
+  var SERIF = '"Times New Roman","Noto Serif TC",serif';
+
+  /* 畫布：寬度跟著容器，高度 = 寬 × aspect（可限制最小/最大高度） */
+  function makeCanvas(canvas, opts, draw) {
+    var st = { w: 0, h: 0, dpr: 1, ctx: canvas.getContext('2d') };
+    function resize() {
+      var w = Math.round(canvas.getBoundingClientRect().width) || 600;
+      var h = Math.round(Math.min(opts.maxH || 1e9, Math.max(opts.minH || 0, w * opts.aspect)));
+      var dpr = Math.min(2.5, window.devicePixelRatio || 1);
+      canvas.style.height = h + 'px';
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      st.w = w; st.h = h; st.dpr = dpr;
+      st.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (opts.onResize) opts.onResize(st);
+      draw();
+    }
+    st.resize = resize;
+    if (window.ResizeObserver) {
+      new ResizeObserver(function () {
+        if (Math.abs(Math.round(canvas.getBoundingClientRect().width) - st.w) > 0) resize();
+      }).observe(canvas);
+    } else window.addEventListener('resize', resize);
+    resize();
+    return st;
+  }
+
+  function arrow(ctx, x0, y0, x1, y1, color, w, o) {
+    o = o || {};
+    var dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy);
+    if (L < 0.8) return;
+    w = w || 2;
+    var head = Math.min(o.head || (5 + w * 2.6), L * 0.7);
+    var ux = dx / L, uy = dy / L;
+    ctx.save();
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round';
+    if (o.dash) ctx.setLineDash(o.dash);
+    if (o.alpha != null) ctx.globalAlpha = o.alpha;
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1 - ux * head * 0.85, y1 - uy * head * 0.85); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(x1, y1);
+    ctx.lineTo(x1 - ux * head - uy * head * 0.42, y1 - uy * head + ux * head * 0.42);
+    ctx.lineTo(x1 - ux * head + uy * head * 0.42, y1 - uy * head - ux * head * 0.42);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  function text(ctx, s, x, y, o) {
+    o = o || {};
+    var font = (o.italic ? 'italic ' : '') + (o.bold ? '700 ' : '') + (o.size || 14) + 'px ' + (o.serif ? SERIF : SANS);
+    ctx.save();
+    ctx.font = font;
+    ctx.textAlign = o.align || 'left'; ctx.textBaseline = o.base || 'middle';
+    if (o.halo !== false) {
+      ctx.lineWidth = o.haloW || 4; ctx.strokeStyle = o.haloColor || 'rgba(251,250,246,.92)'; ctx.lineJoin = 'round';
+      ctx.strokeText(s, x, y);
+    }
+    ctx.fillStyle = o.color || '#1d2632';
+    ctx.fillText(s, x, y);
+    ctx.restore();
+  }
+
+  function charge(ctx, x, y, q, r, o) {
+    o = o || {};
+    var pos = q > 0;
+    var c1 = pos ? '#f07b72' : '#6f9be8', c2 = pos ? '#cf3b35' : '#2c5fc8';
+    ctx.save();
+    if (o.alpha != null) ctx.globalAlpha = o.alpha;
+    var g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
+    g.addColorStop(0, c1); g.addColorStop(1, c2);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(1.6, r * 0.18); ctx.lineCap = 'round';
+    var s = r * 0.5;
+    ctx.beginPath(); ctx.moveTo(x - s, y); ctx.lineTo(x + s, y);
+    if (pos) { ctx.moveTo(x, y - s); ctx.lineTo(x, y + s); }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /* 小的 + / − 記號（感應電荷） */
+  function sign(ctx, x, y, pos, s, color) {
+    ctx.save();
+    ctx.strokeStyle = color || (pos ? '#cf3b35' : '#2c5fc8'); ctx.lineWidth = Math.max(1.4, s * 0.32); ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x - s, y); ctx.lineTo(x + s, y);
+    if (pos) { ctx.moveTo(x, y - s); ctx.lineTo(x, y + s); }
+    ctx.stroke(); ctx.restore();
+  }
+
+  var SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻' };
+  function fixed(v, d) {
+    if (!isFinite(v)) return '—';
+    var s = v.toFixed(d == null ? 3 : d);
+    if (/^-0(\.0*)?$/.test(s)) s = s.slice(1);
+    return s.replace('-', '−');
+  }
+  function sci(v, sig) {
+    if (!isFinite(v)) return '—';
+    if (v === 0) return '0';
+    sig = sig || 3;
+    var e = Math.floor(Math.log10(Math.abs(v)));
+    var m = v / Math.pow(10, e);
+    var ms = m.toFixed(sig - 1);
+    if (Math.abs(parseFloat(ms)) >= 10) { e += 1; ms = (v / Math.pow(10, e)).toFixed(sig - 1); }
+    if (e === 0) return ms.replace('-', '−');
+    return ms.replace('-', '−') + ' × 10' + String(e).split('').map(function (c) { return SUP[c]; }).join('');
+  }
+  function num(v, sig) { // 自動：太大太小用科學記號
+    var a = Math.abs(v);
+    if (a !== 0 && (a >= 1e4 || a < 1e-2)) return sci(v, sig || 3);
+    return fixed(v, sig == null ? 3 : sig);
+  }
+
+  function niceStep(range, n) {
+    var raw = range / (n || 5), p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
+    return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p;
+  }
+
+  /* 折線圖 */
+  function plot(ctx, W, H, o) {
+    var pad = o.pad || { l: 46, r: 12, t: 14, b: 34 };
+    var x0 = pad.l, x1 = W - pad.r, y0 = pad.t, y1 = H - pad.b;
+    var X = function (x) { return x0 + (x - o.xmin) / (o.xmax - o.xmin) * (x1 - x0); };
+    var Y = function (y) { return y1 - (y - o.ymin) / (o.ymax - o.ymin) * (y1 - y0); };
+    var Xi = function (px) { return o.xmin + (px - x0) / (x1 - x0) * (o.xmax - o.xmin); };
+    ctx.save();
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+    (o.shade || []).forEach(function (s) {
+      ctx.fillStyle = s.color; ctx.fillRect(X(Math.max(s.x0, o.xmin)), y0, X(Math.min(s.x1, o.xmax)) - X(Math.max(s.x0, o.xmin)), y1 - y0);
+      if (s.label) text(ctx, s.label, (X(Math.max(s.x0, o.xmin)) + X(Math.min(s.x1, o.xmax))) / 2, y0 + 9, { size: 11, align: 'center', color: '#6b7380', halo: false });
+    });
+    // 格線與刻度
+    var xs = o.xstep || niceStep(o.xmax - o.xmin, 6), ys = o.ystep || niceStep(o.ymax - o.ymin, 4);
+    ctx.lineWidth = 1; ctx.strokeStyle = '#eee8dc';
+    ctx.font = '11.5px ' + SANS; ctx.fillStyle = '#6b7380';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    for (var xv = Math.ceil(o.xmin / xs - 1e-9) * xs; xv <= o.xmax + 1e-9; xv += xs) {
+      ctx.beginPath(); ctx.moveTo(X(xv), y0); ctx.lineTo(X(xv), y1); ctx.stroke();
+      ctx.fillText(o.xfmt ? o.xfmt(xv) : fixed(xv, xs < 1 ? (xs < 0.1 ? 2 : 1) : 0), X(xv), y1 + 4);
+    }
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    for (var yv = Math.ceil(o.ymin / ys - 1e-9) * ys; yv <= o.ymax + 1e-9; yv += ys) {
+      ctx.beginPath(); ctx.moveTo(x0, Y(yv)); ctx.lineTo(x1, Y(yv)); ctx.stroke();
+      ctx.fillText(o.yfmt ? o.yfmt(yv) : fixed(yv, ys < 1 ? (ys < 0.1 ? 2 : 1) : 0), x0 - 5, Y(yv));
+    }
+    ctx.strokeStyle = '#8a929c'; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0, y1); ctx.lineTo(x1, y1); ctx.stroke();
+    if (o.ymin < 0 && o.ymax > 0) { ctx.beginPath(); ctx.moveTo(x0, Y(0)); ctx.lineTo(x1, Y(0)); ctx.stroke(); }
+    if (o.xlabel) text(ctx, o.xlabel, x1, y1 + 24, { size: 12, align: 'right', color: '#5b6674', halo: false });
+    if (o.ylabel) text(ctx, o.ylabel, x0 + 4, y0 + 2, { size: 12, align: 'left', color: '#5b6674', base: 'top' });
+    (o.vlines || []).forEach(function (v) {
+      if (v.x < o.xmin || v.x > o.xmax) return;
+      ctx.strokeStyle = v.color || '#9aa1aa'; ctx.lineWidth = v.w || 1; ctx.setLineDash(v.dash || [4, 4]);
+      ctx.beginPath(); ctx.moveTo(X(v.x), y0); ctx.lineTo(X(v.x), y1); ctx.stroke(); ctx.setLineDash([]);
+      if (v.label) text(ctx, v.label, X(v.x) + 4, y0 + 10, { size: 11.5, color: v.color || '#5b6674' });
+    });
+    ctx.beginPath(); ctx.rect(x0, y0 - 2, x1 - x0, y1 - y0 + 4); ctx.clip();
+    (o.curves || []).forEach(function (c) {
+      ctx.strokeStyle = c.color; ctx.lineWidth = c.w || 2; ctx.setLineDash(c.dash || []);
+      ctx.beginPath();
+      var n = c.n || 400, pen = false, xa = c.x0 != null ? Math.max(c.x0, o.xmin) : o.xmin, xb = c.x1 != null ? Math.min(c.x1, o.xmax) : o.xmax;
+      for (var i = 0; i <= n; i++) {
+        var xv = xa + (xb - xa) * i / n, yv = c.f(xv);
+        if (!isFinite(yv)) { pen = false; continue; }
+        yv = Math.max(o.ymin - (o.ymax - o.ymin), Math.min(o.ymax + (o.ymax - o.ymin), yv));
+        if (pen) ctx.lineTo(X(xv), Y(yv)); else { ctx.moveTo(X(xv), Y(yv)); pen = true; }
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    });
+    (o.segs || []).forEach(function (s) {
+      ctx.strokeStyle = s.color; ctx.lineWidth = s.w || 2; ctx.setLineDash(s.dash || []);
+      ctx.beginPath(); s.pts.forEach(function (p, i) { if (i) ctx.lineTo(X(p[0]), Y(p[1])); else ctx.moveTo(X(p[0]), Y(p[1])); }); ctx.stroke(); ctx.setLineDash([]);
+    });
+    ctx.restore();
+    (o.marks || []).forEach(function (m) {
+      if (m.x < o.xmin || m.x > o.xmax || !isFinite(m.y)) return;
+      var yy = Math.max(y0, Math.min(y1, Y(m.y)));
+      if (m.guide) {
+        ctx.save(); ctx.strokeStyle = m.color; ctx.globalAlpha = 0.45; ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(X(m.x), y1); ctx.lineTo(X(m.x), yy); ctx.lineTo(x0, yy); ctx.stroke(); ctx.restore();
+      }
+      ctx.fillStyle = m.fill || m.color; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(X(m.x), yy, m.r || 5, 0, 7); ctx.fill(); ctx.stroke();
+      if (m.label) text(ctx, m.label, X(m.x) + (m.dx || 8), yy + (m.dy || -10), { size: 12, color: m.color, bold: true, align: m.align || 'left' });
+    });
+    return { X: X, Y: Y, Xi: Xi, x0: x0, x1: x1, y0: y0, y1: y1 };
+  }
+
+  /* 電力線追蹤：E(x,y) 回傳 [Ex,Ey]；sgn=+1 順著電場，−1 逆著電場；stop(x,y) 回傳結束原因 */
+  function trace(E, x, y, sgn, o) {
+    var pts = [[x, y]], h = o.h || 0.02, max = o.max || 1500;
+    function dir(px, py) {
+      var e = E(px, py), m = Math.hypot(e[0], e[1]);
+      if (!(m > 1e-14)) return null;
+      return [sgn * e[0] / m, sgn * e[1] / m];
+    }
+    for (var i = 0; i < max; i++) {
+      var d1 = dir(x, y); if (!d1) return { pts: pts, end: 'null' };
+      var d2 = dir(x + 0.5 * h * d1[0], y + 0.5 * h * d1[1]); if (!d2) return { pts: pts, end: 'null' };
+      x += h * d2[0]; y += h * d2[1];
+      pts.push([x, y]);
+      var s = o.stop(x, y, pts.length);
+      if (s) return { pts: pts, end: s };
+    }
+    return { pts: pts, end: 'max' };
+  }
+
+  /* 畫一條電力線（已轉成螢幕座標的點），中段加箭頭 */
+  function drawLine(ctx, sp, color, w, arrows) {
+    if (sp.length < 2) return;
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = w || 1.2; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(sp[0][0], sp[0][1]);
+    for (var i = 1; i < sp.length; i++) ctx.lineTo(sp[i][0], sp[i][1]);
+    ctx.stroke();
+    // 依弧長放箭頭
+    var len = 0, seg = [];
+    for (i = 1; i < sp.length; i++) { var l = Math.hypot(sp[i][0] - sp[i - 1][0], sp[i][1] - sp[i - 1][1]); seg.push(l); len += l; }
+    var marks = arrows || [0.5];
+    ctx.fillStyle = color;
+    marks.forEach(function (fr) {
+      var target = len * fr, acc = 0;
+      for (var j = 1; j < sp.length; j++) {
+        if (acc + seg[j - 1] >= target) {
+          var t = (target - acc) / (seg[j - 1] || 1);
+          var px = sp[j - 1][0] + t * (sp[j][0] - sp[j - 1][0]), py = sp[j - 1][1] + t * (sp[j][1] - sp[j - 1][1]);
+          var dx = sp[j][0] - sp[j - 1][0], dy = sp[j][1] - sp[j - 1][1], m = Math.hypot(dx, dy) || 1;
+          dx /= m; dy /= m; var s = 5.5;
+          ctx.beginPath(); ctx.moveTo(px + dx * s, py + dy * s);
+          ctx.lineTo(px - dx * s - dy * s * 0.6, py - dy * s + dx * s * 0.6);
+          ctx.lineTo(px - dx * s + dy * s * 0.6, py - dy * s - dx * s * 0.6);
+          ctx.closePath(); ctx.fill();
+          break;
+        }
+        acc += seg[j - 1];
+      }
+    });
+    ctx.restore();
+  }
+
+  /* 指標拖曳 */
+  function pointer(canvas, h) {
+    var active = false;
+    function pos(e) { var r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+    canvas.addEventListener('pointerdown', function (e) {
+      var p = pos(e);
+      if (h.down && h.down(p.x, p.y, e)) { active = true; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} e.preventDefault(); }
+    });
+    canvas.addEventListener('pointermove', function (e) {
+      var p = pos(e);
+      if (active) { h.move(p.x, p.y, e); e.preventDefault(); }
+      else if (h.hover) canvas.style.cursor = h.hover(p.x, p.y) || 'default';
+    });
+    function end() { if (active) { active = false; if (h.up) h.up(); } }
+    canvas.addEventListener('pointerup', end);
+    canvas.addEventListener('pointercancel', end);
+  }
+
+  /* 動畫：dur 毫秒，step(u) 0→1 */
+  function animate(dur, step, done) {
+    var stopped = false, id = 0;
+    if (reduce) { step(1); if (done) done(); return { stop: function () {} }; }
+    var t0 = performance.now();
+    function f(t) {
+      if (stopped) return;
+      var u = Math.min(1, (t - t0) / dur);
+      step(u);
+      if (u < 1) id = requestAnimationFrame(f); else if (done) done();
+    }
+    id = requestAnimationFrame(f);
+    return { stop: function () { stopped = true; cancelAnimationFrame(id); } };
+  }
+
+  /* 顯示／隱藏按鈕 */
+  function setupReveal() {
+    $$('[data-toggle]').forEach(function (b) {
+      var t = document.getElementById(b.getAttribute('data-toggle'));
+      if (!t) return;
+      b.setAttribute('aria-controls', t.id);
+      b.setAttribute('aria-expanded', String(!t.hidden));
+      b.addEventListener('click', function () {
+        var open = t.hidden;
+        t.hidden = !open;
+        b.setAttribute('aria-expanded', String(open));
+        if (open && b.getAttribute('data-noscroll') == null) {
+          var r = t.getBoundingClientRect();
+          if (r.top > window.innerHeight * 0.75 || r.top < 0) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        }
+      });
+    });
+  }
+
+  /* 逐步提示 */
+  function setupHints() {
+    $$('.guide').forEach(function (g) {
+      var items = $$('ol.hints>li', g), next = $('.next-hint', g), all = $('.all-hints', g), reset = $('.reset-hints', g);
+      var shown = 0;
+      function upd() {
+        items.forEach(function (li, i) { li.hidden = i >= shown; });
+        if (next) {
+          next.disabled = shown >= items.length;
+          next.textContent = shown >= items.length ? '提示已全部顯示' : (shown === 0 ? '顯示第 1 個提示' : '下一個提示（' + (shown + 1) + '/' + items.length + '）');
+        }
+      }
+      if (next) next.addEventListener('click', function () { shown = Math.min(items.length, shown + 1); upd(); });
+      if (all) all.addEventListener('click', function () { shown = items.length; upd(); });
+      if (reset) reset.addEventListener('click', function () { shown = 0; upd(); });
+      upd();
+    });
+  }
+
+  /* 選擇題：.choices[data-ans="E"] 內的 .opt[data-k][data-why] */
+  function setupChoices() {
+    $$('.choices').forEach(function (g) {
+      var ans = (g.getAttribute('data-ans') || '').split(','), fb = document.getElementById(g.getAttribute('data-fb'));
+      var multi = g.hasAttribute('data-multi');
+      $$('.opt', g).forEach(function (o) {
+        o.addEventListener('click', function () {
+          var k = o.getAttribute('data-k'), ok = ans.indexOf(k) >= 0;
+          if (!multi) $$('.opt', g).forEach(function (x) { x.classList.remove('wrong', 'right'); });
+          else o.classList.remove('wrong', 'right');
+          o.classList.add(ok ? 'right' : 'wrong');
+          if (fb) {
+            fb.className = 'fb ' + (ok ? 'ok' : 'no');
+            fb.innerHTML = (ok ? '✔ ' : '✘ ') + (o.getAttribute('data-why') || (ok ? '答對了！' : '再想想，可以先打開「引導提示」。'));
+          }
+        });
+      });
+    });
+    $$('.check-fill').forEach(function (b) {
+      var box = document.getElementById(b.getAttribute('data-for'));
+      var fb = document.getElementById(b.getAttribute('data-fb'));
+      b.addEventListener('click', function () {
+        var sel = $$('select', box), right = 0, empty = 0;
+        sel.forEach(function (s) {
+          s.classList.remove('right', 'wrong');
+          if (!s.value) { empty++; return; }
+          var ok = s.value === s.getAttribute('data-ans');
+          s.classList.add(ok ? 'right' : 'wrong'); if (ok) right++;
+        });
+        if (fb) {
+          var all = right === sel.length;
+          fb.className = 'fb ' + (all ? 'ok' : 'no');
+          fb.textContent = all ? '✔ 全部正確！' : ('答對 ' + right + ' / ' + sel.length + (empty ? '（還有 ' + empty + ' 格沒選）' : '') + '，紅框的再想想。');
+        }
+      });
+    });
+  }
+
+  /* 示範按鈕：[data-demo] 呼叫 fn(name)，並把模擬區捲到可見處 */
+  function setupDemos(fn, lab) {
+    $$('[data-demo]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        fn(b.getAttribute('data-demo'), b);
+        if (lab) {
+          var r = lab.getBoundingClientRect();
+          if (r.top < -40 || r.top > window.innerHeight * 0.6) lab.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        }
+      });
+    });
+  }
+
+  function seg(container, onChange) {
+    var bs = $$('button', container);
+    bs.forEach(function (b) {
+      b.addEventListener('click', function () { set(b.getAttribute('data-v')); onChange(b.getAttribute('data-v')); });
+    });
+    function set(v) { bs.forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-v') === String(v))); }); }
+    return { set: set };
+  }
+
+  return {
+    $: $, $$: $$, reduce: reduce, SANS: SANS, SERIF: SERIF,
+    makeCanvas: makeCanvas, arrow: arrow, text: text, charge: charge, sign: sign,
+    fixed: fixed, sci: sci, num: num, niceStep: niceStep, plot: plot, trace: trace, drawLine: drawLine,
+    pointer: pointer, animate: animate, setupReveal: setupReveal, setupHints: setupHints,
+    setupChoices: setupChoices, setupDemos: setupDemos, seg: seg
+  };
+})();
+</script>
+<script id="physics-core">
+/* 物理核心（k = 1、R = 1）：不帶電金屬球外一點電荷 q 位於 (cx, cy) */
+var P = (function () {
+  var R = 1;
+  function images(q, cx, cy) {
+    var d = Math.hypot(cx, cy), f = R * R / (d * d);
+    return [{ x: cx * f, y: cy * f, q: -q * R / d }, { x: 0, y: 0, q: q * R / d }];
+  }
+  function fieldOf(list, x, y) {
+    var ex = 0, ey = 0;
+    list.forEach(function (c) { var dx = x - c.x, dy = y - c.y, r2 = dx * dx + dy * dy, f = c.q / (r2 * Math.sqrt(r2)); ex += f * dx; ey += f * dy; });
+    return [ex, ey];
+  }
+  function Eext(q, cx, cy, x, y) { return fieldOf([{ x: cx, y: cy, q: q }], x, y); }
+  function Eind(q, cx, cy, x, y) {
+    if (Math.hypot(x, y) < R) { var e = Eext(q, cx, cy, x, y); return [-e[0], -e[1]]; }
+    return fieldOf(images(q, cx, cy), x, y);
+  }
+  function Etot(q, cx, cy, x, y) {
+    if (Math.hypot(x, y) < R) return [0, 0];
+    return fieldOf([{ x: cx, y: cy, q: q }].concat(images(q, cx, cy)), x, y);
+  }
+  // 感應面電荷密度：cosg = 表面點與點電荷方向夾角的餘弦（不帶電球）
+  function sigma(q, d, cosg) {
+    return q / (4 * Math.PI * R) * (1 / d - (d * d - R * R) / Math.pow(R * R + d * d - 2 * R * d * cosg, 1.5));
+  }
+  // 稽核用：把 σ 在整個球面上數值積分，求總電量與在球內 (px,py,pz) 的電場；點電荷在 (−d,0,0)
+  function inducedNumeric(q, d, p, n) {
+    n = n || 400; var Q = 0, E = [0, 0, 0], dth = Math.PI / n, dph = 2 * Math.PI / (2 * n);
+    for (var i = 0; i < n; i++) {
+      var th = (i + 0.5) * dth, st = Math.sin(th), ct = Math.cos(th);
+      var s = sigma(q, d, ct); // θ 從 −x 方向（指向點電荷）量起
+      for (var j = 0; j < 2 * n; j++) {
+        var ph = (j + 0.5) * dph, dA = R * R * st * dth * dph, dq = s * dA;
+        var sx = -R * ct, sy = R * st * Math.cos(ph), sz = R * st * Math.sin(ph);
+        Q += dq;
+        var rx = p[0] - sx, ry = p[1] - sy, rz = p[2] - sz, r2 = rx * rx + ry * ry + rz * rz, f = dq / (r2 * Math.sqrt(r2));
+        E[0] += f * rx; E[1] += f * ry; E[2] += f * rz;
+      }
+    }
+    return { Q: Q, E: E };
+  }
+  var choices = { A: [1, 'R', 'right'], B: [1, 'R', 'left'], C: [1, 'd', 'right'], D: [1, 'd', 'left'], E: [0] };
+  return { R: R, images: images, fieldOf: fieldOf, Eext: Eext, Eind: Eind, Etot: Etot, sigma: sigma, inducedNumeric: inducedNumeric, choices: choices };
+})();
+if (typeof module !== 'undefined') module.exports = P;
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = U.$, RED = '#cf3b35', BLUE = '#2c5fc8', NET = '#7a3db8', ORG = '#e0662a';
+  var S = { q: -1, c: [-2.2, 0], probe: [0, 0], lines: true, charges: true, ext: true, ind: true, aob: false, s: 1 };
+  var RIN = 0.74, VS = 2.6;
+  var cv = $('#scene'), gcv = $('#graph'), C, G, view = {}, lines = [], anim = null;
+
+  function setView() { var s = Math.min(C.w / 7.2, C.h / 4.2); view = { s: s, ox: C.w * 0.62, oy: C.h / 2 }; view.x0 = -view.ox / s; view.x1 = (C.w - view.ox) / s; view.y0 = -(C.h - view.oy) / s; view.y1 = view.oy / s; }
+  function W2S(x, y) { return [view.ox + x * view.s, view.oy - y * view.s]; }
+  function S2W(px, py) { return [(px - view.ox) / view.s, -(py - view.oy) / view.s]; }
+  function dist() { return Math.hypot(S.c[0], S.c[1]); }
+  function uC() { var d = dist(); return [S.c[0] / d, S.c[1] / d]; } // 球心 → 點電荷方向
+  function ptA() { var u = uC(); return [u[0] * 0.5, u[1] * 0.5]; }
+  function ptB() { var u = uC(); return [-u[0] * 0.5, -u[1] * 0.5]; }
+
+  /* ---------- 電力線（影像電荷法） ---------- */
+  function computeLines() {
+    var q = S.q, cx = S.c[0], cy = S.c[1], out = [];
+    var E = function (x, y) { return P.Etot(q, cx, cy, x, y); };
+    var b = { x0: view.x0 - 0.2, x1: view.x1 + 0.2, y0: view.y0 - 0.2, y1: view.y1 + 0.2 };
+    function stop(x, y) {
+      if (Math.hypot(x, y) < 1.004) return 'sphere';
+      if (Math.hypot(x - cx, y - cy) < 0.04) return 'charge';
+      if (x < b.x0 || x > b.x1 || y < b.y0 || y > b.y1) return 'out';
+      return null;
+    }
+    var n = 26, toSphere = 0, sg = q > 0 ? 1 : -1;
+    for (var k = 0; k < n; k++) {
+      var a = (k + 0.5) / n * 2 * Math.PI;
+      var r = U.trace(E, cx + 0.06 * Math.cos(a), cy + 0.06 * Math.sin(a), sg, { h: 0.01, max: 3000, stop: stop });
+      if (r.end === 'sphere') toSphere++;
+      if (sg < 0) r.pts.reverse();
+      out.push(r.pts);
+    }
+    // 球面上與點電荷同號的那一側（遠側）：電力線通往無窮遠
+    var d = dist(), u = uC(), phi0 = Math.atan2(u[1], u[0]);
+    var gs = [];
+    for (var i = 0; i < 720; i++) { var g = Math.PI * (i + 0.5) / 720; if (P.sigma(q, d, Math.cos(g)) * q > 0) gs.push(g); }
+    if (gs.length && toSphere) {
+      var gmin = gs[0], m = Math.max(1, Math.round(toSphere / 2));
+      for (var j = 0; j < m; j++) {
+        var gg = gmin + (Math.PI - gmin) * (j + 0.5) / m;
+        [1, -1].forEach(function (side) {
+          var ang = phi0 + side * gg, x0 = 1.012 * Math.cos(ang), y0 = 1.012 * Math.sin(ang);
+          var r2 = U.trace(E, x0, y0, sg, { h: 0.01, max: 3000, stop: function (x, y, nn) { return nn > 3 ? stop(x, y) : null; } });
+          if (sg < 0) r2.pts.reverse();
+          out.push(r2.pts);
+        });
+      }
+    }
+    lines = out;
+  }
+
+  /* ---------- 場景 ---------- */
+  function vec(e) { var L = VS * view.s, v = [e[0] * L, -e[1] * L], m = Math.hypot(v[0], v[1]), cap = 1.7 * view.s; if (m > cap) { v[0] *= cap / m; v[1] *= cap / m; } return v; }
+  function drawScene() {
+    var ctx = C.ctx, w = C.w, h = C.h, s = view.s, O = W2S(0, 0), d = dist(), u = uC(), phi0 = Math.atan2(u[1], u[0]);
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#fbfaf6'; ctx.fillRect(0, 0, w, h);
+    var animating = S.s < 1;
+    if (S.lines && !animating) lines.forEach(function (pts) { U.drawLine(ctx, pts.map(function (p) { return W2S(p[0], p[1]); }), '#b9bfc7', 1.15, [0.5]); });
+    // 球殼
+    ctx.beginPath(); ctx.arc(O[0], O[1], s, 0, 2 * Math.PI); ctx.moveTo(O[0] + RIN * s, O[1]); ctx.arc(O[0], O[1], RIN * s, 2 * Math.PI, 0, true);
+    ctx.fillStyle = '#d3d8df'; ctx.fill();
+    ctx.strokeStyle = '#8d96a3'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(O[0], O[1], s, 0, 2 * Math.PI); ctx.stroke();
+    ctx.beginPath(); ctx.arc(O[0], O[1], RIN * s, 0, 2 * Math.PI); ctx.stroke();
+    // 感應電荷：外表面色帶 + 記號
+    if (S.charges) {
+      var smax = Math.abs(P.sigma(S.q, d, 1));
+      for (var i = 0; i < 72; i++) {
+        var g0 = i / 72 * 2 * Math.PI, g1 = (i + 1) / 72 * 2 * Math.PI, gm = (g0 + g1) / 2;
+        var sg = P.sigma(S.q, d, Math.cos(gm)) * S.s, a = Math.min(1, Math.pow(Math.abs(sg) / smax, 0.6));
+        ctx.strokeStyle = sg > 0 ? 'rgba(207,59,53,' + (0.85 * a) + ')' : 'rgba(44,95,200,' + (0.85 * a) + ')';
+        ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(O[0], O[1], s - 3, -(phi0 + g1), -(phi0 + g0)); ctx.stroke();
+      }
+      var nm = 28;
+      for (i = 0; i < nm; i++) {
+        var gg = (i + 0.5) / nm * 2 * Math.PI, sv = P.sigma(S.q, d, Math.cos(gg)) * S.s, al = Math.min(1, Math.pow(Math.abs(sv) / smax, 0.5));
+        if (al < 0.12) continue;
+        var p = W2S(0.86 * Math.cos(phi0 + gg), 0.86 * Math.sin(phi0 + gg));
+        ctx.globalAlpha = al; U.sign(ctx, p[0], p[1], sv > 0, 4.6); ctx.globalAlpha = 1;
+      }
+    }
+    // 直徑與 A、O、B
+    var A = ptA(), B = ptB(), cS = W2S(S.c[0], S.c[1]);
+    ctx.save(); ctx.strokeStyle = '#8a929c'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(cS[0], cS[1]); var far = W2S(-u[0] * 1.15, -u[1] * 1.15); ctx.lineTo(far[0], far[1]); ctx.stroke(); ctx.restore();
+    [['A', A], ['O', [0, 0]], ['B', B]].forEach(function (t) {
+      var p = W2S(t[1][0], t[1][1]); ctx.fillStyle = '#1d2632'; ctx.beginPath(); ctx.arc(p[0], p[1], 2.8, 0, 7); ctx.fill();
+      U.text(ctx, t[0], p[0] + 2, p[1] + 14, { serif: true, size: 14, align: 'center' });
+    });
+    // R、d 標示
+    var rr = W2S(Math.cos(phi0 - 2.2), Math.sin(phi0 - 2.2));
+    ctx.strokeStyle = '#5b6674'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(O[0], O[1]); ctx.lineTo(rr[0], rr[1]); ctx.stroke();
+    U.text(ctx, 'R', (O[0] + rr[0]) / 2 + 8, (O[1] + rr[1]) / 2, { serif: true, italic: true, size: 14, color: '#5b6674' });
+    U.text(ctx, 'd = ' + U.fixed(d, 2) + ' R', cS[0], cS[1] + 26, { size: 12.5, align: 'center', color: '#5b6674' });
+    // 點電荷
+    U.charge(ctx, cS[0], cS[1], S.q, 12);
+    U.text(ctx, S.q < 0 ? '−Q' : '+Q', cS[0], cS[1] - 22, { size: 14, bold: true, align: 'center', color: S.q < 0 ? BLUE : RED });
+    // 向量
+    var pts = S.aob ? [A, [0, 0], B] : [S.probe];
+    pts.forEach(function (pp) {
+      var p = W2S(pp[0], pp[1]), ee = P.Eext(S.q, S.c[0], S.c[1], pp[0], pp[1]);
+      var ei = [-ee[0] * S.s, -ee[1] * S.s], en = [ee[0] + ei[0], ee[1] + ei[1]];
+      if (S.ext) { var v1 = vec(ee); U.arrow(ctx, p[0], p[1], p[0] + v1[0], p[1] + v1[1], BLUE, 2.6); if (!S.aob) U.text(ctx, 'E外', p[0] + v1[0] * 1.1, p[1] + v1[1] * 1.1 - 12, { size: 13, bold: true, color: BLUE, align: 'center' }); }
+      if (S.ind && S.s > 0.01) { var v2 = vec(ei); U.arrow(ctx, p[0], p[1] + (S.ext ? 5 : 0), p[0] + v2[0], p[1] + v2[1] + (S.ext ? 5 : 0), RED, 2.6); if (!S.aob) U.text(ctx, 'E感', p[0] + v2[0] * 1.1, p[1] + v2[1] * 1.1 + 16, { size: 13, bold: true, color: RED, align: 'center' }); }
+      if (animating && Math.hypot(en[0], en[1]) > 1e-4) { var v3 = vec(en); U.arrow(ctx, p[0], p[1] - 6, p[0] + v3[0], p[1] - 6 + v3[1], ORG, 3, { dash: [5, 3] }); }
+      if (!S.aob) { ctx.fillStyle = '#fff'; ctx.strokeStyle = NET; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(p[0], p[1], 6, 0, 7); ctx.fill(); ctx.stroke(); }
+    });
+    hud();
+  }
+
+  function dirWord(e) {
+    var ang = Math.atan2(e[1], e[0]) * 180 / Math.PI;
+    if (Math.abs(S.c[1]) < 1e-6) return e[0] > 0 ? '向右' : '向左';
+    return '與 +x 夾 ' + U.fixed(ang, 0) + '°';
+  }
+  function hud() {
+    var d = dist(), eO = P.Eext(S.q, S.c[0], S.c[1], 0, 0), eI = [-eO[0], -eO[1]], p = S.probe;
+    var txt;
+    if (S.s < 1) txt = '自由電子移動中…… 球內合電場 = ' + U.fixed((1 - S.s) / (d * d), 3) + ' → 0（示意）';
+    else txt = 'O 點：E感 = ' + U.fixed(Math.hypot(eI[0], eI[1]), 3) + ' kQ/R² ' + dirWord(eI) + '，與 E外 抵消 → 合電場 0';
+    $('#hud').innerHTML = '<div class="pill' + (S.s >= 1 ? ' ok' : ' warn') + '">' + txt + '</div><div class="hint">拖曳點電荷改變位置；拖曳紫色探測點到球殼內任一點</div>';
+    var eA = P.Eext(S.q, S.c[0], S.c[1], ptA()[0], ptA()[1]), eB = P.Eext(S.q, S.c[0], S.c[1], ptB()[0], ptB()[1]);
+    var items = [
+      ['d / R', U.fixed(d, 2)],
+      ['O 點 E外 = kQ/d²', U.fixed(1 / (d * d), 3) + ' ' + dirWord(eO)],
+      ['O 點 E感', U.fixed(Math.hypot(eI[0], eI[1]), 3) + ' ' + dirWord(eI), 1],
+      ['kQ/R²（選項 A、B）', '1.000'],
+      ['A 點 E感', U.fixed(Math.hypot(eA[0], eA[1]), 3)],
+      ['B 點 E感', U.fixed(Math.hypot(eB[0], eB[1]), 3)],
+      ['感應電荷總量', '0（正負各半）']
+    ];
+    if (Math.hypot(p[0], p[1]) > 1e-6 && !S.aob) { var eP = P.Eext(S.q, S.c[0], S.c[1], p[0], p[1]); items.splice(3, 0, ['探測點 E感', U.fixed(Math.hypot(eP[0], eP[1]), 3), 1]); }
+    $('#readout').innerHTML = items.map(function (it) { return '<div class="rd' + (it[2] ? ' hl' : '') + '">' + it[0] + '<b>' + it[1] + '</b></div>'; }).join('') + '<div class="rd">電場單位<b style="font-size:13.5px">kQ/R²</b></div>';
+    $('#ddv').textContent = U.fixed(d, 2) + ' R';
+  }
+
+  function drawGraph() {
+    var d = dist();
+    var f = function (x) { return 1 / Math.pow(d + x, 2); }; // x：沿直徑、由近側(−1)到遠側(+1)
+    var ymax = Math.max(1.2, f(-1) * 1.1);
+    U.plot(G.ctx, G.w, G.h, {
+      xmin: -1, xmax: 1, ymin: 0, ymax: Math.min(ymax, 4.5), xstep: 0.5, xlabel: '沿直徑位置（−1 = 近 −Q 側，+1 = 遠側，單位 R）', ylabel: 'E感（kQ/R²）',
+      curves: [{ f: function () { return 1; }, color: '#8a929c', w: 1.4, dash: [5, 4] }, { f: f, color: RED, w: 2.5 }],
+      marks: [{ x: -0.5, y: f(-0.5), color: RED, r: 5, label: 'A', dy: -12 }, { x: 0, y: f(0), color: NET, r: 5, label: 'O', dy: -12 }, { x: 0.5, y: f(0.5), color: BLUE, r: 5, label: 'B', dy: -12 }]
+    });
+  }
+  function draw() { drawScene(); drawGraph(); $('#dd').value = dist(); }
+
+  /* ---------- 控制 ---------- */
+  function stopAnim() { if (anim) { anim.stop(); anim = null; } S.s = 1; $('#indBtn').textContent = '▶ 感應過程（示意）'; }
+  function setToggles(o) { Object.keys(o).forEach(function (k) { S[k] = o[k]; }); $('#tLines').checked = S.lines; $('#tCharges').checked = S.charges; $('#tExt').checked = S.ext; $('#tInd').checked = S.ind; $('#tAOB').checked = S.aob; }
+  var sgnSeg = U.seg($('#sgnSeg'), function (v) { stopAnim(); S.q = +v; computeLines(); draw(); });
+  $('#dd').addEventListener('input', function (e) { stopAnim(); var u = uC(), d = +e.target.value; S.c = [u[0] * d, u[1] * d]; computeLines(); draw(); });
+  [['tLines', 'lines'], ['tCharges', 'charges'], ['tExt', 'ext'], ['tInd', 'ind'], ['tAOB', 'aob']].forEach(function (a) { $('#' + a[0]).addEventListener('change', function (e) { S[a[1]] = e.target.checked; draw(); }); });
+  function induce() {
+    stopAnim(); S.s = 0; $('#indBtn').textContent = '⏸ 停止';
+    anim = U.animate(3000, function (u) { S.s = u < 0.15 ? 0 : (u - 0.15) / 0.85; draw(); }, function () { anim = null; S.s = 1; $('#indBtn').textContent = '▶ 感應過程（示意）'; draw(); });
+  }
+  $('#indBtn').addEventListener('click', function () { if (anim) { stopAnim(); draw(); return; } induce(); });
+  function reset() { stopAnim(); S.q = -1; sgnSeg.set('-1'); S.c = [-2.2, 0]; S.probe = [0, 0]; setToggles({ lines: true, charges: true, ext: true, ind: true, aob: false }); computeLines(); draw(); }
+  $('#rstBtn').addEventListener('click', reset);
+
+  var drag = null;
+  U.pointer(cv, {
+    down: function (x, y) {
+      stopAnim();
+      var cS = W2S(S.c[0], S.c[1]), pS = W2S(S.probe[0], S.probe[1]);
+      if (Math.hypot(x - cS[0], y - cS[1]) < 22) { drag = 'c'; return true; }
+      if (!S.aob && Math.hypot(x - pS[0], y - pS[1]) < 18) { drag = 'p'; return true; }
+      var w = S2W(x, y); if (Math.hypot(w[0], w[1]) < RIN && !S.aob) { drag = 'p'; S.probe = w; draw(); return true; }
+      return false;
+    },
+    move: function (x, y) {
+      var w = S2W(x, y);
+      if (drag === 'c') {
+        var r = Math.hypot(w[0], w[1]), rr = Math.max(1.25, Math.min(4, r));
+        if (Math.abs(w[1]) * view.s < 10) w[1] = 0; // 靠近水平軸時吸附
+        r = Math.hypot(w[0], w[1]) || 1; S.c = [w[0] / r * rr, w[1] / r * rr];
+        computeLines();
+      } else if (drag === 'p') {
+        var m = Math.hypot(w[0], w[1]); if (m > RIN * 0.97) { w[0] *= RIN * 0.97 / m; w[1] *= RIN * 0.97 / m; }
+        if (Math.hypot(w[0], w[1]) * view.s < 8) w = [0, 0];
+        S.probe = w;
+      }
+      draw();
+    },
+    up: function () { drag = null; },
+    hover: function (x, y) {
+      var cS = W2S(S.c[0], S.c[1]), pS = W2S(S.probe[0], S.probe[1]);
+      if (Math.hypot(x - cS[0], y - cS[1]) < 22 || Math.hypot(x - pS[0], y - pS[1]) < 18) return 'grab';
+      var w = S2W(x, y); return Math.hypot(w[0], w[1]) < RIN ? 'crosshair' : 'default';
+    }
+  });
+
+  U.setupDemos(function (n) {
+    stopAnim();
+    if (S.q !== -1) { S.q = -1; sgnSeg.set('-1'); }
+    if (n !== 'near') S.c = [-2.2, 0];
+    switch (n) {
+      case 'cancel': S.probe = [0, 0]; setToggles({ ext: true, ind: true, aob: false, charges: true }); break;
+      case 'induced': S.probe = [0, 0]; setToggles({ ext: false, ind: true, aob: false }); break;
+      case 'charges': S.probe = [0, 0]; setToggles({ charges: true, lines: false, ext: false, ind: true, aob: false }); break;
+      case 'near': S.c = [-1.4, 0]; S.probe = [0, 0]; setToggles({ ext: true, ind: true, aob: false }); break;
+      case 'aob': setToggles({ aob: true, ext: false, ind: true }); break;
+      case 'lines': setToggles({ lines: true, charges: true, aob: false }); break;
+    }
+    computeLines(); draw();
+  }, $('#lab'));
+
+  U.setupReveal(); U.setupHints(); U.setupChoices();
+  C = U.makeCanvas(cv, { aspect: 0.66, minH: 280, maxH: 460, onResize: function (st) { C = st; setView(); computeLines(); } }, function () { if (G) draw(); });
+  G = U.makeCanvas(gcv, { aspect: 0.34, minH: 170, maxH: 210, onResize: function (st) { G = st; } }, function () { if (C && view.s) draw(); });
+  draw();
+  window.__sim = { S: S, draw: draw, computeLines: computeLines };
+})();
+</script>
+</body>
+</html>

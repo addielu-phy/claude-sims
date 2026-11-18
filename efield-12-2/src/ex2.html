@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>例題 2：帶電圓環軸線上的電場｜12-2 電場（Claude 版）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cellipse cx=%225%22 cy=%228%22 rx=%222.5%22 ry=%226%22 fill=%22none%22 stroke=%22%23cf3b35%22 stroke-width=%221.8%22/%3E%3Cpath d=%22M5 8h10%22 stroke=%22%237a3db8%22 stroke-width=%221.6%22/%3E%3C/svg%3E">
+<meta name="description" content="高中物理 12-2 電場 例題 2：均勻帶電圓環在中心軸上的電場。3D 互動模擬：把圓環切成小段，看垂直分量如何抵消、軸向分量如何相加。附引導提示、詳細解說與類題。Claude 版。">
+<style>/*@@COMMON_CSS@@*/</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <span class="badge"><span class="dot"></span>Claude 版</span><span class="crumbs"><a href="../../">claude-sims</a> › <a href="../">§12-2 電場與電力線</a> › 例題 2</span>
+  <h1>例題 2｜帶電圓環中心軸上的電場</h1>
+  <p class="sub">連續分布的電荷：切成許多小段，每一小段當作點電荷，再用對稱性做向量相加。</p>
+  <nav class="exnav" aria-label="例題切換">
+    <a href="../ex1/">例題 1 兩點電荷</a><a href="./" aria-current="page">例題 2 帶電圓環</a><a href="../ex3/">例題 3 同心球與球殼</a><a href="../ex4/">例題 4 平行板加速</a><a href="../ex5/">例題 5 感應電荷</a><a href="../">↩ 目錄</a>
+  </nav>
+</header>
+
+<main class="layout">
+<section class="problem card" id="problem">
+  <h2>例題 2</h2>
+  <p class="qtext">如圖所示，半徑為 <i class="v">R</i> 的金屬圓環均勻帶電量為 <i class="v">Q</i>，則在垂直環心之線上距環心為 √3<i class="v">R</i> 處之 <i class="v">P</i> 點的電場大小為何？</p>
+  <figure class="fig">
+    <svg width="300" height="150" viewBox="0 0 300 150" role="img" aria-label="半徑 R 的帶電圓環，P 點在中心軸上距環心 √3R">
+      <ellipse cx="60" cy="75" rx="20" ry="58" fill="none" stroke="#1d2632" stroke-width="2"/>
+      <g fill="#cf3b35" font-size="15" font-family="Times New Roman"><text x="52" y="16">+</text><text x="28" y="40">+</text><text x="78" y="40">+</text><text x="22" y="80">+</text><text x="83" y="80">+</text><text x="28" y="120">+</text><text x="78" y="120">+</text><text x="52" y="145">+</text></g>
+      <line x1="60" y1="75" x2="72" y2="20" stroke="#1d2632" stroke-width="1.4"/>
+      <text x="48" y="50" font-size="15" font-style="italic" font-family="Times New Roman">R</text>
+      <line x1="60" y1="75" x2="245" y2="75" stroke="#1d2632" stroke-width="1.4"/>
+      <circle cx="245" cy="75" r="4" fill="#7a3db8"/>
+      <text x="252" y="80" font-size="16" font-style="italic" font-family="Times New Roman">P</text>
+      <text x="140" y="96" font-size="15" font-family="Times New Roman">√3 <tspan font-style="italic">R</tspan></text>
+    </svg>
+  </figure>
+  <div class="choices" data-ans="A,E" data-fb="fb1">
+    <button class="opt" data-k="A" data-why="對！E = (kQ/r²)·cosθ = (kQ/4R²)·(√3/2) = √3kQ/8R²。">(A) <span class="fr"><span>√3<i class="v">kQ</i></span><span>8<i class="v">R</i><sup>2</sup></span></span></button>
+    <button class="opt" data-k="B" data-why="cosθ 算錯了嗎？cosθ = x/r = √3R/2R = √3/2，不是 √3。">(B) <span class="fr"><span>√3<i class="v">kQ</i></span><span>4<i class="v">R</i><sup>2</sup></span></span></button>
+    <button class="opt" data-k="C" data-why="檢查距離：P 到環上每一點的距離是 √(R² + 3R²) = 2R，不是 √3R。">(C) <span class="fr"><span>√3<i class="v">kQ</i></span><span>3<i class="v">R</i><sup>2</sup></span></span></button>
+    <button class="opt" data-k="D" data-why="√2 從哪裡來？重新算 r 與 cosθ：r = 2R、cosθ = √3/2。">(D) <span class="fr"><span>√2<i class="v">kQ</i></span><span>2<i class="v">R</i><sup>2</sup></span></span></button>
+    <button class="opt" data-k="E" data-why="數值和 (A) 一樣——原講義的 (A)、(E) 兩個選項重複了，答案本列 (A)。">(E) <span class="fr"><span>√3<i class="v">kQ</i></span><span>8<i class="v">R</i><sup>2</sup></span></span></button>
+  </div>
+  <p class="fb" id="fb1"></p>
+  <p class="note">＊原講義 (A)、(E) 兩個選項完全相同，應是排版誤植；答案依講義為 (A)。</p>
+  <div class="reveal-bar">
+    <button class="rbtn" data-toggle="guide"><span class="chev">▸</span>引導提示 <small>一步一步想</small></button>
+    <button class="rbtn" data-toggle="sol"><span class="chev">▸</span>詳細解說</button>
+  </div>
+</section>
+
+<section class="lab card" id="lab" aria-label="互動模擬">
+  <div class="lab-head">
+    <h2>互動模擬：把圓環切成小段</h2>
+    <div class="seg" id="viewSeg" role="group" aria-label="顯示">
+      <button data-v="pair" aria-pressed="true">一對小段</button>
+      <button data-v="cone" aria-pressed="false">全部小段</button>
+    </div>
+  </div>
+  <div class="canvas-box"><canvas id="scene" aria-label="帶電圓環與 P 點的立體示意；可拖曳 P 點、拖曳背景旋轉視角、點小段選取"></canvas><div class="hud" id="hud"></div></div>
+  <div class="controls">
+    <div class="ctl"><label for="xs">P 到環心的距離 x <b id="xsVal">1.73 R</b></label><input type="range" id="xs" min="0" max="4" step="0.01" value="1.7320508"></div>
+    <div class="ctl"><label for="nsel">圓環切成幾段 N</label>
+      <select id="nsel"><option>2</option><option>4</option><option selected>8</option><option>16</option><option>32</option><option>64</option></select></div>
+    <div class="toggles">
+      <label><input type="checkbox" id="tComps" checked>分量分解</label>
+      <label><input type="checkbox" id="tDist" checked>距離 r 與 θ</label>
+      <label><input type="checkbox" id="tPoint">比較：電荷全集中在環心</label>
+    </div>
+  </div>
+  <div class="toolbar">
+    <button class="btn primary" id="buildBtn">▶ 逐一疊加</button>
+    <button class="btn" id="scanBtn">▶ 移動 P 掃描</button>
+    <button class="btn" id="sqrt3Btn">P 放到 √3 R</button>
+    <button class="btn" id="resetBtn">重設視角</button>
+  </div>
+  <div class="readout" id="readout" aria-live="polite"></div>
+  <div class="graph-box"><canvas id="graph" aria-label="軸上電場隨 x 的變化"></canvas>
+    <div class="legend"><span><span class="sw" style="background:#7a3db8"></span>圓環：E = kQx/(R²+x²)^3/2</span><span style="color:#8a929c"><span class="sw dash" style="background:#8a929c"></span>全部集中在環心的點電荷 kQ/x²</span></div>
+  </div>
+</section>
+
+<div class="panels">
+<section class="panel card guide" id="guide" hidden>
+  <h3>引導提示</h3>
+  <p class="think">一次打開一個提示，先自己想，再往下看。</p>
+  <ol class="hints">
+    <li>圓環不是點電荷，不能直接用 <i class="v">kQ</i>/<i class="v">r</i>²。把圓環切成許多小段，每段帶電 Δ<i class="v">Q</i>，每一小段就可以當作點電荷。環上每一小段到 <i class="v">P</i> 的距離都一樣嗎？是多少？<br><button class="btn demo" data-demo="one">看一小段到 P 的距離</button></li>
+    <li>每一小段到 <i class="v">P</i> 都是 <i class="v">r</i> = √(<i class="v">R</i>² + 3<i class="v">R</i>²) = 2<i class="v">R</i>。它在 <i class="v">P</i> 產生的電場 Δ<i class="v">E</i> = <i class="v">k</i>Δ<i class="v">Q</i>/<i class="v">r</i>²，方向沿「小段 → <i class="v">P</i>」。把 Δ<i class="v">E</i> 拆成「沿軸」與「垂直軸」兩個分量。<br><button class="btn demo" data-demo="decomp">看分量</button></li>
+    <li>找環上「正對面」的那一小段。這兩段的垂直分量會怎樣？<br><button class="btn demo" data-demo="pair">看一對小段</button></li>
+    <li>每一對的垂直分量都抵消，所以只要把所有<b>沿軸分量</b>加起來：Σ Δ<i class="v">E</i> cos<i class="v">θ</i>。每一小段的 cos<i class="v">θ</i> 都一樣，等於多少？<br><button class="btn demo" data-demo="build">看全部小段逐一疊加</button></li>
+    <li>cos<i class="v">θ</i> = <i class="v">x</i>/<i class="v">r</i> = √3<i class="v">R</i>/2<i class="v">R</i> = √3/2。而 ΣΔ<i class="v">Q</i> = <i class="v">Q</i>。把 <i class="v">E</i> = (<i class="v">kQ</i>/<i class="v">r</i>²)·cos<i class="v">θ</i> 算出來。</li>
+  </ol>
+  <div class="hint-ctl">
+    <button class="btn primary next-hint">顯示第 1 個提示</button>
+    <button class="btn all-hints">全部顯示</button>
+    <button class="btn reset-hints">重來</button>
+  </div>
+</section>
+
+<section class="panel card" id="sol" hidden>
+  <h3>詳細解說</h3>
+  <h4>想法：切成小段 → 當點電荷 → 用對稱性相加</h4>
+  <ol class="steps">
+    <li><b>切小段。</b>把圓環切成許多小段，每段帶電 Δ<i class="v">Q</i>，可視為點電荷。每一小段到 <i class="v">P</i> 的距離都相同：
+      <span class="eq"><i>r</i> = √(<i>R</i><sup>2</sup> + <i>x</i><sup>2</sup>) = √(<i>R</i><sup>2</sup> + 3<i>R</i><sup>2</sup>) = 2<i>R</i></span>
+      每一小段在 <i class="v">P</i> 的電場大小 Δ<i class="v">E</i> = <i class="v">k</i>Δ<i class="v">Q</i>/<i class="v">r</i>²。<button class="btn demo" data-demo="one">看一小段</button></li>
+    <li><b>拆分量。</b>Δ<i class="v">E</i> 與中心軸的夾角為 <i class="v">θ</i>：
+      <span class="eq">cos<i>θ</i> = <span class="fr"><span><i>x</i></span><span><i>r</i></span></span> = <span class="fr"><span>√3<i>R</i></span><span>2<i>R</i></span></span> = <span class="fr"><span>√3</span><span>2</span></span>　（<i>θ</i> = 30°）</span>
+      沿軸分量 Δ<i class="v">E</i> cos<i class="v">θ</i>，垂直軸分量 Δ<i class="v">E</i> sin<i class="v">θ</i>。<button class="btn demo" data-demo="decomp">看分量</button></li>
+    <li><b>對稱抵消。</b>每一小段都有一段在正對面（帶電相同、距離相同），兩者的垂直分量大小相等、方向相反 → <b>全部抵消</b>。<button class="btn demo" data-demo="pair">看一對</button></li>
+    <li><b>軸向相加。</b>所有小段的 cos<i class="v">θ</i> 都相同，可以提出來：
+      <span class="eq"><i>E</i> = Σ Δ<i>E</i> cos<i>θ</i> = <span class="fr"><span><i>k</i>(ΣΔ<i>Q</i>)</span><span><i>r</i><sup>2</sup></span></span> cos<i>θ</i> = <span class="fr"><span><i>kQ</i></span><span><i>r</i><sup>2</sup></span></span> · <span class="fr"><span><i>x</i></span><span><i>r</i></span></span> = <span class="fr"><span><i>kQx</i></span><span>(<i>R</i><sup>2</sup> + <i>x</i><sup>2</sup>)<sup>3/2</sup></span></span></span>
+      <button class="btn demo" data-demo="build">看逐一疊加</button></li>
+    <li><b>代入 <i class="v">x</i> = √3<i class="v">R</i>。</b>
+      <span class="eq"><i>E</i> = <span class="fr"><span><i>kQ</i></span><span>(2<i>R</i>)<sup>2</sup></span></span> · <span class="fr"><span>√3</span><span>2</span></span> = <span class="fr"><span>√3 <i>kQ</i></span><span>8<i>R</i><sup>2</sup></span></span> ≈ 0.217 <span class="fr"><span><i>kQ</i></span><span><i>R</i><sup>2</sup></span></span></span>
+      方向：沿中心軸、遠離圓環（<i class="v">Q</i> &gt; 0）。</li>
+  </ol>
+  <div class="ans">答案：<b>(A)</b>　√3<i class="v">kQ</i>/8<i class="v">R</i>²，沿軸背離環心。</div>
+  <div class="tipbox">看「全部小段」的圖：每根 Δ<i class="v">E</i> 圍成一個<b>圓錐</b>。垂直分量朝四面八方、加起來是 0；合電場就是圓錐每一根向量在軸上的投影——所以 <i class="v">E</i> 比 <i class="v">kQ</i>/<i class="v">r</i>² 小，要乘上 cos<i class="v">θ</i>。</div>
+
+  <h4>為什麼切成 2 段、8 段、64 段答案都一樣？</h4>
+  <p>在中心軸上，每一小段的沿軸分量都一樣，而且只要小段在環上平均分布，垂直分量就會成對抵消。所以在<b>軸上</b>，切幾段都會得到同一個答案（可以在模擬裡改 N 試試看）。但如果 <i class="v">P</i> 不在軸上，就不再這麼簡單了。</p>
+
+  <h4>延伸：電場隨 x 怎麼變？</h4>
+  <table class="tb">
+    <tr><th>位置</th><th>電場</th><th>理由</th></tr>
+    <tr><td>環心 <i class="v">x</i> = 0</td><td><b>0</b></td><td>cos<i class="v">θ</i> = 0，各小段的電場都在環面上、互相抵消</td></tr>
+    <tr><td><i class="v">x</i> = <i class="v">R</i>/√2</td><td>最大 ≈ 0.385 <i class="v">kQ</i>/<i class="v">R</i>²</td><td>距離近 ↔ cos<i class="v">θ</i> 大，兩者取捨</td></tr>
+    <tr><td><i class="v">x</i> = √3<i class="v">R</i></td><td>√3<i class="v">kQ</i>/8<i class="v">R</i>² ≈ 0.217</td><td>本題</td></tr>
+    <tr><td><i class="v">x</i> ≫ <i class="v">R</i></td><td>≈ <i class="v">kQ</i>/<i class="v">x</i>²</td><td>從遠處看，圓環就像一個點電荷</td></tr>
+  </table>
+  <p><button class="btn demo" data-demo="center">P 放到環心</button> <button class="btn demo" data-demo="max">P 放到最大值</button> <button class="btn demo" data-demo="far">P 移到遠處比較點電荷</button></p>
+
+  <h4>常見錯誤</h4>
+  <div class="warnbox">
+    ① 把距離當成 √3<i class="v">R</i>：那是 <i class="v">P</i> 到<b>環心</b>的距離，電荷在環上，距離是 2<i class="v">R</i>。<br>
+    ② 把每一小段的電場大小直接相加，得到 <i class="v">kQ</i>/4<i class="v">R</i>²——忘了垂直分量抵消、要乘 cos<i class="v">θ</i>。<br>
+    ③ 以為環心電場最大：其實環心電場是 0。
+  </div>
+</section>
+</div>
+
+<div class="related">
+<section class="card">
+  <h2>類題</h2>
+  <p class="qtext">半徑為 <i class="v">R</i> 的金屬環，均勻分佈有 <i class="v">Q</i> 的電量，則<br>(a) 環心處之電場強度為何？<br>(b) 垂直於環面的中心軸上一點，距環心 <i class="v">r</i> 處的電場強度為何？</p>
+  <div class="reveal-bar"><button class="rbtn" data-toggle="r1sol"><span class="chev">▸</span>類題解說</button></div>
+  <div class="panel" id="r1sol" hidden>
+    <p><b>(a)</b> 環心：每一小段的電場都在環面上、指離該小段；對面那一段的電場剛好反向 → 兩兩抵消，<b><i class="v">E</i> = 0</b>。（也可以由公式代 <i class="v">x</i> = 0 得到。）<button class="btn demo" data-demo="center">看環心</button></p>
+    <p><b>(b)</b> 跟例題完全一樣，只是距離改叫 <i class="v">r</i>：每一小段到該點的距離 √(<i class="v">R</i>² + <i class="v">r</i>²)，cos<i class="v">θ</i> = <i class="v">r</i>/√(<i class="v">R</i>² + <i class="v">r</i>²)，</p>
+    <span class="eq"><i>E</i> = <span class="fr"><span><i>kQ</i></span><span><i>R</i><sup>2</sup> + <i>r</i><sup>2</sup></span></span> · <span class="fr"><span><i>r</i></span><span>√(<i>R</i><sup>2</sup> + <i>r</i><sup>2</sup>)</span></span> = <span class="fr"><span><i>krQ</i></span><span>(<i>R</i><sup>2</sup> + <i>r</i><sup>2</sup>)<sup>3/2</sup></span></span></span>
+    <div class="ans">答案：(a) <b>0</b>　(b) <b><i class="v">krQ</i>/(<i class="v">R</i>² + <i class="v">r</i>²)<sup>3/2</sup></b>，方向沿軸背離環心。</div>
+    <p class="note">小心符號：類題用 <i class="v">r</i> 表示「到環心的距離」，和例題解說裡「到小段的距離 <i class="v">r</i>」意思不同。</p>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <p>Claude 版｜屬於 <a href="../../">claude-sims 互動物理模擬總庫</a> › <a href="../">12-2 電場例題</a>。題目取自高雄中學物理講義第 12 章靜電學 §12-2（例題 2 與類題），圖依原題重繪；原講義 (A)(E) 選項重複已加註。解說與模擬由 Claude 製作，物理核心稽核見 <a href="https://github.com/addielu-phy/claude-sims/tree/main/efield-12-2">VALIDATION.md</a>。MIT License。</p>
+</footer>
+</div>
+
+<script>/*@@COMMON_JS@@*/</script>
+<script id="physics-core">
+/* 物理核心（k = Q = R = 1）：圓環切成 N 段點電荷，在軸上 P = (x,0,0) 的電場 */
+var P = (function () {
+  function elems(N) {
+    var a = [];
+    for (var i = 0; i < N; i++) { var ph = 2 * Math.PI * i / N; a.push([0, Math.cos(ph), Math.sin(ph)]); }
+    return a;
+  }
+  function dE(e, N, p) { // 一小段（帶 1/N）在 p 的電場
+    var dx = p[0] - e[0], dy = p[1] - e[1], dz = p[2] - e[2], r2 = dx * dx + dy * dy + dz * dz, f = 1 / N / (r2 * Math.sqrt(r2));
+    return [f * dx, f * dy, f * dz];
+  }
+  function ringNumeric(N, p) {
+    var s = [0, 0, 0];
+    elems(N).forEach(function (e) { var d = dE(e, N, p); s[0] += d[0]; s[1] += d[1]; s[2] += d[2]; });
+    return s;
+  }
+  function ringE(x) { return x / Math.pow(1 + x * x, 1.5); }
+  var choices = { A: Math.sqrt(3) / 8, B: Math.sqrt(3) / 4, C: Math.sqrt(3) / 3, D: Math.SQRT2 / 2, E: Math.sqrt(3) / 8 };
+  var xMax = 1 / Math.SQRT2, Emax = 2 / (3 * Math.sqrt(3));
+  return { elems: elems, dE: dE, ringNumeric: ringNumeric, ringE: ringE, choices: choices, xMax: xMax, Emax: Emax };
+})();
+if (typeof module !== 'undefined') module.exports = P;
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = U.$, SQ3 = Math.sqrt(3), NET = '#7a3db8', CA = '#e0662a', CB = '#2f8f6b';
+  var S = { x: SQ3, N: 8, view: 'pair', sel: 0, comps: true, dist: true, point: false, yaw: 34, pitch: 14, buildK: null, trail: [] };
+  var VSC = 3.0; // 世界長度 / (kQ/R²)
+  var cv = $('#scene'), gcv = $('#graph'), C, G, anim = null, view = {};
+
+  /* ---------- 投影 ---------- */
+  function setView() {
+    var cy = Math.cos(S.yaw * Math.PI / 180);
+    var s = Math.min(C.w / (5.0 * cy + 1.6), C.h / 2.9);
+    view = { s: s, ox: C.w * 0.2, oy: C.h * 0.54 };
+  }
+  function rot(v) {
+    var ps = S.yaw * Math.PI / 180, pt = S.pitch * Math.PI / 180;
+    var x1 = v[0] * Math.cos(ps) + v[2] * Math.sin(ps), z1 = -v[0] * Math.sin(ps) + v[2] * Math.cos(ps);
+    var y2 = v[1] * Math.cos(pt) - z1 * Math.sin(pt), z2 = v[1] * Math.sin(pt) + z1 * Math.cos(pt);
+    return [x1, y2, z2];
+  }
+  function W2S(v) { var r = rot(v); return [view.ox + r[0] * view.s, view.oy - r[1] * view.s, r[2]]; }
+  function V2S(v) { var r = rot(v); return [r[0] * view.s, -r[1] * view.s]; }
+
+  /* ---------- 繪圖 ---------- */
+  function drawScene() {
+    var ctx = C.ctx, w = C.w, h = C.h, N = S.N, Pp = [S.x, 0, 0];
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#fbfaf6'; ctx.fillRect(0, 0, w, h);
+    var els = P.elems(N), O = W2S([0, 0, 0]), p = W2S(Pp);
+    // 中心軸
+    var a0 = W2S([-1.2, 0, 0]), a1 = W2S([4.6, 0, 0]);
+    ctx.save(); ctx.strokeStyle = '#8a929c'; ctx.setLineDash([6, 5]); ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(a0[0], a0[1]); ctx.lineTo(a1[0], a1[1]); ctx.stroke(); ctx.restore();
+    U.text(ctx, '中心軸', a1[0] - 4, a1[1] - 12, { size: 12, color: '#5b6674', align: 'right' });
+    // 圓環（後半部）
+    function ringPath(front) {
+      ctx.beginPath(); var first = true;
+      for (var i = 0; i <= 120; i++) {
+        var ph = 2 * Math.PI * i / 120, q = W2S([0, Math.cos(ph), Math.sin(ph)]);
+        var isFront = q[2] >= 0;
+        if (isFront === front) { if (first) { ctx.moveTo(q[0], q[1]); first = false; } else ctx.lineTo(q[0], q[1]); } else first = true;
+      }
+    }
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(207,59,53,.35)'; ctx.lineWidth = 5; ringPath(false); ctx.stroke();
+    // 環心、半徑
+    ctx.fillStyle = '#1d2632'; ctx.beginPath(); ctx.arc(O[0], O[1], 2.5, 0, 7); ctx.fill();
+    U.text(ctx, 'O', O[0] - 8, O[1] + 12, { serif: true, italic: true, size: 14, align: 'right' });
+    var top = W2S([0, 1, 0]);
+    ctx.strokeStyle = '#5b6674'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(O[0], O[1]); ctx.lineTo(top[0], top[1]); ctx.stroke();
+    U.text(ctx, 'R', (O[0] + top[0]) / 2 - 8, (O[1] + top[1]) / 2, { serif: true, italic: true, size: 14, align: 'right', color: '#5b6674' });
+    // 小段（依深度排序）
+    var order = els.map(function (e, i) { return { i: i, s: W2S(e) }; }).sort(function (a, b) { return a.s[2] - b.s[2]; });
+    var pairI = (S.sel + N / 2) % N, hasPair = N >= 2;
+    var shown = S.view === 'pair' ? [S.sel].concat(hasPair && S.pairOn !== false ? [pairI] : []) : els.map(function (_, i) { return i; });
+    if (S.buildK != null) shown = shown.filter(function (i) { return i < S.buildK; });
+    // 距離線
+    if (S.dist && S.view === 'pair') {
+      [S.sel].concat(S.pairOn !== false ? [pairI] : []).forEach(function (i, j) {
+        var e = W2S(els[i]);
+        ctx.save(); ctx.strokeStyle = j ? CB : CA; ctx.globalAlpha = 0.65; ctx.setLineDash([3, 4]); ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.moveTo(e[0], e[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); ctx.restore();
+        if (j === 0) U.text(ctx, 'r = ' + U.fixed(Math.sqrt(1 + S.x * S.x), 2) + ' R', (e[0] + p[0]) / 2 + 4, (e[1] + p[1]) / 2 - 12, { size: 12.5, color: CA, bold: true });
+      });
+    }
+    // 環前半部
+    ctx.strokeStyle = 'rgba(207,59,53,.55)'; ctx.lineWidth = 5; ringPath(true); ctx.stroke();
+    order.forEach(function (o) {
+      var hl = S.view === 'pair' && (o.i === S.sel || (o.i === pairI && S.pairOn !== false));
+      var back = o.s[2] < 0, rr = N <= 16 ? 6.5 : N <= 32 ? 4.5 : 3.2;
+      if (hl) rr = 8;
+      ctx.globalAlpha = back && !hl ? 0.55 : 1;
+      if (N <= 16 || hl) U.charge(ctx, o.s[0], o.s[1], 1, rr);
+      else { ctx.fillStyle = '#cf3b35'; ctx.beginPath(); ctx.arc(o.s[0], o.s[1], rr, 0, 7); ctx.fill(); }
+      if (hl) { ctx.strokeStyle = o.i === S.sel ? CA : CB; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(o.s[0], o.s[1], rr + 3, 0, 7); ctx.stroke(); }
+      ctx.globalAlpha = 1;
+    });
+    // ΔE 向量（每根放大 N 倍，長度 = kQ/r² 的尺度）
+    shown.forEach(function (i) {
+      var d = P.dE(els[i], N, Pp), m = [d[0] * N * VSC, d[1] * N * VSC, d[2] * N * VSC];
+      var col = S.view === 'pair' ? (i === S.sel ? CA : CB) : 'rgba(224,102,42,.55)';
+      var v = V2S(m);
+      if (S.view === 'pair' && S.comps) {
+        var ax = V2S([m[0], 0, 0]), pr = V2S([0, m[1], m[2]]);
+        U.arrow(ctx, p[0], p[1], p[0] + ax[0], p[1] + ax[1], col, 1.8, { dash: [4, 3] });
+        U.arrow(ctx, p[0], p[1], p[0] + pr[0], p[1] + pr[1], col, 1.8, { dash: [4, 3] });
+        ctx.save(); ctx.strokeStyle = col; ctx.globalAlpha = 0.35; ctx.setLineDash([2, 3]); ctx.beginPath();
+        ctx.moveTo(p[0] + ax[0], p[1] + ax[1]); ctx.lineTo(p[0] + v[0], p[1] + v[1]); ctx.lineTo(p[0] + pr[0], p[1] + pr[1]); ctx.stroke(); ctx.restore();
+      }
+      U.arrow(ctx, p[0], p[1], p[0] + v[0], p[1] + v[1], col, S.view === 'pair' ? 2.6 : 1.4, { head: S.view === 'pair' ? null : 7 });
+      if (S.view === 'pair') U.text(ctx, i === S.sel ? 'ΔE₁' : 'ΔE₂', p[0] + v[0] * 1.15 + 4, p[1] + v[1] * 1.15, { serif: true, italic: true, bold: true, size: 14, color: col, align: 'center' });
+    });
+    // 合電場
+    var Etot;
+    if (S.buildK != null) {
+      Etot = [0, 0, 0];
+      for (var i = 0; i < S.buildK; i++) { var d = P.dE(els[i], N, Pp); Etot[0] += d[0]; Etot[1] += d[1]; Etot[2] += d[2]; }
+    } else Etot = P.ringNumeric(N, Pp);
+    var ve = V2S([Etot[0] * VSC, Etot[1] * VSC, Etot[2] * VSC]);
+    if (Math.hypot(ve[0], ve[1]) > 1.5) {
+      U.arrow(ctx, p[0], p[1], p[0] + ve[0], p[1] + ve[1], NET, 4.2);
+      U.text(ctx, S.buildK != null && S.buildK < N ? 'ΣΔE' : 'E', p[0] + ve[0] + 14, p[1] + ve[1] - 4, { serif: true, italic: true, bold: true, size: 17, color: NET });
+    }
+    if (S.point) {
+      var vp = V2S([VSC / (S.x * S.x || 1e-9), 0, 0]);
+      if (S.x > 0.15) U.arrow(ctx, p[0], p[1] + 14, p[0] + Math.min(vp[0], w - p[0] - 6), p[1] + 14 + vp[1], '#8a929c', 2, { dash: [5, 4] });
+    }
+    // θ 角
+    if (S.dist && S.view === 'pair' && S.x > 0.1) {
+      var e0 = W2S(els[S.sel]), angAx = Math.atan2(O[1] - p[1], O[0] - p[0]), angE = Math.atan2(e0[1] - p[1], e0[0] - p[0]);
+      var da = angE - angAx; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
+      ctx.strokeStyle = '#5b6674'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(p[0], p[1], 34, angAx, angAx + da, da < 0); ctx.stroke();
+      U.text(ctx, 'θ', p[0] + 46 * Math.cos(angAx + da / 2), p[1] + 46 * Math.sin(angAx + da / 2), { serif: true, italic: true, size: 15, align: 'center' });
+    }
+    // P
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = NET; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(p[0], p[1], 7, 0, 7); ctx.fill(); ctx.stroke();
+    U.text(ctx, 'P', p[0] + 4, p[1] + 20, { serif: true, italic: true, bold: true, size: 16 });
+    if (S.view === 'cone' || S.view === 'pair') U.text(ctx, '每根 ΔE 已放大 N 倍顯示；E 為實際比例', 8, h - 12, { size: 11.5, color: '#6b7380' });
+    if (S.buildK != null) drawInset(ctx, els, Pp);
+    hud(Etot);
+  }
+
+  /* 垂直分量合的小圖 */
+  function drawInset(ctx, els, Pp) {
+    var N = S.N, w = C.w, size = Math.min(130, C.w * 0.26), x0 = w - size - 10, y0 = 44, cx = x0 + size / 2, cy = y0 + size / 2 + 6;
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.strokeStyle = '#e2dccd'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.rect(x0, y0 - 10, size, size + 52); ctx.fill(); ctx.stroke();
+    U.text(ctx, '垂直分量的總和（放大）', cx, y0 + 2, { size: 11, align: 'center', color: '#5b6674', halo: false });
+    // 刻度：最大可能的量值
+    var r = Math.sqrt(1 + S.x * S.x), dperp = 1 / N / (r * r) * (1 / r), maxM = dperp / Math.sin(Math.PI / Math.max(N, 2));
+    var sc = (size * 0.38) / (maxM || 1);
+    ctx.strokeStyle = '#efeadf'; ctx.beginPath(); ctx.arc(cx, cy, size * 0.38, 0, 7); ctx.stroke();
+    ctx.strokeStyle = '#c9c3b5'; ctx.beginPath(); ctx.moveTo(cx - size * 0.45, cy); ctx.lineTo(cx + size * 0.45, cy); ctx.moveTo(cx, cy - size * 0.45); ctx.lineTo(cx, cy + size * 0.45); ctx.stroke();
+    var sy = 0, sz = 0, pts = [[cx, cy]], ax = 0;
+    for (var i = 0; i < S.buildK; i++) { var d = P.dE(els[i], N, Pp); sy += d[1]; sz += d[2]; ax += d[0]; pts.push([cx + sz * sc, cy - sy * sc]); }
+    ctx.strokeStyle = 'rgba(122,61,184,.45)'; ctx.lineWidth = 1.2; ctx.beginPath(); pts.forEach(function (q, j) { if (j) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); ctx.stroke();
+    var last = pts[pts.length - 1];
+    if (Math.hypot(last[0] - cx, last[1] - cy) > 2) U.arrow(ctx, cx, cy, last[0], last[1], NET, 2);
+    ctx.fillStyle = NET; ctx.beginPath(); ctx.arc(last[0], last[1], 3, 0, 7); ctx.fill();
+    var done = S.buildK >= N;
+    U.text(ctx, done ? '回到原點：= 0' : (S.buildK + ' / ' + N + ' 段'), cx, y0 + size + 12, { size: 11.5, align: 'center', color: done ? '#1c7a4c' : '#5b6674', bold: done, halo: false });
+    // 軸向分量長條
+    var full = P.ringE(S.x), bw = size - 20;
+    ctx.fillStyle = '#f0ebdf'; ctx.fillRect(x0 + 10, y0 + size + 24, bw, 9);
+    ctx.fillStyle = NET; ctx.fillRect(x0 + 10, y0 + size + 24, bw * Math.min(1, ax / (full || 1)), 9);
+    U.text(ctx, '沿軸分量的總和', cx, y0 + size + 40, { size: 11, align: 'center', color: '#5b6674', halo: false });
+    ctx.restore();
+  }
+
+  function hud(Etot) {
+    var E = Math.hypot(Etot[0], Etot[1], Etot[2]), txt;
+    if (S.buildK != null && S.buildK < S.N) txt = '已加入 ' + S.buildK + ' / ' + S.N + ' 段';
+    else if (S.x < 1e-3) txt = '環心：E = 0（各段電場在環面上互相抵消）';
+    else txt = '合電場 E = ' + U.fixed(E, 4) + ' kQ/R²，沿軸背離圓環';
+    $('#hud').innerHTML = '<div class="pill' + (S.x < 1e-3 ? ' ok' : '') + '">' + txt + '</div><div class="hint">拖曳 P；拖曳背景可旋轉；點環上的小段可選取</div>';
+    var r = Math.sqrt(1 + S.x * S.x), ct = S.x / r, items = [
+      ['r = √(R² + x²)', U.fixed(r, 3) + ' R'],
+      ['cosθ = x / r', U.fixed(ct, 3) + (Math.abs(S.x - SQ3) < 0.005 ? '（= √3/2）' : '')],
+      ['kQ/r²（大小直接相加）', U.fixed(1 / (r * r), 4)],
+      ['數值加總：沿軸分量', U.fixed(Etot[0], 4)],
+      ['數值加總：垂直分量', U.fixed(Math.hypot(Etot[1], Etot[2]), 4)],
+      ['公式 kQx/(R²+x²)^3/2', U.fixed(P.ringE(S.x), 4), 1]
+    ];
+    if (Math.abs(S.x - SQ3) < 0.005) items.push(['√3/8', U.fixed(SQ3 / 8, 4), 1]);
+    $('#readout').innerHTML = items.map(function (it) { return '<div class="rd' + (it[2] ? ' hl' : '') + '">' + it[0] + '<b>' + it[1] + '</b></div>'; }).join('') + '<div class="rd">電場單位<b style="font-size:13.5px">kQ/R²</b></div>';
+  }
+
+  var gmap = null;
+  function drawGraph() {
+    var mk = [
+      { x: P.xMax, y: P.Emax, color: '#a86400', r: 4, label: '最大 0.385', dy: -10 },
+      { x: SQ3, y: SQ3 / 8, color: '#1c7a4c', r: 4, label: '√3R：0.217', dy: -12 },
+      { x: S.x, y: P.ringE(S.x), color: NET, r: 6, guide: true, label: 'P', dy: 14 }
+    ];
+    gmap = U.plot(G.ctx, G.w, G.h, {
+      xmin: 0, xmax: 4, ymin: 0, ymax: 0.6, xstep: 0.5, ystep: 0.1, xlabel: 'x / R', ylabel: '軸上電場 E（kQ/R²）',
+      curves: [{ f: function (x) { return 1 / (x * x); }, color: '#8a929c', w: 1.5, dash: [5, 4], x0: 0.5 }, { f: P.ringE, color: NET, w: 2.5 }],
+      vlines: [{ x: SQ3, color: '#1c7a4c', dash: [2, 4] }], marks: mk
+    });
+  }
+  function draw() { drawScene(); drawGraph(); $('#xs').value = S.x; $('#xsVal').textContent = U.fixed(S.x, 2) + ' R' + (Math.abs(S.x - SQ3) < 0.005 ? '（√3 R）' : ''); }
+
+  /* ---------- 控制 ---------- */
+  function stopAnim() { if (anim) { anim.stop(); anim = null; } $('#buildBtn').textContent = '▶ 逐一疊加'; $('#scanBtn').textContent = '▶ 移動 P 掃描'; }
+  var viewSeg = U.seg($('#viewSeg'), function (v) { stopAnim(); S.view = v; S.buildK = null; draw(); });
+  $('#xs').addEventListener('input', function (e) { stopAnim(); S.x = +e.target.value; draw(); });
+  $('#nsel').addEventListener('change', function (e) { stopAnim(); S.N = +e.target.value; S.sel = 0; S.buildK = null; draw(); });
+  [['tComps', 'comps'], ['tDist', 'dist'], ['tPoint', 'point']].forEach(function (a) { $('#' + a[0]).addEventListener('change', function (e) { S[a[1]] = e.target.checked; draw(); }); });
+  $('#sqrt3Btn').addEventListener('click', function () { stopAnim(); S.x = SQ3; draw(); });
+  $('#resetBtn').addEventListener('click', function () { stopAnim(); S.yaw = 34; S.pitch = 14; setView(); draw(); });
+  function build() {
+    stopAnim();
+    S.view = 'cone'; viewSeg.set('cone'); S.buildK = 0;
+    $('#buildBtn').textContent = '⏸ 停止';
+    var N = S.N, dur = Math.max(2500, Math.min(6000, N * 160));
+    anim = U.animate(dur, function (u) { S.buildK = Math.min(N, Math.floor(u * (N + 0.999))); draw(); }, function () { S.buildK = N; anim = null; $('#buildBtn').textContent = '▶ 逐一疊加'; draw(); });
+  }
+  $('#buildBtn').addEventListener('click', function () { if (anim) { stopAnim(); return; } build(); });
+  $('#scanBtn').addEventListener('click', function () {
+    if (anim) { stopAnim(); return; }
+    S.buildK = null; $('#scanBtn').textContent = '⏸ 停止';
+    anim = U.animate(7000, function (u) { S.x = 4 * u; draw(); }, function () { anim = null; $('#scanBtn').textContent = '▶ 移動 P 掃描'; });
+  });
+  function setToggles(o) { Object.keys(o).forEach(function (k) { S[k] = o[k]; }); $('#tComps').checked = S.comps; $('#tDist').checked = S.dist; $('#tPoint').checked = S.point; }
+
+  var drag = null;
+  U.pointer(cv, {
+    down: function (x, y) {
+      stopAnim();
+      var p = W2S([S.x, 0, 0]);
+      if (Math.hypot(x - p[0], y - p[1]) < 20) { drag = 'P'; return true; }
+      var els = P.elems(S.N), best = -1, bd = 14;
+      els.forEach(function (e, i) { var s = W2S(e); var d = Math.hypot(x - s[0], y - s[1]); if (d < bd) { bd = d; best = i; } });
+      if (best >= 0) { S.sel = best; S.view = 'pair'; viewSeg.set('pair'); S.buildK = null; draw(); drag = null; return false; }
+      drag = { x: x, y: y, yaw: S.yaw, pitch: S.pitch }; return true;
+    },
+    move: function (x, y) {
+      if (drag === 'P') {
+        var ax = W2S([1, 0, 0]), O = W2S([0, 0, 0]), ux = ax[0] - O[0], uy = ax[1] - O[1];
+        S.x = Math.max(0, Math.min(4, ((x - O[0]) * ux + (y - O[1]) * uy) / (ux * ux + uy * uy)));
+        if (Math.abs(S.x - SQ3) < 0.04) S.x = SQ3;
+      } else if (drag) {
+        S.yaw = Math.max(5, Math.min(80, drag.yaw + (x - drag.x) * 0.35));
+        S.pitch = Math.max(-10, Math.min(45, drag.pitch + (y - drag.y) * 0.3));
+        setView();
+      }
+      draw();
+    },
+    up: function () { drag = null; },
+    hover: function (x, y) {
+      var p = W2S([S.x, 0, 0]); if (Math.hypot(x - p[0], y - p[1]) < 20) return 'ew-resize';
+      var els = P.elems(S.N); for (var i = 0; i < els.length; i++) { var s = W2S(els[i]); if (Math.hypot(x - s[0], y - s[1]) < 12) return 'pointer'; }
+      return 'move';
+    }
+  });
+  U.pointer(gcv, {
+    down: function (x) { stopAnim(); S.buildK = null; if (gmap) { S.x = Math.max(0, Math.min(4, gmap.Xi(x))); draw(); } return true; },
+    move: function (x) { if (gmap) { S.x = Math.max(0, Math.min(4, gmap.Xi(x))); draw(); } },
+    hover: function () { return 'ew-resize'; }
+  });
+
+  U.setupDemos(function (n) {
+    stopAnim(); S.buildK = null;
+    switch (n) {
+      case 'one': S.x = SQ3; S.view = 'pair'; S.pairOn = false; setToggles({ comps: false, dist: true }); break;
+      case 'decomp': S.x = SQ3; S.view = 'pair'; S.pairOn = false; setToggles({ comps: true, dist: true }); break;
+      case 'pair': S.x = SQ3; S.view = 'pair'; S.pairOn = true; setToggles({ comps: true, dist: true }); break;
+      case 'build': S.x = SQ3; S.pairOn = true; viewSeg.set('cone'); build(); return;
+      case 'center': S.x = 0; S.view = 'cone'; S.pairOn = true; break;
+      case 'max': S.x = P.xMax; S.view = 'cone'; S.pairOn = true; break;
+      case 'far': S.x = 3.6; S.view = 'cone'; S.pairOn = true; setToggles({ point: true }); break;
+    }
+    viewSeg.set(S.view); draw();
+  }, $('#lab'));
+  viewSeg.set(S.view);
+  $('#viewSeg').addEventListener('click', function () { S.pairOn = true; draw(); });
+
+  U.setupReveal(); U.setupHints(); U.setupChoices();
+  C = U.makeCanvas(cv, { aspect: 0.62, minH: 280, maxH: 440, onResize: function (st) { C = st; setView(); } }, function () { if (G) draw(); });
+  G = U.makeCanvas(gcv, { aspect: 0.34, minH: 170, maxH: 210, onResize: function (st) { G = st; } }, function () { if (C && view.s) draw(); });
+  draw();
+  window.__sim = { S: S, draw: draw };
+})();
+</script>
+</body>
+</html>

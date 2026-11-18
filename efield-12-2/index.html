@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12-2 電場與電力線：例題互動解說（Claude 版）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%223%22 fill=%22%23cf3b35%22/%3E%3Cpath d=%22M8 1v3M8 12v3M1 8h3M12 8h3%22 stroke=%22%237a3db8%22 stroke-width=%221.4%22/%3E%3C/svg%3E">
+<meta name="description" content="高中物理第 12 章靜電學 §12-2 電場與電力線：五個例題的互動模擬與詳細解說（兩點電荷、帶電圓環、同心球殼、平行板加速、感應電荷），每題一頁，附引導提示與類題。Claude 版。">
+<style>:root{
+  --bg:#f5f2ea; --card:#fffdf8; --ink:#1d2632; --muted:#5b6674; --line:#e2dccd; --soft:#f0ebdf;
+  --accent:#23497a; --accent-soft:#e3ebf6;
+  --pos:#cf3b35; --neg:#2c5fc8; --E1:#e0662a; --E2:#2f8f6b; --E:#7a3db8; --Eext:#2c5fc8; --Eind:#cf3b35;
+  --fl:#9aa1aa; --metal:#c9ced6; --metal-d:#8d96a3;
+  --ok:#1c7a4c; --crit:#b5222b; --warn:#a86400;
+  --r:14px;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;
+  --serif:"Times New Roman","Noto Serif TC",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+i.v,.v{font-family:var(--serif);font-style:italic;font-size:1.07em}
+.rm{font-family:var(--serif);font-style:normal}
+sub,sup{font-size:.72em;line-height:0}
+.wrap{max-width:1320px;margin:0 auto;padding:0 18px}
+header.top{padding:24px 0 6px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#1d2632;color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;letter-spacing:.06em;font-weight:600}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:#e8a33b}
+.crumbs{font-size:13.5px;color:var(--muted);margin-left:10px}
+.crumbs a{color:var(--muted)}
+h1{font-size:clamp(23px,3.2vw,34px);line-height:1.28;margin:12px 0 4px;letter-spacing:.01em}
+.sub{color:var(--muted);margin:0;font-size:15px}
+nav.exnav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+nav.exnav a{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 13px;font-size:14px;text-decoration:none;color:var(--muted)}
+nav.exnav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+nav.exnav a:hover{border-color:#c7bda6}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 0 rgba(0,0,0,.03)}
+/* ---------- page layout ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-areas:"prob sim" "pan sim" "rel sim";gap:16px;align-items:start;margin-top:14px}
+.layout>.problem{grid-area:prob}
+.layout>.lab{grid-area:sim}
+.layout>.panels{grid-area:pan}
+.layout>.related{grid-area:rel}
+@media (min-width:1101px) and (min-height:780px){.layout>.lab{position:sticky;top:10px}}
+@media (max-width:1100px){.layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"prob" "sim" "pan" "rel"}}
+.layout>*{min-width:0}
+.panel,.problem,.related .card{overflow-wrap:anywhere}
+
+/* ---------- problem ---------- */
+.problem{padding:16px 20px 18px}
+.problem h2,.related h2{font-size:16px;margin:0 0 6px;color:var(--accent);letter-spacing:.05em;display:flex;align-items:center;gap:8px}
+.problem h2 .src,.related h2 .src{font-weight:400;color:var(--muted);font-size:12.5px;letter-spacing:0}
+.qtext{margin:4px 0}
+.sq{margin:10px 0 4px}
+.sq>.lead{font-weight:600}
+figure.fig{margin:10px auto 6px;text-align:center}
+figure.fig svg{max-width:100%;height:auto}
+figure.fig figcaption{font-size:12.5px;color:var(--muted)}
+.choices{display:flex;flex-wrap:wrap;gap:6px 8px;margin:8px 0 2px}
+.choices .opt{border:1px solid var(--line);background:#fff;border-radius:10px;padding:5px 12px;font:inherit;font-size:15px;cursor:pointer;color:var(--ink);text-align:left;line-height:1.5}
+.choices .opt:hover{border-color:#b9ae95}
+.choices .opt.right{border-color:var(--ok);background:#eaf6ef;box-shadow:inset 0 0 0 1px var(--ok)}
+.choices .opt.wrong{border-color:var(--crit);background:#fff1f0}
+.fb{min-height:1.4em;margin:4px 0 0;font-size:14.5px}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--crit)}
+.note{font-size:13px;color:var(--muted);margin:6px 0 0}
+.reveal-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rbtn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--accent);background:#fff;color:var(--accent);border-radius:11px;padding:8px 16px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.rbtn:hover{background:var(--accent-soft)}
+.rbtn[aria-expanded="true"]{background:var(--accent);color:#fff}
+.rbtn .chev{display:inline-block;transition:transform .15s}
+.rbtn[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.rbtn small{font-weight:400;opacity:.8;font-size:12.5px}
+
+/* inline answer selects */
+.fillq{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin:8px 0}
+.fillq select{font:inherit;font-size:15px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:#fff;max-width:100%}
+.fillq select.right{border-color:var(--ok);background:#eaf6ef}
+.fillq select.wrong{border-color:var(--crit);background:#fff1f0}
+
+/* ---------- panels ---------- */
+.panels{display:flex;flex-direction:column;gap:14px}
+.panel{padding:16px 20px 18px}
+.panel[hidden]{display:none}
+.panel>h3{margin:0 0 8px;font-size:18px;color:var(--accent);display:flex;align-items:center;gap:8px}
+.panel h4{font-size:16px;margin:16px 0 6px;color:var(--ink)}
+.panel p{margin:6px 0}
+ol.hints{list-style:none;padding:0;margin:6px 0;counter-reset:h}
+ol.hints>li{counter-increment:h;position:relative;padding:9px 12px 9px 66px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
+ol.hints>li::before{content:"提示 " counter(h);position:absolute;left:10px;top:10px;font-size:12.5px;font-weight:700;color:#fff;background:var(--warn);border-radius:6px;padding:0 6px}
+ol.hints>li[hidden]{display:none}
+.hint-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.think{color:var(--muted);font-size:14.5px}
+ol.steps{list-style:none;padding:0;margin:8px 0;counter-reset:st}
+ol.steps>li{counter-increment:st;position:relative;padding:10px 12px 10px 70px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
+ol.steps>li::before{content:"步驟 " counter(st);position:absolute;left:10px;top:11px;font-size:12.5px;font-weight:700;color:#fff;background:var(--accent);border-radius:6px;padding:0 6px}
+.eq{display:block;text-align:center;margin:8px 0;font-family:var(--serif);font-size:18px;line-height:2.1;overflow-x:auto;white-space:nowrap}
+.eq .zh{font-family:var(--sans);font-size:15px}
+.ans{border:1.5px solid var(--ok);background:#eef8f2;border-radius:12px;padding:8px 14px;margin:10px 0;font-weight:600}
+.ans b{color:var(--ok)}
+.warnbox{border-left:5px solid var(--warn);background:#fff7ea;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:15px}
+.tipbox{border-left:5px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:8px 12px;margin:10px 0;font-size:15px}
+table.tb{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+table.tb th,table.tb td{border:1px solid var(--line);padding:5px 8px;text-align:center}
+table.tb th{background:var(--soft);font-weight:600}
+details.more{margin:8px 0;border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px 12px}
+details.more>summary{cursor:pointer;color:var(--accent);font-weight:600}
+details.more[open]>summary{margin-bottom:4px}
+
+/* fractions & roots */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.25}
+.fr>span:first-child{border-bottom:1.2px solid currentColor;padding:0 .2em}
+.fr>span:last-child{padding:0 .2em}
+.sqrt{white-space:nowrap}
+.sqrt>.rad{border-top:1.2px solid currentColor;padding:0 .08em;margin-left:.02em}
+
+/* ---------- buttons ---------- */
+.btn{border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;padding:5px 12px;border-radius:9px;cursor:pointer;color:var(--ink);display:inline-flex;gap:6px;align-items:center;line-height:1.5}
+.btn:hover{border-color:#c9c0ab}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#1b3a63}
+.btn.sm{font-size:13px;padding:2px 10px}
+.btn.demo{border-color:#b9c8de;background:var(--accent-soft);color:var(--accent);font-size:13px;padding:2px 10px;font-weight:600}
+.btn.demo::before{content:"▶";font-size:10px}
+.btn:disabled{opacity:.5;cursor:default}
+
+/* ---------- lab ---------- */
+.lab{padding:12px 12px 14px}
+.lab-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 2px 8px}
+.lab-head h2{font-size:16px;margin:0;color:var(--accent);letter-spacing:.04em;flex:1;min-width:160px}
+.seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font:inherit;font-size:14px;padding:5px 11px;border-radius:8px;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.canvas-box{position:relative;border-radius:10px;overflow:hidden;background:#fbfaf6;border:1px solid var(--soft)}
+.canvas-box canvas{display:block;width:100%;touch-action:none}
+.canvas-box .hud{position:absolute;left:8px;top:8px;right:8px;pointer-events:none;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.hud .pill{background:rgba(255,255,255,.94);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:2px 10px;font-size:13.5px;font-weight:600;max-width:100%}
+.hud .pill.ok{border-left-color:var(--ok)} .hud .pill.warn{border-left-color:var(--warn)}
+.hud .hint{background:rgba(255,255,255,.85);border-radius:6px;padding:1px 8px;font-size:12.5px;color:var(--muted)}
+@media (max-width:620px){.canvas-box .hud{position:static;padding:6px 6px 8px;background:#fff;border-top:1px solid var(--soft)}.hud .pill{font-size:13px}}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 2px 0}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:10px 2px 0}
+@media (max-width:620px){.controls{grid-template-columns:1fr}}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted)}
+.ctl label b{color:var(--ink);font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%;accent-color:var(--accent);height:24px;margin:0}
+.ctl select{font:inherit;font-size:14px;padding:3px 6px;border-radius:8px;border:1px solid var(--line);background:#fff;width:100%}
+.toggles{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--muted)}
+.toggles label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.readout{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:10px 2px 0}
+.readout .rd{background:var(--soft);border-radius:9px;padding:4px 10px;font-size:13px;color:var(--muted);line-height:1.45}
+.readout .rd b{display:block;color:var(--ink);font-size:15.5px;font-variant-numeric:tabular-nums;font-family:var(--serif)}
+.readout .rd.hl{background:#efe7f8}
+.readout .rd.hl b{color:var(--E)}
+.graph-box{margin-top:10px;border:1px solid var(--soft);border-radius:10px;background:#fff;padding:4px}
+.graph-box canvas{display:block;width:100%}
+.legend{font-size:12.5px;color:var(--muted);line-height:1.5;margin:4px 4px 0;display:flex;flex-wrap:wrap;gap:2px 14px}
+.legend .sw{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:5px;vertical-align:3px}
+.legend .sw.dash{background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 9px)!important;height:2px}
+
+/* ---------- related ---------- */
+.related{display:flex;flex-direction:column;gap:14px}
+.related .card{padding:14px 20px 16px}
+.related .reveal-bar{margin-top:10px;padding-top:10px}
+.related .panel{padding:10px 0 0;border:0;background:transparent;box-shadow:none}
+
+footer{margin:34px 0 30px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:13.5px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media print{.lab,.reveal-bar,nav.exnav{display:none}.panel[hidden]{display:block!important}ol.hints>li[hidden]{display:block!important}}
+
+.hubgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;margin:18px 0}
+a.excard{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+a.excard:hover{border-color:#c7bda6;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+.excard .tag{font-size:12.5px;color:var(--accent);font-weight:700;letter-spacing:.04em}
+.excard h2{font-size:19px;margin:2px 0 6px}
+.excard p{margin:0;color:var(--muted);font-size:14.5px}
+.excard svg{display:block;margin:0 0 8px;width:100%;height:auto;background:#fbfaf6;border-radius:10px}
+.howto{padding:14px 20px;margin-top:6px}
+.howto h3{margin:0 0 6px;font-size:16px;color:var(--accent)}
+.howto ul{margin:4px 0;padding-left:1.3em}
+.cheat{padding:14px 20px;margin-top:14px}
+.cheat h3{margin:0 0 6px;font-size:16px;color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <span class="badge"><span class="dot"></span>Claude 版</span><span class="crumbs"><a href="../">claude-sims</a> › 第 12 章 靜電學 › §12-2 電場與電力線</span>
+  <h1>§12-2 電場與電力線｜例題互動解說</h1>
+  <p class="sub">五個例題，每題一頁：題目直接顯示，引導提示與詳細解說按鈕打開；每頁都有可以操作的模擬動畫，並附講義上的類題。</p>
+</header>
+
+<div class="hubgrid">
+  <a class="excard" href="ex1/">
+    <svg viewBox="0 0 280 110" aria-hidden="true"><path d="M60 82H220M140 100V8" stroke="#8a929c" stroke-dasharray="5 4"/>
+      <circle cx="80" cy="82" r="11" fill="#cf3b35"/><path d="M74 82h12M80 76v12" stroke="#fff" stroke-width="2"/>
+      <circle cx="200" cy="82" r="11" fill="#cf3b35"/><path d="M194 82h12M200 76v12" stroke="#fff" stroke-width="2"/>
+      <path d="M140 40l26-26" stroke="#e0662a" stroke-width="2.4"/><path d="M140 40l-26-26" stroke="#2f8f6b" stroke-width="2.4"/><path d="M140 40V12" stroke="#7a3db8" stroke-width="3.4"/><path d="M134 18l6-10 6 10z" fill="#7a3db8"/>
+      <circle cx="140" cy="40" r="5" fill="#fff" stroke="#7a3db8" stroke-width="2"/></svg>
+    <div class="tag">例題 1｜疊加原理</div>
+    <h2>兩個點電荷在中垂線上的電場</h2>
+    <p>同號、異號時哪個分量抵消？附類題：電場為零的位置、正三角形重心的電場。</p>
+  </a>
+  <a class="excard" href="ex2/">
+    <svg viewBox="0 0 280 110" aria-hidden="true"><ellipse cx="70" cy="55" rx="18" ry="44" fill="none" stroke="#cf3b35" stroke-width="4" opacity=".7"/>
+      <path d="M40 55H260" stroke="#8a929c" stroke-dasharray="5 4"/><path d="M70 11L190 55M70 99L190 55" stroke="#c0c5cc" stroke-dasharray="3 3"/>
+      <path d="M190 55l40-15M190 55l40 15" stroke="#e0662a" stroke-width="2"/><path d="M190 55H226" stroke="#7a3db8" stroke-width="3.4"/><path d="M226 49l10 6-10 6z" fill="#7a3db8"/>
+      <circle cx="190" cy="55" r="5" fill="#fff" stroke="#7a3db8" stroke-width="2"/></svg>
+    <div class="tag">例題 2｜連續電荷</div>
+    <h2>帶電圓環中心軸上的電場</h2>
+    <p>切成小段 → 垂直分量成對抵消 → 軸向分量相加。3D 視角、逐一疊加動畫。</p>
+  </a>
+  <a class="excard" href="ex3/">
+    <svg viewBox="0 0 280 110" aria-hidden="true"><circle cx="140" cy="55" r="46" fill="#d3d8df"/><circle cx="140" cy="55" r="33" fill="#fbfaf6"/><circle cx="140" cy="55" r="16" fill="#d3d8df" stroke="#8d96a3"/>
+      <circle cx="140" cy="55" r="25" fill="none" stroke="#7a3db8" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="134" y="60" font-size="14" fill="#cf3b35">+</text><text x="111" y="34" font-size="12" fill="#2c5fc8">−</text><text x="163" y="82" font-size="12" fill="#2c5fc8">−</text><text x="96" y="22" font-size="13" fill="#cf3b35">+</text><text x="178" y="98" font-size="13" fill="#cf3b35">+</text></svg>
+    <div class="tag">例題 3｜導體與感應</div>
+    <h2>金屬球與同心金屬球殼</h2>
+    <p>感應電荷怎麼分布？高斯面掃描各區電場，看感應過程與接地、屏蔽。</p>
+  </a>
+  <a class="excard" href="ex4/">
+    <svg viewBox="0 0 280 110" aria-hidden="true"><rect x="60" y="10" width="7" height="90" fill="#2c5fc8"/><rect x="213" y="10" width="7" height="90" fill="#cf3b35"/>
+      <g fill="#2c5fc8" opacity=".3"><circle cx="76" cy="55" r="6"/><circle cx="84" cy="55" r="6"/><circle cx="104" cy="55" r="6"/><circle cx="138" cy="55" r="6"/></g>
+      <circle cx="186" cy="55" r="8" fill="#2c5fc8"/><path d="M182 55h8" stroke="#fff" stroke-width="2"/>
+      <path d="M150 30h40" stroke="#cf3b35" stroke-width="2.4"/><path d="M190 25l9 5-9 5z" fill="#cf3b35"/></svg>
+    <div class="tag">例題 4｜電場中的運動</div>
+    <h2>帶電質點在平行板間加速</h2>
+    <p>均勻電場 → 等加速度運動：頻閃位置、v–t、x–t 圖。類題：帶電單擺的週期。</p>
+  </a>
+  <a class="excard" href="ex5/">
+    <svg viewBox="0 0 280 110" aria-hidden="true"><path d="M30 55H250" stroke="#8a929c" stroke-dasharray="4 4"/>
+      <path d="M170 18A37 37 0 0 0 170 92" fill="none" stroke="#cf3b35" stroke-width="5" opacity=".7"/><path d="M170 18A37 37 0 0 1 170 92" fill="none" stroke="#2c5fc8" stroke-width="5" opacity=".55"/>
+      <circle cx="170" cy="55" r="40" fill="none" stroke="#8d96a3" stroke-width="2"/>
+      <circle cx="50" cy="55" r="10" fill="#2c5fc8"/><path d="M45 55h10" stroke="#fff" stroke-width="2"/>
+      <path d="M170 55h30" stroke="#cf3b35" stroke-width="2.6"/><path d="M200 50l9 5-9 5z" fill="#cf3b35"/><path d="M170 61h-30" stroke="#2c5fc8" stroke-width="2.6"/><path d="M140 56l-9 5 9 5z" fill="#2c5fc8"/></svg>
+    <div class="tag">例題 5｜靜電屏蔽</div>
+    <h2>金屬球殼上的感應電荷</h2>
+    <p>導體內合電場為零 → 感應電荷的電場 = −外電場。附 113 分科電力線題。</p>
+  </a>
+</div>
+
+<section class="card howto">
+  <h3>使用方式</h3>
+  <ul>
+    <li><b>先想再看：</b>題目直接顯示，選擇題點選項就能核對；「引導提示」一次打開一步，「詳細解說」含完整計算與常見錯誤。</li>
+    <li><b>模擬動畫：</b>可以拖曳畫面中的點、調整滑桿；解說裡的「▶」按鈕會把模擬切到對應的情境。</li>
+    <li><b>上課投影：</b>大螢幕時模擬固定在右側，邊講解邊操作；手機也能使用。</li>
+  </ul>
+</section>
+
+<section class="card cheat">
+  <h3>本節重點速查</h3>
+  <table class="tb">
+    <tr><th>情況</th><th>電場</th></tr>
+    <tr><td>點電荷 <i class="v">Q</i>，距離 <i class="v">r</i></td><td><i class="v">E</i> = <i class="v">kQ</i>/<i class="v">r</i>²，正電荷指離、負電荷指向</td></tr>
+    <tr><td>多個電荷</td><td>各自的電場做<b>向量</b>相加（疊加原理）</td></tr>
+    <tr><td>均勻帶電球面（金屬球）</td><td>外：<i class="v">kQ</i>/<i class="v">r</i>²；內：0</td></tr>
+    <tr><td>帶電圓環軸上距環心 <i class="v">x</i></td><td><i class="v">kQx</i>/(<i class="v">R</i>² + <i class="v">x</i>²)<sup>3/2</sup></td></tr>
+    <tr><td>平行板之間</td><td>均勻電場，帶電質點作等加速度運動 <i class="v">a</i> = <i class="v">qE</i>/<i class="v">m</i></td></tr>
+    <tr><td>靜電平衡的導體</td><td>內部與空腔合電場 0；電力線垂直表面；電荷在表面</td></tr>
+  </table>
+</section>
+
+<footer>
+  <p>Claude 版｜屬於 <a href="../">claude-sims 互動物理模擬總庫</a>。題目取自高雄中學物理講義第 12 章靜電學 §12-2；解說與模擬由 Claude 製作，物理核心稽核見 <a href="https://github.com/addielu-phy/claude-sims/tree/main/efield-12-2">VALIDATION.md</a>。MIT License。</p>
+</footer>
+</div>
+</body>
+</html>

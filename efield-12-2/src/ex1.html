@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>例題 1：兩點電荷在中垂線上的電場｜12-2 電場（Claude 版）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%224%22 cy=%2210%22 r=%223%22 fill=%22%23cf3b35%22/%3E%3Ccircle cx=%2212%22 cy=%2210%22 r=%223%22 fill=%22%23cf3b35%22/%3E%3Cpath d=%22M8 9V2%22 stroke=%22%237a3db8%22 stroke-width=%221.6%22/%3E%3C/svg%3E">
+<meta name="description" content="高中物理 12-2 電場 例題 1：兩個點電荷在中垂線上的電場。互動模擬看 E₁、E₂ 的向量疊加與分量抵消，附引導提示、詳細解說與兩題類題。Claude 版。">
+<style>/*@@COMMON_CSS@@*/</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <span class="badge"><span class="dot"></span>Claude 版</span><span class="crumbs"><a href="../../">claude-sims</a> › <a href="../">§12-2 電場與電力線</a> › 例題 1</span>
+  <h1>例題 1｜兩個點電荷在中垂線上的電場</h1>
+  <p class="sub">電場是向量：先畫出每個電荷的電場，再看對稱性——哪個分量會互相抵消？</p>
+  <nav class="exnav" aria-label="例題切換">
+    <a href="./" aria-current="page">例題 1 兩點電荷</a><a href="../ex2/">例題 2 帶電圓環</a><a href="../ex3/">例題 3 同心球與球殼</a><a href="../ex4/">例題 4 平行板加速</a><a href="../ex5/">例題 5 感應電荷</a><a href="../">↩ 目錄</a>
+  </nav>
+</header>
+
+<main class="layout">
+<!-- ================= 題目 ================= -->
+<section class="problem card" id="problem">
+  <h2>例題 1</h2>
+  <p class="qtext">兩帶電量均為 <i class="v">+q</i> 之固定帶電體相距 2<i class="v">L</i>，則</p>
+  <figure class="fig">
+    <svg width="330" height="178" viewBox="0 0 330 178" role="img" aria-label="兩電荷相距 2L，P 在中垂線上距中點 x">
+      <line x1="60" y1="130" x2="270" y2="130" stroke="#8a929c" stroke-dasharray="5 4"/>
+      <line x1="165" y1="146" x2="165" y2="16" stroke="#8a929c" stroke-dasharray="5 4"/>
+      <line x1="60" y1="130" x2="165" y2="44" stroke="#c0c5cc"/><line x1="270" y1="130" x2="165" y2="44" stroke="#c0c5cc"/>
+      <circle cx="60" cy="130" r="11" fill="#cf3b35"/><path d="M54 130h12M60 124v12" stroke="#fff" stroke-width="2"/>
+      <circle cx="270" cy="130" r="11" fill="#cf3b35"/><path d="M264 130h12M270 124v12" stroke="#fff" stroke-width="2"/>
+      <circle cx="165" cy="44" r="5" fill="#fff" stroke="#7a3db8" stroke-width="2.5"/>
+      <circle cx="165" cy="130" r="3" fill="#1d2632"/>
+      <text x="172" y="40" font-size="15" font-style="italic" font-family="Times New Roman">P</text>
+      <text x="150" y="146" font-size="14" font-style="italic" font-family="Times New Roman">O</text>
+      <text x="44" y="112" font-size="15" font-family="Times New Roman">+<tspan font-style="italic">q</tspan></text>
+      <text x="262" y="112" font-size="15" font-family="Times New Roman">+<tspan font-style="italic">q</tspan></text>
+      <path d="M180 47v80" stroke="#7a3db8" stroke-width="1.2"/><path d="M176 50l4-6 4 6M176 124l4 6 4-6" fill="none" stroke="#7a3db8" stroke-width="1.2"/>
+      <text x="186" y="92" font-size="15" font-style="italic" font-family="Times New Roman" fill="#7a3db8">x</text>
+      <path d="M60 156h210" stroke="#5b6674"/><path d="M60 151v10M270 151v10" stroke="#5b6674"/>
+      <text x="158" y="172" font-size="14" font-family="Times New Roman" fill="#5b6674">2<tspan font-style="italic">L</tspan></text>
+    </svg>
+    <figcaption>示意圖（依題意重繪）</figcaption>
+  </figure>
+  <div class="sq"><span class="lead">(1)</span> 在連線中央垂直線上距中點 <i class="v">x</i> 處之電場強度為何？
+    <div class="choices" data-ans="E" data-fb="fb1">
+      <button class="opt" data-k="A" data-why="兩個電場大小相等，但只有在中點 O（x = 0）才方向相反而抵消；其他位置不會是 0。">(A) 0</button>
+      <button class="opt" data-k="B" data-why="這只是「一個」電荷的電場大小 kq/r²，還沒做向量相加。">(B) <span class="fr"><span><i class="v">kq</i></span><span><i class="v">x</i><sup>2</sup>+<i class="v">L</i><sup>2</sup></span></span></button>
+      <button class="opt" data-k="C" data-why="電場是向量，不能把大小直接相加；而且 x = 0 時答案應該是 0，這個選項卻不是。">(C) <span class="fr"><span>4<i class="v">kq</i></span><span><i class="v">x</i><sup>2</sup>+<i class="v">L</i><sup>2</sup></span></span></button>
+      <button class="opt" data-k="D" data-why="這是「一正一負」時的答案（第 2 小題）。同號時留下來的是沿中垂線的分量，要乘 cosθ = x/r。">(D) <span class="fr"><span>2<i class="v">kqL</i></span><span>(<i class="v">x</i><sup>2</sup>+<i class="v">L</i><sup>2</sup>)<sup>3/2</sup></span></span></button>
+      <button class="opt" data-k="E" data-why="對！水平分量抵消，鉛直分量相加：E = 2·(kq/r²)·(x/r)。">(E) <span class="fr"><span>2<i class="v">kxq</i></span><span>(<i class="v">x</i><sup>2</sup>+<i class="v">L</i><sup>2</sup>)<sup>3/2</sup></span></span></button>
+    </div>
+    <p class="fb" id="fb1"></p>
+  </div>
+  <div class="sq"><span class="lead">(2)</span> 若其中之一帶電體是帶 <i class="v">−q</i>，則應選上列何者？
+    <div class="choices" data-ans="D" data-fb="fb2">
+      <button class="opt" data-k="A" data-why="一正一負時，P 點兩個電場的水平分量同方向，不會抵消。">(A)</button>
+      <button class="opt" data-k="B" data-why="只是單一電荷的電場大小，還沒做向量相加。">(B)</button>
+      <button class="opt" data-k="C" data-why="檢查 x = 0：兩電場同向，各為 kq/L²，合起來應是 2kq/L²，不是 4kq/L²。">(C)</button>
+      <button class="opt" data-k="D" data-why="對！鉛直分量抵消，水平分量相加：E = 2·(kq/r²)·(L/r)。">(D)</button>
+      <button class="opt" data-k="E" data-why="這是兩個同號時的答案。換成 −q 之後，哪個方向的分量會抵消？">(E)</button>
+    </div>
+    <p class="fb" id="fb2"></p>
+  </div>
+  <p class="note">點選選項即可核對；想不出來就先玩右邊（手機在下方）的模擬，或打開引導提示。</p>
+  <div class="reveal-bar">
+    <button class="rbtn" data-toggle="guide"><span class="chev">▸</span>引導提示 <small>一步一步想</small></button>
+    <button class="rbtn" data-toggle="sol"><span class="chev">▸</span>詳細解說</button>
+  </div>
+</section>
+
+<!-- ================= 模擬 ================= -->
+<section class="lab card" id="lab" aria-label="互動模擬">
+  <div class="lab-head">
+    <h2>互動模擬：電場的疊加</h2>
+    <div class="seg" id="modeSeg" role="group" aria-label="情境">
+      <button data-v="same" aria-pressed="true">(1) +q、+q</button>
+      <button data-v="opp" aria-pressed="false">(2) +q、−q</button>
+      <button data-v="r1" aria-pressed="false">類題 1</button>
+      <button data-v="r2" aria-pressed="false">類題 2</button>
+    </div>
+  </div>
+  <div class="canvas-box"><canvas id="scene" aria-label="點電荷與 P 點電場向量的模擬畫面；可拖曳 P 點"></canvas><div class="hud" id="hud"></div></div>
+  <div class="controls">
+    <div class="ctl"><label for="xs"><span id="xsLab">P 到中點的距離 x</span><b id="xsVal">1.00 L</b></label><input type="range" id="xs" min="-3" max="3" step="0.01" value="1.5"></div>
+    <div class="ctl" style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap">
+      <button class="btn primary" id="scanBtn">▶ 掃描</button>
+      <button class="btn" id="resetBtn">重設</button>
+    </div>
+    <div class="toggles">
+      <label><input type="checkbox" id="tLines" checked>電力線</label>
+      <label><input type="checkbox" id="tE12" checked>各電荷的電場</label>
+      <label><input type="checkbox" id="tComps">分量分解</label>
+      <label><input type="checkbox" id="tDist">距離 r 與夾角</label>
+      <label><input type="checkbox" id="tLock" checked><span id="lockLab">P 只在中垂線上</span></label>
+    </div>
+  </div>
+  <div class="readout" id="readout" aria-live="polite"></div>
+  <div class="graph-box"><canvas id="graph" aria-label="電場隨位置變化的圖"></canvas>
+    <div class="legend" id="legend"></div>
+  </div>
+</section>
+
+<!-- ================= 引導與解說 ================= -->
+<div class="panels">
+<section class="panel card guide" id="guide" hidden>
+  <h3>引導提示</h3>
+  <p class="think">一次打開一個提示，先自己想，再往下看。</p>
+  <ol class="hints">
+    <li>先畫圖、定座標：兩電荷放在 (−<i class="v">L</i>, 0) 與 (<i class="v">L</i>, 0)，<i class="v">P</i> 在中垂線上 (0, <i class="v">x</i>)。<i class="v">P</i> 到兩個電荷的距離各是多少？<br><button class="btn demo" data-demo="dist">在模擬中看距離</button></li>
+    <li>兩段距離一樣：<i class="v">r</i> = √(<i class="v">x</i>² + <i class="v">L</i>²)。所以兩電荷在 <i class="v">P</i> 的電場<b>大小相同</b>，都是 <i class="v">kq</i>/<i class="v">r</i>²。方向呢？（正電荷的電場「指離」電荷。）<br><button class="btn demo" data-demo="vectors">看 E₁、E₂ 的方向</button></li>
+    <li><i class="v">E</i><sub>1</sub>、<i class="v">E</i><sub>2</sub> 大小相等、左右對稱。把它們各拆成「水平（平行連線）」與「鉛直（沿中垂線）」兩個分量——哪一組會互相抵消？<br><button class="btn demo" data-demo="components">看分量</button></li>
+    <li>水平分量抵消，鉛直分量相加。每個鉛直分量是 <i class="v">E</i><sub>1</sub> cos<i class="v">θ</i>，其中 <i class="v">θ</i> 是 <i class="v">r</i> 與中垂線的夾角，cos<i class="v">θ</i> = <i class="v">x</i>/<i class="v">r</i>。把兩個加起來，再把 <i class="v">r</i> 換成 √(<i class="v">x</i>² + <i class="v">L</i>²)。</li>
+    <li>第 (2) 小題：把一個換成 <i class="v">−q</i>。負電荷的電場「指向」它自己。這次哪個分量抵消、哪個留下？（sin<i class="v">θ</i> = <i class="v">L</i>/<i class="v">r</i>）<br><button class="btn demo" data-demo="opposite">切到一正一負</button></li>
+    <li>選完答案，用極端情況檢查：<i class="v">x</i> = 0（中點）時，兩種情況的電場各應該是多少？哪些選項符合？<br><button class="btn demo" data-demo="origin">把 P 放到中點</button></li>
+  </ol>
+  <div class="hint-ctl">
+    <button class="btn primary next-hint">顯示第 1 個提示</button>
+    <button class="btn all-hints">全部顯示</button>
+    <button class="btn reset-hints">重來</button>
+  </div>
+</section>
+
+<section class="panel card" id="sol" hidden>
+  <h3>詳細解說</h3>
+  <h4>解題前的設定</h4>
+  <p>把兩電荷放在 (−<i class="v">L</i>, 0)、(<i class="v">L</i>, 0)，中點 <i class="v">O</i> 為原點，<i class="v">P</i> = (0, <i class="v">x</i>)。令 <i class="v">θ</i> 為「電荷→<i class="v">P</i>」連線與中垂線的夾角。</p>
+  <ol class="steps">
+    <li><b>找距離與角度。</b>
+      <span class="eq"><i>r</i> = √(<i>x</i>² + <i>L</i>²)，　cos<i>θ</i> = <span class="fr"><span><i>x</i></span><span><i>r</i></span></span>，　sin<i>θ</i> = <span class="fr"><span><i>L</i></span><span><i>r</i></span></span></span></li>
+    <li><b>每個電荷單獨在 P 的電場大小</b>（兩者相同）：
+      <span class="eq"><i>E</i><sub>1</sub> = <i>E</i><sub>2</sub> = <span class="fr"><span><i>kq</i></span><span><i>r</i><sup>2</sup></span></span> = <span class="fr"><span><i>kq</i></span><span><i>x</i><sup>2</sup> + <i>L</i><sup>2</sup></span></span></span></li>
+    <li><b>(1) 兩個都是 +q：</b>兩電場都「指離」各自的電荷。水平分量大小相等、方向相反 → <b>抵消</b>；鉛直分量同方向 → <b>相加</b>。
+      <span class="eq"><i>E</i> = 2<i>E</i><sub>1</sub>cos<i>θ</i> = 2 · <span class="fr"><span><i>kq</i></span><span><i>x</i><sup>2</sup> + <i>L</i><sup>2</sup></span></span> · <span class="fr"><span><i>x</i></span><span>√(<i>x</i><sup>2</sup> + <i>L</i><sup>2</sup>)</span></span> = <span class="fr"><span>2<i>kqx</i></span><span>(<i>x</i><sup>2</sup> + <i>L</i><sup>2</sup>)<sup>3/2</sup></span></span></span>
+      方向：沿中垂線、背離中點 <i class="v">O</i>。<button class="btn demo" data-demo="components">看分量抵消</button></li>
+    <li><b>(2) 一個 +q、一個 −q：</b>+q 的電場指離 +q，−q 的電場指向 −q。這次<b>鉛直分量抵消</b>，水平分量都朝「+q → −q」的方向 → <b>相加</b>。
+      <span class="eq"><i>E</i> = 2<i>E</i><sub>1</sub>sin<i>θ</i> = 2 · <span class="fr"><span><i>kq</i></span><span><i>x</i><sup>2</sup> + <i>L</i><sup>2</sup></span></span> · <span class="fr"><span><i>L</i></span><span>√(<i>x</i><sup>2</sup> + <i>L</i><sup>2</sup>)</span></span> = <span class="fr"><span>2<i>kqL</i></span><span>(<i>x</i><sup>2</sup> + <i>L</i><sup>2</sup>)<sup>3/2</sup></span></span></span>
+      方向：平行兩電荷的連線，由 +q 那側指向 −q 那側。<button class="btn demo" data-demo="opposite">看一正一負</button></li>
+  </ol>
+  <div class="ans">答案：(1) <b>(E)</b>　(2) <b>(D)</b></div>
+
+  <h4>用極端情況檢查（考場上最快的排除法）</h4>
+  <table class="tb">
+    <tr><th></th><th><i class="v">x</i> = 0（中點）</th><th><i class="v">x</i> ≫ <i class="v">L</i>（很遠）</th></tr>
+    <tr><th>(1) +q、+q</th><td>兩電場等大反向 → <b>0</b></td><td>≈ 2<i class="v">kq</i>/<i class="v">x</i>²，像一個 2q 的點電荷</td></tr>
+    <tr><th>(2) +q、−q</th><td>兩電場同向 → <b>2<i class="v">kq</i>/<i class="v">L</i>²</b></td><td>≈ 2<i class="v">kqL</i>/<i class="v">x</i>³，比點電荷衰減得更快</td></tr>
+  </table>
+  <p>代入 <i class="v">x</i> = 0：第 (1) 小題只有 (A)、(E) 等於 0，而 (A) 處處為 0 不合理 → 選 (E)；第 (2) 小題只有 (D) 等於 2<i class="v">kq</i>/<i class="v">L</i>²。</p>
+  <p class="note">小陷阱：在 <i class="v">x</i> = <i class="v">L</i> 這一點 (D)、(E) 的數值剛好相同（都是 0.707 <i class="v">kq</i>/<i class="v">L</i>²），所以用代數字檢查時不要選 <i class="v">x</i> = <i class="v">L</i>。</p>
+  <p><button class="btn demo" data-demo="origin">P 放到中點</button> <button class="btn demo" data-demo="far">P 移到遠處</button></p>
+  <div class="tipbox">(2) 的情況叫做<b>電偶極</b>：從很遠的地方看，正負電荷幾乎重疊、電場幾乎互相抵消，所以電場隨 1/<i class="v">x</i>³ 減弱，比單一點電荷的 1/<i class="v">x</i>² 快。</div>
+
+  <h4>延伸：中垂線上哪裡電場最強？</h4>
+  <p>(1) 的電場在中點是 0，到很遠處又趨近 0，所以中間一定有最大值。對 <i class="v">E</i>(<i class="v">x</i>) 微分令其為 0，可得</p>
+  <span class="eq"><i>x</i> = <span class="fr"><span><i>L</i></span><span>√2</span></span>　時，　<i>E</i><sub>max</sub> = <span class="fr"><span>4<i>kq</i></span><span>3√3 <i>L</i><sup>2</sup></span></span> ≈ 0.770 <span class="fr"><span><i>kq</i></span><span><i>L</i><sup>2</sup></span></span></span>
+  <p>沒學微分也沒關係：在模擬下方的圖上拖曳，就能找到最高點。<button class="btn demo" data-demo="max">P 放到最大值處</button></p>
+
+  <h4>常見錯誤</h4>
+  <div class="warnbox">
+    ① 把兩個電場的「大小」直接相加，得到 2<i class="v">kq</i>/<i class="v">r</i>²——忘了電場是向量。<br>
+    ② cos 與 sin 搞混：用 <i class="v">x</i> = 0 或 <i class="v">x</i> → ∞ 檢查就不會錯。<br>
+    ③ 負電荷的電場方向畫反：負電荷的電場<b>指向</b>負電荷。
+  </div>
+</section>
+</div>
+
+<!-- ================= 類題 ================= -->
+<div class="related">
+<section class="card">
+  <h2>類題 1</h2>
+  <p class="qtext">有 A、B 二點電荷，A 帶電 9<i class="v">e</i>，B 帶電 −4<i class="v">e</i>，A、B 相距 2 埃，則何處電場為零？</p>
+  <div class="choices" data-ans="E" data-fb="fbr1" style="flex-direction:column;align-items:flex-start">
+    <button class="opt" data-k="A" data-why="A、B 之間：A（正）的電場向右推、B（負）的電場向右拉，兩者同向，不可能抵消。">(A) 在 A、B 線段距 B 為 2/3 埃</button>
+    <button class="opt" data-k="B" data-why="A、B 之間兩電場同向（都指向 B），不可能為零。">(B) 在 A、B 線段上距 B 為 0.6 埃</button>
+    <button class="opt" data-k="C" data-why="代入檢查：距 B 1 埃、距 A 3 埃，9/3² = 1，4/1² = 4，不相等。">(C) 在 A、B 延長線上距 B 為 1 埃</button>
+    <button class="opt" data-k="D" data-why="代入檢查：距 B 2 埃、距 A 4 埃，9/4² ≈ 0.56，4/2² = 1，不相等。">(D) 在 A、B 延長線上距 B 為 2 埃</button>
+    <button class="opt" data-k="E" data-why="對！距 B 4 埃、距 A 6 埃：9/6² = 4/4² = 0.25。">(E) 在 A、B 延長線上距 B 為 4 埃</button>
+  </div>
+  <p class="fb" id="fbr1"></p>
+  <div class="reveal-bar"><button class="rbtn" data-toggle="r1sol"><span class="chev">▸</span>類題 1 解說</button></div>
+  <div class="panel" id="r1sol" hidden>
+    <p><b>第一步：零點在哪一區？</b>兩個電場要抵消，必須大小相等、方向相反，所以零點一定在 A、B 連線（或延長線）上。</p>
+    <p>・A、B 之間：A 的電場指離 A（向 B）、B 的電場指向 B，<b>同方向</b> → 不可能為零。<br>
+       ・A 的外側：離 A 近、A 的電量又大，A 的電場一定比較強 → 不可能為零。<br>
+       ・B 的外側：離電量大的 A 遠、離電量小的 B 近，有機會平衡 ✔</p>
+    <p class="tipbox">口訣：異號電荷的電場零點在連線<b>外側</b>、靠近<b>電量較小</b>的那一個。</p>
+    <p><b>第二步：列式。</b>設零點在 B 外側、距 B 為 <i class="v">y</i>（埃）：</p>
+    <span class="eq"><span class="fr"><span><i>k</i>(9<i>e</i>)</span><span>(2 + <i>y</i>)<sup>2</sup></span></span> = <span class="fr"><span><i>k</i>(4<i>e</i>)</span><span><i>y</i><sup>2</sup></span></span>　⇒　<span class="fr"><span>3</span><span>2 + <i>y</i></span></span> = <span class="fr"><span>2</span><span><i>y</i></span></span>　⇒　3<i>y</i> = 4 + 2<i>y</i>　⇒　<i>y</i> = 4 埃</span>
+    <div class="ans">答案：<b>(E)</b>　在 A、B 延長線上、B 的外側，距 B 4 埃（距 A 6 埃）。</div>
+    <p><button class="btn demo" data-demo="r1">在模擬中看零點</button> <button class="btn demo" data-demo="r1mid">看 A、B 之間</button></p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>類題 2</h2>
+  <p class="qtext">在邊長為 <i class="v">L</i> 的正三角形頂點上各置有一電荷（如圖），則三角形重心處之電場強度為：</p>
+  <figure class="fig">
+    <svg width="220" height="150" viewBox="0 0 220 150" role="img" aria-label="正三角形，上頂點 −2Q，下面兩頂點各 Q，邊長 L">
+      <path d="M50 125 L170 125 L110 21 Z" fill="none" stroke="#1d2632" stroke-width="1.5"/>
+      <text x="96" y="15" font-size="15" font-family="Times New Roman">−2<tspan font-style="italic">Q</tspan></text>
+      <text x="30" y="135" font-size="15" font-style="italic" font-family="Times New Roman">Q</text>
+      <text x="178" y="135" font-size="15" font-style="italic" font-family="Times New Roman">Q</text>
+      <text x="64" y="72" font-size="14" font-style="italic" font-family="Times New Roman">L</text>
+      <text x="148" y="72" font-size="14" font-style="italic" font-family="Times New Roman">L</text>
+      <text x="106" y="145" font-size="14" font-style="italic" font-family="Times New Roman">L</text>
+      <circle cx="110" cy="90.3" r="3" fill="#7a3db8"/>
+    </svg>
+  </figure>
+  <div class="choices" data-ans="A" data-fb="fbr2">
+    <button class="opt" data-k="A" data-why="對！兩個 Q 合起來 3kQ/L² 向上，−2Q 的 6kQ/L² 也向上，共 9kQ/L²。">(A) 9<i class="v">kQ</i>/<i class="v">L</i>²</button>
+    <button class="opt" data-k="B" data-why="3kQ/L² 只是一個 Q 在重心的電場大小。還要做三個向量的合成。">(B) 3<i class="v">kQ</i>/<i class="v">L</i>²</button>
+    <button class="opt" data-k="C" data-why="重心到頂點的距離是 L/√3，不是 3L/2；r² = L²/3。">(C) 4<i class="v">kQ</i>/9<i class="v">L</i>²</button>
+    <button class="opt" data-k="D" data-why="檢查距離：重心到頂點 r = L/√3，所以 kQ/r² = 3kQ/L²，數值會比 kQ/L² 大。">(D) <i class="v">kQ</i>/9<i class="v">L</i>²</button>
+  </div>
+  <p class="fb" id="fbr2"></p>
+  <div class="reveal-bar"><button class="rbtn" data-toggle="r2sol"><span class="chev">▸</span>類題 2 解說</button></div>
+  <div class="panel" id="r2sol" hidden>
+    <p><b>距離：</b>重心到每個頂點 <i class="v">r</i> = <span class="fr"><span>2</span><span>3</span></span> × <span class="fr"><span>√3</span><span>2</span></span><i class="v">L</i> = <span class="fr"><span><i class="v">L</i></span><span>√3</span></span>，所以 <span class="fr"><span><i class="v">kQ</i></span><span><i class="v">r</i>²</span></span> = <span class="fr"><span>3<i class="v">kQ</i></span><span><i class="v">L</i>²</span></span>。</p>
+    <p><b>解法一（直接合成）：</b></p>
+    <p>・兩個 +Q：各 3<i class="v">kQ</i>/<i class="v">L</i>²，方向指離各自頂點，和中線夾 60°。水平分量抵消，鉛直分量 2 × 3 × cos60° = 3 → 3<i class="v">kQ</i>/<i class="v">L</i>² 向上。<br>
+       ・−2Q：大小 2 × 3 = 6<i class="v">kQ</i>/<i class="v">L</i>²，指向 −2Q（向上）。<br>
+       ・合電場 = 3 + 6 = <b>9<i class="v">kQ</i>/<i class="v">L</i>²</b>，指向 −2Q。</p>
+    <p><b>解法二（拆電荷的妙招）：</b>把 −2Q 看成 (+Q) + (−3Q)。三個頂點都放 +Q 時，重心的電場因對稱為 0；剩下的 −3Q 單獨產生 3 × 3 = 9<i class="v">kQ</i>/<i class="v">L</i>²，指向頂點。一步到位！</p>
+    <div class="ans">答案：<b>(A)</b>　9<i class="v">kQ</i>/<i class="v">L</i>²，方向指向 −2Q。</div>
+    <p><button class="btn demo" data-demo="r2">在模擬中看三個向量</button></p>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <p>Claude 版｜屬於 <a href="../../">claude-sims 互動物理模擬總庫</a> › <a href="../">12-2 電場例題</a>。題目取自高雄中學物理講義第 12 章靜電學 §12-2（例題 1、類題 1、類題 2），圖依題意重繪；解說與模擬由 Claude 製作。物理核心稽核見 <a href="https://github.com/addielu-phy/claude-sims/tree/main/efield-12-2">VALIDATION.md</a>。MIT License。</p>
+</footer>
+</div>
+
+<script>/*@@COMMON_JS@@*/</script>
+<script id="physics-core">
+/* 物理核心（k = 1）：點電荷電場疊加與題目公式 */
+var P = (function () {
+  function field(charges, x, y) {
+    var ex = 0, ey = 0;
+    for (var i = 0; i < charges.length; i++) {
+      var c = charges[i], dx = x - c.x, dy = y - c.y, r2 = dx * dx + dy * dy, r = Math.sqrt(r2), f = c.q / (r2 * r);
+      ex += f * dx; ey += f * dy;
+    }
+    return [ex, ey];
+  }
+  function parts(charges, x, y) {
+    return charges.map(function (c) { return field([c], x, y); });
+  }
+  // 例題 1（q = L = 1）：電荷在 (−1,0)、(1,0)，P = (0,x)
+  function bisectorSame(x) { return 2 * x / Math.pow(x * x + 1, 1.5); } // 沿中垂線分量
+  function bisectorOpp(x) { return 2 / Math.pow(x * x + 1, 1.5); }      // 平行連線，由 +q 指向 −q
+  var choices = {
+    A: function () { return 0; },
+    B: function (x) { return 1 / (x * x + 1); },
+    C: function (x) { return 4 / (x * x + 1); },
+    D: function (x) { return 2 / Math.pow(x * x + 1, 1.5); },
+    E: function (x) { return 2 * x / Math.pow(x * x + 1, 1.5); }
+  };
+  var xMax = 1 / Math.SQRT2, Emax = 4 / (3 * Math.sqrt(3));
+  // 類題 1：A(+9e) 在 0、B(−4e) 在 2 埃
+  var R1 = [{ x: 0, y: 0, q: 9 }, { x: 2, y: 0, q: -4 }];
+  function axisR1(x) { return field(R1, x, 0)[0]; }
+  var r1Zero = 6; // 距 B 4 埃
+  // 類題 2：邊長 2 的正三角形（顯示時 × L² = 4 換成 kQ/L²）
+  var TRI = [{ x: -1, y: 0, q: 1 }, { x: 1, y: 0, q: 1 }, { x: 0, y: Math.sqrt(3), q: -2 }];
+  var centroid = [0, Math.sqrt(3) / 3], triUnit = 4;
+  return { field: field, parts: parts, bisectorSame: bisectorSame, bisectorOpp: bisectorOpp, choices: choices,
+    xMax: xMax, Emax: Emax, R1: R1, axisR1: axisR1, r1Zero: r1Zero, TRI: TRI, centroid: centroid, triUnit: triUnit };
+})();
+if (typeof module !== 'undefined') module.exports = P;
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = U.$, SQ3 = Math.sqrt(3);
+  var COL = ['#e0662a', '#2f8f6b', '#8a5a2b'], NET = '#7a3db8';
+  var MODES = {
+    same: { charges: [{ x: -1, y: 0, q: 1, lab: '+q' }, { x: 1, y: 0, q: 1, lab: '+q' }], cx: 0, cy: 0, half: 3.5, halfV: 3.2, unit: 'kq/L²', uf: 1, vs: 2.2, perQ: 14,
+      line: 'bis', pmin: -3, pmax: 3, p0: 1.5, plab: 'P 到中點的距離 x', lock: 'P 只在中垂線上' },
+    opp: { charges: [{ x: -1, y: 0, q: 1, lab: '+q' }, { x: 1, y: 0, q: -1, lab: '−q' }], cx: 0, cy: 0, half: 3.5, halfV: 3.2, unit: 'kq/L²', uf: 1, vs: 2.2, perQ: 14,
+      line: 'bis', pmin: -3, pmax: 3, p0: 1.5, plab: 'P 到中點的距離 x', lock: 'P 只在中垂線上' },
+    r1: { charges: [{ x: 0, y: 0, q: 9, lab: 'A +9e' }, { x: 2, y: 0, q: -4, lab: 'B −4e' }], cx: 3, cy: 0, half: 5.1, halfV: 2.6, unit: 'ke/Å²', uf: 1, vs: 2, perQ: 3,
+      line: 'axis', pmin: -1.8, pmax: 7.8, p0: 4, plab: 'P 的位置（A 為原點）', lock: 'P 只在 AB 連線上' },
+    r2: { charges: [{ x: -1, y: 0, q: 1, lab: 'Q' }, { x: 1, y: 0, q: 1, lab: 'Q' }, { x: 0, y: SQ3, q: -2, lab: '−2Q' }], cx: 0, cy: 0.75, half: 2.8, halfV: 2.2, unit: 'kQ/L²', uf: 4, vs: 0.42, perQ: 9,
+      line: 'med', pmin: -0.4, pmax: 1.55, p0: SQ3 / 3, plab: 'P 沿中線的高度（底邊為 0）', lock: 'P 只在中線上' }
+  };
+  var S = { mode: 'same', p: [0, 1], lines: true, e12: true, comps: false, dist: false, lock: true };
+  var anim = null, lines = [], view = {};
+  var cv = $('#scene'), gcv = $('#graph'), C, G;
+  function M() { return MODES[S.mode]; }
+  function Ef(x, y) { return P.field(M().charges, x, y); }
+
+  /* ---------- 座標 ---------- */
+  function setView() {
+    var m = M(), s = Math.min(C.w / (2 * m.half), C.h / (2 * m.halfV));
+    view = { s: s, cx: m.cx, cy: m.cy };
+    view.x0 = m.cx - C.w / (2 * s); view.x1 = m.cx + C.w / (2 * s);
+    view.y0 = m.cy - C.h / (2 * s); view.y1 = m.cy + C.h / (2 * s);
+  }
+  function W2S(x, y) { return [C.w / 2 + (x - view.cx) * view.s, C.h / 2 - (y - view.cy) * view.s]; }
+  function S2W(px, py) { return [view.cx + (px - C.w / 2) / view.s, view.cy - (py - C.h / 2) / view.s]; }
+  function param() { var m = M(); return m.line === 'axis' ? S.p[0] : S.p[1]; }
+  function onLine() { var m = M(); return m.line === 'axis' ? Math.abs(S.p[1]) < 1e-9 : Math.abs(S.p[0]) < 1e-9; }
+  function setParam(v) {
+    var m = M(); v = Math.max(m.pmin, Math.min(m.pmax, v));
+    if (m.line === 'axis') m.charges.forEach(function (c) { if (Math.abs(v - c.x) < 0.12) v = c.x + (v >= c.x ? 0.12 : -0.12); });
+    S.p = m.line === 'axis' ? [v, 0] : [0, v];
+  }
+
+  /* ---------- 電力線 ---------- */
+  function computeLines() {
+    var m = M(), ch = m.charges, out = [];
+    var b = { x0: view.x0 - 0.2, x1: view.x1 + 0.2, y0: view.y0 - 0.2, y1: view.y1 + 0.2 };
+    function stop(x, y) {
+      for (var i = 0; i < ch.length; i++) if (Math.hypot(x - ch[i].x, y - ch[i].y) < 0.045) return 'c' + i;
+      if (x < b.x0 || x > b.x1 || y < b.y0 || y > b.y1) return 'out';
+      return null;
+    }
+    ch.forEach(function (c) {
+      var n = Math.max(2, Math.round(Math.abs(c.q) * m.perQ)), sg = c.q > 0 ? 1 : -1;
+      for (var k = 0; k < n; k++) {
+        var a = (k + 0.5) / n * 2 * Math.PI;
+        var res = U.trace(Ef, c.x + 0.055 * Math.cos(a), c.y + 0.055 * Math.sin(a), sg, { h: 0.012, max: 3000, stop: stop });
+        if (sg < 0 && res.end.charAt(0) === 'c' && ch[+res.end.slice(1)].q > 0) continue;
+        if (sg < 0) res.pts.reverse();
+        out.push(res.pts);
+      }
+    });
+    lines = out;
+  }
+
+  /* ---------- 繪圖：場景 ---------- */
+  function drawScene() {
+    var ctx = C.ctx, m = M(), w = C.w, h = C.h;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#fbfaf6'; ctx.fillRect(0, 0, w, h);
+    // 格線
+    ctx.strokeStyle = '#efeadf'; ctx.lineWidth = 1;
+    for (var gx = Math.ceil(view.x0); gx <= view.x1; gx++) { var a = W2S(gx, 0)[0]; ctx.beginPath(); ctx.moveTo(a, 0); ctx.lineTo(a, h); ctx.stroke(); }
+    for (var gy = Math.ceil(view.y0); gy <= view.y1; gy++) { var bq = W2S(0, gy)[1]; ctx.beginPath(); ctx.moveTo(0, bq); ctx.lineTo(w, bq); ctx.stroke(); }
+    // 電力線
+    if (S.lines) lines.forEach(function (pts) { U.drawLine(ctx, pts.map(function (p) { return W2S(p[0], p[1]); }), '#b9bfc7', 1.1, [0.5]); });
+    // 輔助線
+    ctx.save(); ctx.setLineDash([6, 5]); ctx.strokeStyle = '#8a929c'; ctx.lineWidth = 1.2;
+    if (m.line === 'bis') {
+      var o = W2S(0, 0), l = W2S(-1, 0), r = W2S(1, 0);
+      ctx.beginPath(); ctx.moveTo(o[0], 0); ctx.lineTo(o[0], h); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(l[0], l[1]); ctx.lineTo(r[0], r[1]); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#1d2632'; ctx.beginPath(); ctx.arc(o[0], o[1], 3, 0, 7); ctx.fill();
+      U.text(ctx, 'O', o[0] - 6, o[1] + 14, { serif: true, italic: true, size: 15, align: 'right' });
+      U.text(ctx, 'L', (o[0] + l[0]) / 2, o[1] + 14, { serif: true, italic: true, size: 14, align: 'center', color: '#5b6674' });
+      U.text(ctx, 'L', (o[0] + r[0]) / 2, o[1] + 14, { serif: true, italic: true, size: 14, align: 'center', color: '#5b6674' });
+      U.text(ctx, '中垂線', o[0] + 6, 14, { size: 12, color: '#5b6674' });
+    } else if (m.line === 'axis') {
+      ctx.beginPath(); ctx.moveTo(0, W2S(0, 0)[1]); ctx.lineTo(w, W2S(0, 0)[1]); ctx.stroke();
+      ctx.setLineDash([]);
+      for (var t = -1; t <= 7; t++) { var tp = W2S(t, 0); ctx.beginPath(); ctx.moveTo(tp[0], tp[1] - 4); ctx.lineTo(tp[0], tp[1] + 4); ctx.stroke(); if (t !== 0 && t !== 2) U.text(ctx, t + ' Å', tp[0], tp[1] + 16, { size: 11, align: 'center', color: '#6b7380' }); }
+    } else {
+      ctx.setLineDash([]); ctx.strokeStyle = '#5b6674'; ctx.lineWidth = 1.4;
+      var v = m.charges.map(function (c) { return W2S(c.x, c.y); });
+      ctx.beginPath(); ctx.moveTo(v[0][0], v[0][1]); ctx.lineTo(v[1][0], v[1][1]); ctx.lineTo(v[2][0], v[2][1]); ctx.closePath(); ctx.stroke();
+      ctx.setLineDash([6, 5]); ctx.strokeStyle = '#8a929c';
+      ctx.beginPath(); ctx.moveTo(v[2][0], 0); ctx.lineTo(v[2][0], h); ctx.stroke();
+      ctx.setLineDash([]);
+      var g = W2S(P.centroid[0], P.centroid[1]);
+      ctx.strokeStyle = '#7a3db8'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(g[0] - 5, g[1] - 5); ctx.lineTo(g[0] + 5, g[1] + 5); ctx.moveTo(g[0] + 5, g[1] - 5); ctx.lineTo(g[0] - 5, g[1] + 5); ctx.stroke();
+      U.text(ctx, '重心', g[0] - 12, g[1] + 18, { size: 12, color: '#7a3db8', align: 'right' });
+      U.text(ctx, 'L', (v[0][0] + v[1][0]) / 2, v[0][1] + 16, { serif: true, italic: true, size: 14, align: 'center', color: '#5b6674' });
+    }
+    ctx.restore();
+
+    var p = W2S(S.p[0], S.p[1]);
+    // 距離與夾角
+    if (S.dist) {
+      m.charges.forEach(function (c, i) {
+        var cs = W2S(c.x, c.y), d = Math.hypot(S.p[0] - c.x, S.p[1] - c.y);
+        ctx.save(); ctx.strokeStyle = COL[i]; ctx.globalAlpha = 0.7; ctx.lineWidth = 1.3; ctx.setLineDash([3, 4]);
+        ctx.beginPath(); ctx.moveTo(cs[0], cs[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); ctx.restore();
+        var lab = m.line === 'axis' ? ((i ? '距 B ' : '距 A ') + U.fixed(d, 2) + ' Å') : ('r = ' + U.fixed(d * (m.uf === 4 ? 0.5 : 1), 2) + ' L');
+        U.text(ctx, lab, (cs[0] + p[0]) / 2 + (i ? 8 : -8), (cs[1] + p[1]) / 2 + (m.line === 'axis' ? (i ? 28 : -26) : 0), { size: 12.5, color: COL[i], align: i ? 'left' : 'right', bold: true });
+      });
+      if (m.line === 'bis' && onLine() && Math.abs(S.p[1]) > 0.08) {
+        var down = S.p[1] > 0 ? Math.PI / 2 : -Math.PI / 2, to = Math.atan2(W2S(1, 0)[1] - p[1], W2S(1, 0)[0] - p[0]);
+        ctx.strokeStyle = '#5b6674'; ctx.lineWidth = 1.2; ctx.beginPath();
+        ctx.arc(p[0], p[1], 30, Math.min(down, to), Math.max(down, to)); ctx.stroke();
+        var mid = (down + to) / 2;
+        U.text(ctx, 'θ', p[0] + 42 * Math.cos(mid), p[1] + 42 * Math.sin(mid), { serif: true, italic: true, size: 15, align: 'center' });
+      }
+    }
+    // 電荷
+    m.charges.forEach(function (c, i) {
+      var cs = W2S(c.x, c.y), rr = 11 + 2.2 * Math.sqrt(Math.abs(c.q));
+      U.charge(ctx, cs[0], cs[1], c.q, rr);
+      var below = m.line !== 'med' || i < 2;
+      U.text(ctx, c.lab, cs[0], cs[1] + (below ? rr + 13 : -rr - 12), { size: 14, bold: true, align: 'center', color: c.q > 0 ? '#b5222b' : '#2349a5' });
+      if (S.e12) U.text(ctx, 'E' + '₁₂₃'.charAt(i) + ' 來自此', cs[0], cs[1] + (below ? rr + 29 : -rr - 28), { size: 11, align: 'center', color: COL[i] });
+    });
+    // 向量
+    var parts = P.parts(m.charges, S.p[0], S.p[1]), net = Ef(S.p[0], S.p[1]);
+    var L = view.s * m.vs, cap = view.s * 2.2, big = 0;
+    parts.concat([net]).forEach(function (e) { big = Math.max(big, Math.hypot(e[0], e[1]) * L); });
+    var k = big > cap ? cap / big : 1;
+    function V(e) { return [e[0] * L * k, -e[1] * L * k]; }
+    if (S.e12) {
+      parts.forEach(function (e, i) {
+        var v = V(e);
+        if (S.comps) {
+          U.arrow(ctx, p[0], p[1], p[0] + v[0], p[1], COL[i], 1.6, { dash: [4, 3], alpha: 0.9 });
+          U.arrow(ctx, p[0], p[1], p[0], p[1] + v[1], COL[i], 1.6, { dash: [4, 3], alpha: 0.9 });
+          ctx.save(); ctx.strokeStyle = COL[i]; ctx.globalAlpha = 0.35; ctx.setLineDash([2, 3]); ctx.beginPath();
+          ctx.moveTo(p[0] + v[0], p[1]); ctx.lineTo(p[0] + v[0], p[1] + v[1]); ctx.lineTo(p[0], p[1] + v[1]); ctx.stroke(); ctx.restore();
+        }
+        U.arrow(ctx, p[0], p[1], p[0] + v[0], p[1] + v[1], COL[i], 2.6);
+        var lv = Math.hypot(v[0], v[1]) || 1;
+        U.text(ctx, 'E' + '₁₂₃'.charAt(i), p[0] + v[0] + v[0] / lv * 13, p[1] + v[1] + v[1] / lv * 13, { serif: true, italic: true, bold: true, size: 15, color: COL[i], align: 'center' });
+      });
+      if (parts.length === 2 && !S.comps) {
+        var a1 = V(parts[0]), a2 = V(parts[1]);
+        ctx.save(); ctx.strokeStyle = '#9a8fb0'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(p[0] + a1[0], p[1] + a1[1]); ctx.lineTo(p[0] + a1[0] + a2[0], p[1] + a1[1] + a2[1]); ctx.lineTo(p[0] + a2[0], p[1] + a2[1]); ctx.stroke(); ctx.restore();
+      }
+    }
+    var vn = V(net), En = Math.hypot(net[0], net[1]);
+    if (En * L * k > 1.5) {
+      U.arrow(ctx, p[0], p[1], p[0] + vn[0], p[1] + vn[1], NET, 4);
+      var ln = Math.hypot(vn[0], vn[1]);
+      U.text(ctx, 'E', p[0] + vn[0] + vn[0] / ln * 14, p[1] + vn[1] + vn[1] / ln * 14, { serif: true, italic: true, bold: true, size: 17, color: NET, align: 'center' });
+    }
+    // P 點
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = NET; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(p[0], p[1], 7, 0, 7); ctx.fill(); ctx.stroke();
+    U.text(ctx, 'P', p[0] - 12, p[1] - 12, { serif: true, italic: true, bold: true, size: 16, align: 'right' });
+    if (k < 1) U.text(ctx, '（P 太靠近電荷，箭頭已等比例縮短）', 8, C.h - 12, { size: 12, color: '#a86400' });
+    hud(net, parts);
+  }
+
+  function dirText(net) {
+    var m = M(), En = Math.hypot(net[0], net[1]);
+    var tiny = En * m.uf < 2e-3;
+    if (tiny) return { t: 'E ≈ 0：各電場互相抵消', ok: true };
+    var val = U.fixed(En * m.uf, 3) + ' ' + m.unit;
+    if (m.line === 'bis' && onLine()) {
+      if (S.mode === 'same') return { t: '合電場 E = ' + val + '，沿中垂線、背離中點' };
+      return { t: '合電場 E = ' + val + '，平行連線，由 +q 指向 −q' };
+    }
+    if (m.line === 'axis' && onLine()) return { t: '合電場 E = ' + val + '，' + (net[0] > 0 ? '向右' : '向左') };
+    if (m.line === 'med' && onLine()) return { t: '合電場 E = ' + val + '，' + (net[1] > 0 ? '向上（指向 −2Q）' : '向下') };
+    var ang = Math.atan2(net[1], net[0]) * 180 / Math.PI;
+    return { t: '合電場 E = ' + val + '，與 +x 方向夾 ' + U.fixed(ang, 0) + '°' };
+  }
+  function hud(net, parts) {
+    var d = dirText(net), m = M(), extra = '';
+    if (S.e12 && S.comps && onLine() && m.line === 'bis') extra = S.mode === 'same' ? '水平分量互相抵消，鉛直分量相加' : '鉛直分量互相抵消，水平分量相加';
+    if (S.e12 && S.comps && onLine() && m.line === 'med') extra = '兩個 Q 的水平分量抵消';
+    $('#hud').innerHTML = '<div class="pill' + (d.ok ? ' ok' : '') + '">' + d.t + '</div>' + (extra ? '<div class="hint">' + extra + '</div>' : '') +
+      '<div class="hint">拖曳 P 點，或直接點畫面移動 P</div>';
+    readout(net, parts);
+  }
+
+  /* ---------- 讀值 ---------- */
+  function readout(net, parts) {
+    var m = M(), u = m.uf, items = [], En = Math.hypot(net[0], net[1]);
+    function E(v) { return U.fixed(v * u, 3); }
+    if (m.line === 'bis' && onLine()) {
+      var x = S.p[1], r = Math.sqrt(x * x + 1);
+      items.push(['r = √(x² + L²)', U.fixed(r, 3) + ' L']);
+      items.push(['cosθ = x / r', U.fixed(x / r, 3)]);
+      items.push(['sinθ = L / r', U.fixed(1 / r, 3)]);
+      items.push(['E₁ = E₂ = kq / r²', E(1 / (r * r))]);
+      items.push(['水平分量 Eₓ', E(net[0])]);
+      items.push(['鉛直分量 E_y'.replace('_y', 'ᵧ'), E(net[1])]);
+      if (S.mode === 'same') items.push(['選項 (E)：2kxq/(x²+L²)^(3/2)', U.fixed(P.choices.E(x), 3), 1]);
+      else items.push(['選項 (D)：2kqL/(x²+L²)^(3/2)', U.fixed(P.choices.D(x), 3), 1]);
+      items.push(['模擬算出 |E|', E(En), 1]);
+    } else if (m.line === 'axis') {
+      var xa = Math.hypot(S.p[0], S.p[1]), xb = Math.hypot(S.p[0] - 2, S.p[1]);
+      items.push(['到 A 的距離', U.fixed(xa, 2) + ' Å']);
+      items.push(['到 B 的距離', U.fixed(xb, 2) + ' Å']);
+      items.push(['A 的電場 9ke / r²', E(9 / (xa * xa))]);
+      items.push(['B 的電場 4ke / r²', E(4 / (xb * xb))]);
+      items.push(['合電場 |E|', E(En), 1]);
+      if (onLine()) items.push(['方向', En * u < 2e-3 ? '（零）' : (net[0] > 0 ? '向右 →' : '← 向左')]);
+    } else {
+      parts.forEach(function (e, i) { items.push(['E' + '₁₂₃'.charAt(i) + '（' + m.charges[i].lab + '）', E(Math.hypot(e[0], e[1]))]); });
+      items.push(['Eₓ', E(net[0])]);
+      items.push(['Eᵧ', E(net[1])]);
+      items.push(['合電場 |E|', E(En), 1]);
+    }
+    $('#readout').innerHTML = items.map(function (it) { return '<div class="rd' + (it[2] ? ' hl' : '') + '">' + it[0] + '<b>' + it[1] + '</b></div>'; }).join('') +
+      '<div class="rd">單位<b style="font-size:13.5px">' + m.unit + '</b></div>';
+  }
+
+  /* ---------- 繪圖：圖表 ---------- */
+  var gmap = null;
+  function drawGraph() {
+    var ctx = G.ctx, m = M(), o, mk = [];
+    var pv = param(), on = onLine();
+    if (S.mode === 'same' || S.mode === 'opp') {
+      var same = S.mode === 'same';
+      o = { xmin: -3, xmax: 3, ymin: -1, ymax: 2.2, xstep: 1, ystep: 0.5, xlabel: 'x / L', ylabel: same ? '沿中垂線的電場 Eᵧ（kq/L²）' : '平行連線的電場 Eₓ（kq/L²）',
+        curves: [
+          { f: same ? P.bisectorOpp : P.bisectorSame, color: '#c9c3d6', w: 1.5, dash: [5, 4] },
+          { f: same ? P.bisectorSame : P.bisectorOpp, color: NET, w: 2.5 }
+        ] };
+      if (same) { mk.push({ x: P.xMax, y: P.Emax, color: '#a86400', r: 4, label: '最大 0.770', dy: -10 }); mk.push({ x: -P.xMax, y: -P.Emax, color: '#a86400', r: 4 }); }
+      if (on) mk.push({ x: pv, y: (same ? P.bisectorSame : P.bisectorOpp)(pv), color: NET, r: 6, guide: true, label: 'P', dx: 8 });
+      $('#legend').innerHTML = '<span><span class="sw" style="background:' + NET + '"></span>' + (same ? '(1) 同號：Eᵧ = 2kqx/(x²+L²)^3/2' : '(2) 異號：Eₓ = 2kqL/(x²+L²)^3/2') + '</span><span style="color:#b9b2c9"><span class="sw dash" style="background:#c9c3d6"></span>另一種情況</span>';
+    } else if (S.mode === 'r1') {
+      o = { xmin: -1.8, xmax: 7.8, ymin: -1.2, ymax: 1.2, xstep: 1, ystep: 0.5, xlabel: '位置（Å，A 為原點）', ylabel: '沿連線的電場 Eₓ（ke/Å²，向右為正）',
+        curves: [{ f: P.axisR1, color: NET, w: 2.5, n: 800 }],
+        vlines: [{ x: 0, color: '#cf3b35', label: 'A' }, { x: 2, color: '#2c5fc8', label: 'B' }],
+        shade: [{ x0: 0, x1: 2, color: 'rgba(122,61,184,.06)', label: '同向，不可能為 0' }] };
+      mk.push({ x: P.r1Zero, y: 0, color: '#1c7a4c', r: 5, label: 'E = 0（距 B 4 Å）', dy: -14, align: 'center', dx: 0 });
+      if (on) mk.push({ x: pv, y: P.axisR1(pv), color: NET, r: 6, guide: true, label: 'P' });
+      $('#legend').innerHTML = '<span><span class="sw" style="background:' + NET + '"></span>A、B 連線上的電場（向右為正）</span><span style="color:#1c7a4c">● 零點</span>';
+    } else {
+      var fy = function (yL) { return Ef(0, yL * 2)[1] * 4; };
+      o = { xmin: -0.2, xmax: 0.78, ymin: -4, ymax: 24, xstep: 0.2, ystep: 4, xlabel: '沿中線的高度（以 L 為單位）', ylabel: '沿中線的電場 Eᵧ（kQ/L²，向上為正）',
+        curves: [{ f: fy, color: NET, w: 2.5, n: 500 }], vlines: [{ x: SQ3 / 6, color: '#7a3db8', label: '重心' }] };
+      mk.push({ x: SQ3 / 6, y: 9, color: '#1c7a4c', r: 5, label: '9 kQ/L²', dy: -12 });
+      if (on) mk.push({ x: S.p[1] / 2, y: fy(S.p[1] / 2), color: NET, r: 6, guide: true, label: 'P' });
+      $('#legend').innerHTML = '<span><span class="sw" style="background:' + NET + '"></span>中線上的電場（向上為正）</span>';
+    }
+    o.marks = mk;
+    gmap = U.plot(ctx, G.w, G.h, o);
+  }
+
+  function draw() { drawScene(); drawGraph(); syncSlider(); }
+
+  /* ---------- 控制 ---------- */
+  var xs = $('#xs');
+  function fmtParam(v) {
+    var m = M();
+    if (m.line === 'bis') return U.fixed(v, 2) + ' L';
+    if (m.line === 'axis') return U.fixed(v, 2) + ' Å';
+    return U.fixed(v / 2, 3) + ' L';
+  }
+  function syncSlider() {
+    var m = M();
+    xs.min = m.pmin; xs.max = m.pmax;
+    if (onLine()) xs.value = param();
+    $('#xsVal').textContent = onLine() ? fmtParam(param()) : '（P 不在線上）';
+  }
+  function setMode(md) {
+    if (S.mode === md && lines.length) return;
+    S.mode = md; modeSeg.set(md);
+    var m = M();
+    $('#xsLab').textContent = m.plab; $('#lockLab').textContent = m.lock;
+    setParam(m.p0); setView(); computeLines();
+  }
+  function setToggles(o) {
+    Object.keys(o).forEach(function (k) { S[k] = o[k]; });
+    $('#tLines').checked = S.lines; $('#tE12').checked = S.e12; $('#tComps').checked = S.comps; $('#tDist').checked = S.dist; $('#tLock').checked = S.lock;
+  }
+  function stopAnim() { if (anim) { anim.stop(); anim = null; $('#scanBtn').textContent = '▶ 掃描'; } }
+
+  var modeSeg = U.seg($('#modeSeg'), function (v) { stopAnim(); S.mode = ''; setMode(v); draw(); });
+  xs.addEventListener('input', function () { stopAnim(); setParam(+xs.value); draw(); });
+  [['tLines', 'lines'], ['tE12', 'e12'], ['tComps', 'comps'], ['tDist', 'dist'], ['tLock', 'lock']].forEach(function (a) {
+    $('#' + a[0]).addEventListener('change', function (e) { S[a[1]] = e.target.checked; if (a[1] === 'lock' && S.lock) setParam(param()); draw(); });
+  });
+  $('#resetBtn').addEventListener('click', function () { stopAnim(); setToggles({ lines: true, e12: true, comps: false, dist: false, lock: true }); setParam(M().p0); draw(); });
+  $('#scanBtn').addEventListener('click', function () {
+    if (anim) { stopAnim(); return; }
+    var m = M(); S.lock = true; $('#tLock').checked = true;
+    $('#scanBtn').textContent = '⏸ 停止';
+    anim = U.animate(7000, function (u) { setParam(m.pmin + (m.pmax - m.pmin) * u); draw(); }, function () { anim = null; $('#scanBtn').textContent = '▶ 掃描'; });
+  });
+
+  /* 拖曳 P */
+  U.pointer(cv, {
+    down: function (x, y) { stopAnim(); moveP(x, y); return true; },
+    move: function (x, y) { moveP(x, y); },
+    hover: function (x, y) { var p = W2S(S.p[0], S.p[1]); return Math.hypot(x - p[0], y - p[1]) < 16 ? 'grab' : 'crosshair'; }
+  });
+  function moveP(px, py) {
+    var w = S2W(px, py), m = M();
+    if (S.lock) setParam(m.line === 'axis' ? w[0] : w[1]);
+    else {
+      var nx = Math.max(view.x0 + 0.1, Math.min(view.x1 - 0.1, w[0])), ny = Math.max(view.y0 + 0.1, Math.min(view.y1 - 0.1, w[1]));
+      m.charges.forEach(function (c) { var d = Math.hypot(nx - c.x, ny - c.y); if (d < 0.15) { nx = c.x + (nx - c.x) / (d || 1) * 0.15; ny = c.y + (ny - c.y) / (d || 1) * 0.15; } });
+      S.p = [nx, ny];
+    }
+    draw();
+  }
+  /* 點圖表也能移動 P */
+  U.pointer(gcv, {
+    down: function (x) { stopAnim(); fromGraph(x); return true; },
+    move: function (x) { fromGraph(x); },
+    hover: function () { return 'ew-resize'; }
+  });
+  function fromGraph(px) {
+    if (!gmap) return;
+    var v = gmap.Xi(px);
+    S.lock = true; $('#tLock').checked = true;
+    setParam(S.mode === 'r2' ? v * 2 : v); draw();
+  }
+
+  /* 示範按鈕 */
+  U.setupDemos(function (n) {
+    stopAnim();
+    switch (n) {
+      case 'dist': setMode('same'); setParam(1.2); setToggles({ dist: true, e12: false, comps: false, lock: true }); break;
+      case 'vectors': setMode('same'); setParam(1.2); setToggles({ dist: true, e12: true, comps: false, lock: true }); break;
+      case 'components': setMode('same'); setParam(1.2); setToggles({ dist: false, e12: true, comps: true, lock: true }); break;
+      case 'opposite': setMode('opp'); setParam(1.2); setToggles({ dist: false, e12: true, comps: true, lock: true }); break;
+      case 'origin': if (S.mode !== 'same' && S.mode !== 'opp') setMode('same'); setToggles({ lock: true, e12: true }); setParam(0); break;
+      case 'far': if (S.mode !== 'same' && S.mode !== 'opp') setMode('same'); setToggles({ lock: true }); setParam(3); break;
+      case 'max': setMode('same'); setToggles({ lock: true, comps: false, e12: true }); setParam(P.xMax); break;
+      case 'r1': setMode('r1'); setToggles({ lock: true, e12: true, dist: true, comps: false }); setParam(P.r1Zero); break;
+      case 'r1mid': setMode('r1'); setToggles({ lock: true, e12: true, dist: true, comps: false }); setParam(1); break;
+      case 'r2': setMode('r2'); setToggles({ lock: true, e12: true, comps: true, dist: false }); setParam(SQ3 / 3); break;
+    }
+    draw();
+  }, $('#lab'));
+
+  U.setupReveal(); U.setupHints(); U.setupChoices();
+  C = U.makeCanvas(cv, { aspect: 0.82, minH: 300, maxH: 500, onResize: function (st) { C = st; if (S.mode) { setView(); computeLines(); } } }, function () { if (view.s && G) draw(); });
+  G = U.makeCanvas(gcv, { aspect: 0.36, minH: 170, maxH: 220, onResize: function (st) { G = st; } }, function () { if (view.s && G) drawGraph(); });
+  S.mode = ''; setMode('same'); draw();
+  window.__sim = { S: S, setMode: setMode, setParam: setParam, draw: draw, demo: function (n) { var b = document.querySelector('[data-demo="' + n + '"]'); if (b) b.click(); } };
+})();
+</script>
+</body>
+</html>
