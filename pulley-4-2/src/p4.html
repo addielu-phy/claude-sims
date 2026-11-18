@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>練習 4：桌面木塊與動滑輪｜4-2 滑輪練習題（Claude 版）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%221%22 y=%223%22 width=%225%22 height=%224%22 fill=%22%23d9622b%22/%3E%3Ccircle cx=%2211%22 cy=%2210%22 r=%223%22 fill=%22%2398a3b1%22/%3E%3Crect x=%229%22 y=%2213%22 width=%224%22 height=%223%22 fill=%22%232f8f6b%22/%3E%3C/svg%3E">
+<meta name="description" content="高中物理 4-2 牛頓第二運動定律・滑輪練習題 4：光滑桌面上的 A 以繩跨過桌邊定滑輪，繞過吊著 B 的動滑輪再固定在天花板。求兩段繩的張力與 A、B 的加速度。互動模擬顯示位移 2:1 的關係。Claude 版。">
+<style>/*@@COMMON_CSS@@*/</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <span class="badge"><span class="dot"></span>Claude 版</span><span class="crumbs"><a href="../../">claude-sims</a> › <a href="../">4-2 滑輪練習題</a> › 練習 4</span>
+  <h1>練習 4｜桌面木塊與動滑輪</h1>
+  <p class="sub">動滑輪的兩個關鍵：力的關係 <i class="v">T</i><sub>2</sub> = 2<i class="v">T</i><sub>1</sub>，位移（加速度）的關係 <i class="v">a</i><sub>B</sub> = <i class="v">a</i><sub>A</sub>/2。</p>
+  <!--@@NAV@@-->
+</header>
+
+<main class="layout">
+<section class="problem card" id="problem">
+  <h2>題目 <span class="src">講義 §4-2 七、滑輪　練習題第 4 題（p.4-22）</span></h2>
+  <p class="qtext">不計滑輪重及繩重，並忽略一切摩擦力，A、B 兩物體的質量分別為 <i class="v">m</i>、2<i class="v">m</i>，重力加速度為 <i class="v">g</i>，則開始運動後，下列敘述何者正確？（多選）</p>
+  <figure class="fig">
+    <svg width="250" height="150" viewBox="0 0 250 150" role="img" aria-label="桌面上的 A 以繩 T1 跨過桌角滑輪，向下繞過動滑輪，另一端固定在天花板；動滑輪下以繩 T2 吊著 B">
+      <rect x="10" y="46" width="140" height="100" fill="#ece5d3"/><path d="M10 46H150V146" fill="none" stroke="#5b6674" stroke-width="1.5"/>
+      <rect x="22" y="24" width="30" height="22" rx="2" fill="#d9622b" stroke="#00000055"/><text x="37" y="40" text-anchor="middle" font-family="Times New Roman" font-size="13" fill="#fff">A</text>
+      <path d="M190 8H240" stroke="#5b6674" stroke-width="1.6"/><g stroke="#5b6674"><path d="M196 8l-6-6M206 8l-6-6M216 8l-6-6M226 8l-6-6M236 8l-6-6"/></g>
+      <circle cx="160" cy="40" r="9" fill="#c7cdd5" stroke="#56606d" stroke-width="1.3"/>
+      <circle cx="180" cy="92" r="11" fill="#c7cdd5" stroke="#56606d" stroke-width="1.3"/>
+      <g stroke="#7a5a33" stroke-width="1.7" fill="none"><path d="M52 31H160"/><path d="M160 31A9 9 0 0 1 169 40V92"/><path d="M169 92A11 11 0 0 0 191 92V8"/><path d="M180 92V122"/></g>
+      <text x="100" y="26" font-family="Times New Roman" font-style="italic" font-size="13">T<tspan font-size="9" dy="3">1</tspan></text>
+      <text x="184" y="114" font-family="Times New Roman" font-style="italic" font-size="13">T<tspan font-size="9" dy="3">2</tspan></text>
+      <path d="M170 122H190L194 136H166Z" fill="#2f8f6b" stroke="#00000055"/><text x="180" y="133" text-anchor="middle" font-family="Times New Roman" font-size="11" fill="#fff">B</text>
+    </svg>
+    <figcaption>依原題重繪</figcaption>
+  </figure>
+  <div class="choices" id="ch" data-ans="B,D" data-fb="fb" data-multi>
+    <button class="opt" data-k="A" data-why="A 的加速度是 2g/3，所以 T₁ = m × 2g/3 = 2mg/3，不是 mg/3。">(A) 繩子張力 <i class="v">T</i><sub>1</sub> = <span class="fr"><span>1</span><span>3</span></span><i class="v">mg</i></button>
+    <button class="opt" data-k="B" data-why="動滑輪質量不計，向上兩段繩各 T₁、向下 T₂，所以 T₂ = 2T₁ = 4mg/3。">(B) 繩子張力 <i class="v">T</i><sub>2</sub> = <span class="fr"><span>4</span><span>3</span></span><i class="v">mg</i></button>
+    <button class="opt" data-k="C" data-why="A 的加速度是 2g/3。A 走的距離是 B 的兩倍，g/3 是 B 的加速度。">(C) A 的加速度為 <span class="fr"><span>1</span><span>3</span></span><i class="v">g</i></button>
+    <button class="opt" data-k="D" data-why="B 的加速度是 A 的一半：(2g/3) ÷ 2 = g/3。">(D) B 的加速度為 <span class="fr"><span>1</span><span>3</span></span><i class="v">g</i></button>
+    <button class="opt" data-k="E" data-why="桌面光滑，A 在水平方向只受 T₁，只要 T₁ ≠ 0 就會加速；不論質量比多少都不會靜止（A = 2B 時 A 的加速度為 2g/9）。">(E) 若 A 的質量為 B 的兩倍，則兩者保持靜止</button>
+  </div>
+  <div class="multi-ctl"><button class="btn primary check-multi" data-for="ch" type="button">核對</button><button class="btn clear-multi" data-for="ch" type="button">清除</button><span class="note" style="margin:0">可複選，選好再按「核對」。</span></div>
+  <div class="fb" id="fb"></div>
+  <div class="reveal-bar">
+    <button class="rbtn" data-toggle="guide"><span class="chev">▸</span>引導提示 <small>一步一步想</small></button>
+    <button class="rbtn" data-toggle="sol"><span class="chev">▸</span>詳細解說</button>
+  </div>
+</section>
+
+<section class="lab card" id="lab" aria-label="互動模擬">
+  <div class="lab-head"><h2>互動模擬</h2></div>
+  <div class="canvas-box"><canvas id="scene" aria-label="桌面與動滑輪模擬畫面"></canvas><div class="hud" id="hud"></div></div>
+  <div class="simbar">
+    <button class="btn primary" id="playBtn">▶ 播放</button><button class="btn" id="rstBtn">⟲ 重設</button>
+    <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="時間軸"><span class="tlab" id="tlab">t = 0.00 s</span>
+    <div class="seg" id="spdSeg" role="group" aria-label="播放速度"><button data-v="1">1×</button><button data-v="0.5">½×</button><button data-v="0.25">¼×</button></div>
+  </div>
+  <div class="controls">
+    <div class="ctl"><label for="mA"><span>A 的質量</span><b id="mAv"></b></label><input type="range" id="mA" min="0.5" max="4" step="0.5" value="1"></div>
+    <div class="ctl"><label for="mB"><span>B 的質量</span><b id="mBv"></b></label><input type="range" id="mB" min="0.5" max="4" step="0.5" value="2"></div>
+    <div class="toggles">
+      <label><input type="checkbox" id="tF" checked>力圖</label>
+      <label><input type="checkbox" id="tD" checked>位移標示</label>
+      <label><input type="checkbox" id="tNum">顯示計算結果</label>
+      <button class="btn sm" id="dfBtn" type="button">回到題目（m、2m）</button>
+      <button class="btn sm" id="eBtn" type="button">試選項 (E)：A = 2B</button>
+    </div>
+  </div>
+  <div class="readout" id="readout" aria-live="polite"></div>
+  <div class="graph-box"><canvas id="graph" aria-label="A、B 的速度–時間圖"></canvas><div class="legend" id="legend"></div></div>
+  <p class="note">取 <i class="v">g</i> = 10 m/s²，<i class="v">m</i> = 1 kg。模擬到 A 碰到滑輪或 B 碰到地面為止。</p>
+</section>
+
+<div class="panels">
+<section class="panel card guide" id="guide" hidden>
+  <h3>引導提示</h3>
+  <p class="think">一次打開一個提示，先自己想，再往下看。</p>
+  <ol class="hints">
+    <li>從 A 出發、繞過動滑輪、固定在天花板的是<b>同一條</b>繩子，所以 <i class="v">T</i><sub>1</sub> 處處相同。動滑輪受幾段繩子往上拉？它的質量不計，代表什麼？<br><button class="btn demo" data-demo="fbd">看動滑輪的力圖</button></li>
+    <li>質量為 0 的物體合力必須是 0（否則加速度無限大），所以 <i class="v">T</i><sub>2</sub> = 2<i class="v">T</i><sub>1</sub>。接著想位移：A 向右移動 <i class="v">x</i>，繩子在動滑輪兩側一共要多出 <i class="v">x</i>，動滑輪（和 B）下降多少？<br><button class="btn demo" data-demo="disp">看位移標示</button></li>
+    <li>兩側各分到 <i class="v">x</i>/2，所以 B 下降 <i class="v">x</i>/2，<i class="v">a</i><sub>B</sub> = <i class="v">a</i><sub>A</sub>/2。設 A 的加速度為 <i class="v">a</i>，分別寫出 A（水平）和 B（鉛直）的運動方程式。</li>
+    <li>A：<i class="v">T</i><sub>1</sub> = <i class="v">ma</i>；B：2<i class="v">mg</i> − <i class="v">T</i><sub>2</sub> = 2<i class="v">m</i>·(<i class="v">a</i>/2)，再用 <i class="v">T</i><sub>2</sub> = 2<i class="v">T</i><sub>1</sub>。解聯立。</li>
+    <li>選項 (E)：桌面光滑，A 在水平方向只受 <i class="v">T</i><sub>1</sub>。只要繩子有張力，A 就一定加速。<br><button class="btn demo" data-demo="E">試試 A = 2B</button></li>
+  </ol>
+  <div class="hint-ctl">
+    <button class="btn primary next-hint">顯示第 1 個提示</button>
+    <button class="btn all-hints">全部顯示</button>
+    <button class="btn reset-hints">重來</button>
+  </div>
+</section>
+
+<section class="panel card" id="sol" hidden>
+  <h3>詳細解說</h3>
+  <ol class="steps">
+    <li><b>力的關係。</b>動滑輪（質量不計）向上受兩段繩各 <i class="v">T</i><sub>1</sub>，向下受 <i class="v">T</i><sub>2</sub>，合力必為 0：
+      <span class="eq"><i>T</i><sub>2</sub> = 2<i>T</i><sub>1</sub></span><button class="btn demo" data-demo="fbd">看力圖</button></li>
+    <li><b>運動的關係。</b>繩長固定：A 向右移動 <i class="v">x</i>，桌邊到動滑輪的兩段繩共要變長 <i class="v">x</i>，每段變長 <i class="v">x</i>/2，所以動滑輪與 B 下降 <i class="v">x</i>/2：
+      <span class="eq"><i>a</i><sub>B</sub> = <span class="fr"><span><i>a</i><sub>A</sub></span><span>2</span></span></span><button class="btn demo" data-demo="disp">看位移</button></li>
+    <li><b>列運動方程式</b>（設 <i class="v">a</i><sub>A</sub> = <i class="v">a</i>）：
+      <span class="eq">A：<i>T</i><sub>1</sub> = <i>ma</i>　……①</span>
+      <span class="eq">B：2<i>mg</i> − 2<i>T</i><sub>1</sub> = 2<i>m</i> · <span class="fr"><span><i>a</i></span><span>2</span></span> = <i>ma</i>　……②</span></li>
+    <li><b>解聯立。</b>①代入②：2<i class="v">mg</i> − 2<i class="v">ma</i> = <i class="v">ma</i>
+      <span class="eq"><i>a</i><sub>A</sub> = <span class="fr"><span>2</span><span>3</span></span><i>g</i>，<i>a</i><sub>B</sub> = <span class="fr"><span>1</span><span>3</span></span><i>g</i>，<i>T</i><sub>1</sub> = <span class="fr"><span>2</span><span>3</span></span><i>mg</i>，<i>T</i><sub>2</sub> = <span class="fr"><span>4</span><span>3</span></span><i>mg</i></span>
+      所以 (B)(D) 正確，(A)(C) 錯。</li>
+    <li><b>(E)</b> 桌面光滑，A 水平方向只受 <i class="v">T</i><sub>1</sub>，B 也不可能在重力與 2<i class="v">T</i><sub>1</sub> 下保持平衡（若靜止，<i class="v">T</i><sub>1</sub> = 0，B 卻只受重力）。一般式 <i class="v">a</i><sub>A</sub> = <span class="fr"><span>2<i class="v">m</i><sub>B</sub></span><span>4<i class="v">m</i><sub>A</sub> + <i class="v">m</i><sub>B</sub></span></span><i class="v">g</i>，A = 2B 時 <i class="v">a</i><sub>A</sub> = 2<i class="v">g</i>/9 ≠ 0，(E) 錯。<button class="btn demo" data-demo="E">看模擬</button></li>
+  </ol>
+  <div class="ans">答案：<b>(B)(D)</b></div>
+
+  <h4>驗算：繩子不做淨功</h4>
+  <p>任一瞬間，繩子對 A 做功的功率是 <i class="v">T</i><sub>1</sub><i class="v">v</i><sub>A</sub>，對動滑輪（與 B）的功率是 −<i class="v">T</i><sub>2</sub><i class="v">v</i><sub>B</sub> = −2<i class="v">T</i><sub>1</sub> · <i class="v">v</i><sub>A</sub>/2，兩者相加為 0。動滑輪「省一半的力，卻要多走一倍的距離」，正是 <i class="v">T</i><sub>2</sub> = 2<i class="v">T</i><sub>1</sub> 與 <i class="v">a</i><sub>B</sub> = <i class="v">a</i><sub>A</sub>/2 互相對應的原因。</p>
+
+  <h4>常見錯誤</h4>
+  <div class="warnbox">
+    ・把 A、B 的加速度當成相同：有動滑輪時，掛在動滑輪上的物體只走一半。<br>
+    ・用系統法直接寫 2<i class="v">mg</i> = 3<i class="v">ma</i>：A、B 加速度不同，不能把兩者當成同一個加速度的系統。<br>
+    ・<i class="v">T</i><sub>2</sub> 寫成 <i class="v">T</i><sub>1</sub>：動滑輪被兩段繩往上拉，掛在下面的繩要承受兩倍。
+  </div>
+</section>
+</div>
+</main>
+
+<footer>Claude 版｜題目取自高雄中學物理講義第四章 §4-2（圖依原題重繪），解說與模擬由 Claude 製作。<a href="https://github.com/addielu-phy/claude-sims/tree/main/pulley-4-2">原始碼</a>｜MIT License</footer>
+</div>
+
+<script>/*@@COMMON_JS@@*/</script>
+<script id="physics-core">
+/* 物理核心（SI，g = 10 m/s²）。A 在光滑桌面（向右為正），B 掛在動滑輪下（向下為正）。 */
+var P = (function () {
+  var g = 10;
+  function solve(mA, mB) {
+    var aA = 2 * mB * g / (4 * mA + mB);
+    var aB = aA / 2, T1 = mA * aA, T2 = 2 * T1;
+    return { aA: aA, aB: aB, T1: T1, T2: T2 };
+  }
+  var P = { g: g, solve: solve };
+  if (typeof module !== 'undefined') module.exports = P;
+  return P;
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = U.$, g = P.g;
+  var cv = $('#scene'), gv = $('#graph'), hud = $('#hud'), rdEl = $('#readout');
+  var S = { mA: 1, mB: 2, tF: true, tD: true, tNum: false };
+  /* 幾何（公尺）：桌面 y = yT，桌緣 x = 0；定滑輪在桌角，動滑輪在右下方 */
+  var yT = 1.5, bhA = 0.28, wA = 0.42, r1 = 0.12, r2 = 0.13, yC = 2.3;
+  var p1 = { x: 0.13, y: yT + bhA / 2 - r1 };
+  var xL = p1.x + r1, xMov = xL + r2, xR = xMov + r2;
+  var xA0 = -1.5, yP0 = 1.25, hookL = 0.14, hB = 0.3;
+  var cs, gs, R, sc = 100, ox = 0, oy = 0;
+  function X(x) { return ox + x * sc; }
+  function Y(y) { return oy - y * sc; }
+  function sol() { return P.solve(S.mA, S.mB); }
+  function tEnd() {
+    var s = sol();
+    var roomA = (p1.x - 0.08) - (xA0 + wA / 2);
+    var roomB = 2 * (yP0 - r2 - hookL - hB - 0.03);
+    return Math.sqrt(2 * Math.min(roomA, roomB) / s.aA);
+  }
+
+  function draw() { render(R ? R.t() : 0); }
+  function render(t) {
+    if (!cs) return;
+    var ctx = cs.ctx, W = cs.w, H = cs.h, s = sol();
+    ctx.clearRect(0, 0, W, H);
+    sc = Math.min(W / 2.75, (H - U.hudPad(60)) / 2.42); ox = W / 2 + 0.45 * sc; oy = H - 0.06 * sc - 2;
+    var xA = 0.5 * s.aA * t * t, xB = xA / 2;
+    var cA = xA0 + xA, yP = yP0 - xB;
+    // 地面、桌子、天花板
+    U.hatch(ctx, X(-2.15), X(0.95), Y(0), 'down');
+    ctx.save(); ctx.fillStyle = '#ece5d3'; ctx.strokeStyle = '#8a7f68'; ctx.lineWidth = 1.5;
+    ctx.fillRect(X(-2.2), Y(yT), 2.2 * sc, yT * sc); ctx.beginPath(); ctx.moveTo(X(-2.2), Y(yT)); ctx.lineTo(X(0), Y(yT)); ctx.lineTo(X(0), Y(0)); ctx.stroke(); ctx.restore();
+    U.hatch(ctx, X(0.3), X(0.95), Y(yC), 'up');
+    // 定滑輪支架
+    ctx.save(); ctx.strokeStyle = '#56606d'; ctx.lineWidth = 3; U.line(ctx, X(-0.02), Y(yT - 0.05), X(p1.x), Y(p1.y)); ctx.restore();
+    // 位移標示（起始虛影）
+    if (S.tD) {
+      U.block(ctx, X(xA0), Y(yT + bhA / 2), wA * sc, bhA * sc, { color: '#d9622b', alpha: 0.15, noText: true });
+      ctx.save(); ctx.globalAlpha = 0.18; U.pulley(ctx, X(xMov), Y(yP0), r2 * sc); ctx.restore();
+      U.block(ctx, X(xMov), Y(yP0 - r2 - hookL - hB / 2), 0.36 * sc, hB * sc, { color: '#2f8f6b', alpha: 0.15, noText: true });
+      if (xA > 0.01) {
+        U.dim(ctx, X(xA0 + wA / 2), Y(yT + bhA + 0.12), X(cA + wA / 2), Y(yT + bhA + 0.12), 'x_A = ' + U.fixed(xA, 2) + ' m', { dy: -11, italic: false, serif: false, color: '#b4501c' });
+        U.dim(ctx, X(xR + 0.32), Y(yP0), X(xR + 0.32), Y(yP), '', { color: '#1f6e52' });
+        U.text(ctx, 'x_B = ' + U.fixed(xB, 2) + ' m', X(xR + 0.38), Y((yP0 + yP) / 2), { size: 12.5, color: '#1f6e52' });
+      }
+    }
+    // 繩
+    ctx.save(); U.ropeStyle(ctx);
+    ctx.beginPath(); ctx.moveTo(X(cA + wA / 2), Y(p1.y + r1)); ctx.lineTo(X(p1.x), Y(p1.y + r1));
+    ctx.arc(X(p1.x), Y(p1.y), r1 * sc, -Math.PI / 2, 0, false); ctx.lineTo(X(xL), Y(yP));
+    ctx.arc(X(xMov), Y(yP), r2 * sc, Math.PI, 0, true); ctx.lineTo(X(xR), Y(yC)); ctx.stroke();
+    ctx.lineWidth = 2; U.line(ctx, X(xMov), Y(yP), X(xMov), Y(yP - r2 - hookL)); ctx.restore();
+    U.pulley(ctx, X(p1.x), Y(p1.y), r1 * sc, { rot: xA / r1 });
+    U.pulley(ctx, X(xMov), Y(yP), r2 * sc, { rot: -xB / r2 });
+    var cB = { x: X(xMov), y: Y(yP - r2 - hookL - hB / 2) }, cAs = { x: X(cA), y: Y(yT + bhA / 2) };
+    U.block(ctx, cAs.x, cAs.y, wA * sc, bhA * sc, { color: '#d9622b', noText: true });
+    U.block(ctx, cB.x, cB.y, 0.36 * sc, hB * sc, { color: '#2f8f6b', noText: true });
+    if (S.tF) {
+      var k = 0.34 * sc / (Math.max(S.mA, S.mB) * g);
+      U.force(ctx, cAs.x, cAs.y, s.T1 * k, 0, '#cf3b35', 'T₁', { off: -12 });
+      U.force(ctx, cAs.x - 6, cAs.y, 0, S.mA * g * k, '#2c5fc8', 'm_A g');
+      U.force(ctx, cAs.x - 6, cAs.y, 0, -S.mA * g * k, '#1c7a4c', 'N');
+      // 動滑輪：兩段 T1 向上、T2 向下
+      U.force(ctx, X(xL), Y(yP) - 4, 0, -s.T1 * k, '#cf3b35', 'T₁', { off: -12 });
+      U.force(ctx, X(xR), Y(yP) - 4, 0, -s.T1 * k, '#cf3b35', 'T₁', { off: 12 });
+      U.force(ctx, X(xMov), Y(yP) + 6, 0, s.T2 * k * 0.5, '#a3262d', '', { w: 2 });
+      U.text(ctx, 'T₂', X(xMov) + 12, Y(yP) + 6 + s.T2 * k * 0.25, { size: 12, color: '#a3262d', bold: true, serif: true, italic: true });
+      U.force(ctx, cB.x + 8, cB.y, 0, -s.T2 * k, '#cf3b35', 'T₂', { off: 12 });
+      U.force(ctx, cB.x - 8, cB.y, 0, S.mB * g * k, '#2c5fc8', 'm_B g', { off: -14 });
+    }
+    U.block(ctx, cAs.x, cAs.y, wA * sc, bhA * sc, { color: '#d9622b', label: 'A', sub: U.fixed(S.mA, 1) + ' kg', textOnly: true, roman: true });
+    U.block(ctx, cB.x, cB.y, 0.36 * sc, hB * sc, { color: '#2f8f6b', label: 'B', sub: U.fixed(S.mB, 1) + ' kg', textOnly: true, roman: true });
+    // 加速度
+    U.arrow(ctx, cAs.x - 0.25 * sc, Y(yT + bhA + 0.32), cAs.x + 0.2 * sc, Y(yT + bhA + 0.32), '#e08a1e', 3);
+    U.arrow(ctx, cB.x - 0.32 * sc, cB.y - 0.11 * sc, cB.x - 0.32 * sc, cB.y + 0.11 * sc, '#e08a1e', 3);
+    hud.innerHTML = '<div class="pill">A 走 x，B 只走 x/2 → <i>a</i><sub>B</sub> = <i>a</i><sub>A</sub> / 2</div><div class="hint">橘色箭頭＝加速度方向' + (S.tF ? '　｜　動滑輪：上兩段 T₁、下 T₂' : '') + '</div>';
+    U.readout(rdEl, [
+      { k: 'A 的加速度 <i>a</i><sub>A</sub>', v: U.fixed(s.aA, 2) + ' m/s²（' + U.gtxt(s.aA / g) + '）', hl: true, secret: true },
+      { k: 'B 的加速度 <i>a</i><sub>B</sub>', v: U.fixed(s.aB, 2) + ' m/s²（' + U.gtxt(s.aB / g) + '）', hl: true, secret: true },
+      { k: '張力 T₁', v: U.fixed(s.T1, 2) + ' N（' + U.gtxt(s.T1 / g, 'mg') + '）', secret: true },
+      { k: '張力 T₂', v: U.fixed(s.T2, 2) + ' N（' + U.gtxt(s.T2 / g, 'mg') + '）', secret: true },
+      { k: 'A 的位移／速度', v: U.fixed(xA, 2) + ' m／' + U.fixed(s.aA * t, 2) + ' m/s' },
+      { k: 'B 的位移／速度', v: U.fixed(xB, 2) + ' m／' + U.fixed(s.aB * t, 2) + ' m/s' }
+    ], S.tNum);
+    drawGraph(t);
+  }
+
+  function drawGraph(t) {
+    if (!gs) return;
+    var s = sol(), te = tEnd(), ctx = gs.ctx, vmax = s.aA * te * 1.15;
+    ctx.clearRect(0, 0, gs.w, gs.h);
+    U.plot(ctx, gs.w, gs.h, {
+      xmin: 0, xmax: te, ymin: 0, ymax: vmax, xlabel: 't (s)', ylabel: '速率 (m/s)',
+      curves: [
+        { f: function (x) { return s.aA * x; }, color: '#d9622b', w: 1, dash: [4, 4] }, { f: function (x) { return x <= t ? s.aA * x : NaN; }, color: '#d9622b', w: 2.6 },
+        { f: function (x) { return s.aB * x; }, color: '#2f8f6b', w: 1, dash: [4, 4] }, { f: function (x) { return x <= t ? s.aB * x : NaN; }, color: '#2f8f6b', w: 2.6 }
+      ],
+      marks: [{ x: t, y: s.aA * t, color: '#d9622b' }, { x: t, y: s.aB * t, color: '#2f8f6b' }]
+    });
+    $('#legend').innerHTML = '<span><span class="sw" style="background:#d9622b"></span>A</span><span><span class="sw" style="background:#2f8f6b"></span>B</span><span>任何時刻 <i>v</i><sub>A</sub> : <i>v</i><sub>B</sub> = 2 : 1（斜率也是 2 : 1）</span>';
+  }
+
+  function syncLabels() { $('#mAv').textContent = U.fixed(S.mA, 1) + ' kg'; $('#mBv').textContent = U.fixed(S.mB, 1) + ' kg'; }
+  function setM(a, b) { S.mA = a; S.mB = b; $('#mA').value = a; $('#mB').value = b; syncLabels(); R.reset(); }
+  ['mA', 'mB'].forEach(function (id) { $('#' + id).addEventListener('input', function (e) { S[id] = parseFloat(e.target.value); syncLabels(); R.reset(); }); });
+  ['tF', 'tD', 'tNum'].forEach(function (id) { $('#' + id).addEventListener('change', function (e) { S[id] = e.target.checked; draw(); }); });
+  $('#dfBtn').addEventListener('click', function () { setM(1, 2); });
+  $('#eBtn').addEventListener('click', function () { setM(2, 1); R.play(); });
+
+  cs = U.makeCanvas(cv, { aspect: 0.72, minH: 320, maxH: 560 }, draw);
+  gs = U.makeCanvas(gv, { aspect: 0.3, minH: 150, maxH: 210 }, function () { drawGraph(R ? R.t() : 0); });
+  R = U.runner({ playBtn: $('#playBtn'), resetBtn: $('#rstBtn'), scrub: $('#scrub'), tlab: $('#tlab'), speedSeg: $('#spdSeg'), speed: 0.25, tEnd: tEnd, render: render });
+  syncLabels(); R.reset();
+
+  U.setupReveal(); U.setupHints(); U.setupChoices();
+  U.setupDemos(function (name) {
+    if (name === 'E') { setM(2, 1); R.play(); return; }
+    setM(1, 2);
+    if (name === 'fbd') { S.tF = true; $('#tF').checked = true; R.set(tEnd() * 0.3); }
+    if (name === 'disp') { S.tD = true; $('#tD').checked = true; R.play(); }
+  }, $('#lab'));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>視重練習 9：加速電梯中的阿特午機｜4-2 滑輪練習題（Claude 版）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%222%22 y=%221%22 width=%2212%22 height=%2214%22 fill=%22none%22 stroke=%22%2356606d%22 stroke-width=%221.5%22/%3E%3Ccircle cx=%228%22 cy=%224%22 r=%222%22 fill=%22%2398a3b1%22/%3E%3Crect x=%224%22 y=%227%22 width=%223%22 height=%223%22 fill=%22%232f8f6b%22/%3E%3Crect x=%229%22 y=%2211%22 width=%223%22 height=%223%22 fill=%22%23d9622b%22/%3E%3C/svg%3E">
+<meta name="description" content="高中物理 4-2 牛頓第二運動定律・視重練習題 9：電梯以 g/4 等加速度上升，電梯內的阿特午機（M > m）由靜止釋放，求兩物體達同一高度的時間。互動模擬比較電梯內與地面兩種觀點、等效重力 g′ = g + a。Claude 版。">
+<style>/*@@COMMON_CSS@@*/</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <span class="badge"><span class="dot"></span>Claude 版</span><span class="crumbs"><a href="../../">claude-sims</a> › <a href="../">4-2 滑輪練習題</a> › 視重練習 9</span>
+  <h1>視重練習 9｜加速電梯中的阿特午機</h1>
+  <p class="sub">在向上加速的電梯裡，一切就像重力變大了：<i class="v">g</i>′ = <i class="v">g</i> + <i class="v">a</i><sub>電梯</sub>。</p>
+  <!--@@NAV@@-->
+</header>
+
+<main class="layout">
+<section class="problem card" id="problem">
+  <h2>題目 <span class="src">講義 §4-2 八、視重　練習題第 9 題（p.4-28）</span></h2>
+  <p class="qtext">如圖，<i class="v">M</i> &gt; <i class="v">m</i>，不計一切阻力及繩重，當物體 <i class="v">M</i> 由靜止釋放，電梯以 <span class="fr"><span><i class="v">g</i></span><span>4</span></span> 的等加速度上升，則兩物體達同一高度時的時間為【　　】。</p>
+  <figure class="fig">
+    <svg width="210" height="170" viewBox="0 0 210 170" role="img" aria-label="電梯內天花板吊著定滑輪，左側 M 離地 h，右側 m 在電梯地板上；電梯以 g/4 向上加速">
+      <rect x="20" y="8" width="140" height="150" fill="#fbfaf6" stroke="#3d4652" stroke-width="1.6"/>
+      <path d="M90 8V24" stroke="#56606d" stroke-width="2"/>
+      <circle cx="90" cy="36" r="13" fill="#c7cdd5" stroke="#56606d" stroke-width="1.4"/><circle cx="90" cy="36" r="2.2" fill="#3d4652"/>
+      <g stroke="#7a5a33" stroke-width="1.7" fill="none"><path d="M77 36V84"/><path d="M77 36A13 13 0 0 1 103 36V132"/></g>
+      <rect x="64" y="84" width="26" height="24" rx="2" fill="#2f8f6b" stroke="#00000055"/><text x="77" y="101" text-anchor="middle" font-family="Times New Roman" font-style="italic" font-size="13" fill="#fff">M</text>
+      <rect x="92" y="134" width="24" height="24" rx="2" fill="#d9622b" stroke="#00000055"/><text x="104" y="151" text-anchor="middle" font-family="Times New Roman" font-style="italic" font-size="13" fill="#fff">m</text>
+      <path d="M50 108V158" stroke="#5b6674"/><path d="M46 114l4-6 4 6M46 152l4 6 4-6" fill="none" stroke="#5b6674"/>
+      <text x="36" y="138" font-family="Times New Roman" font-style="italic" font-size="15" fill="#5b6674">h</text>
+      <path d="M182 150V40" stroke="#e08a1e" stroke-width="2"/><path d="M177 46l5-9 5 9z" fill="#e08a1e"/>
+      <text x="186" y="88" font-family="Times New Roman" font-style="italic" font-size="13">g</text><path d="M185 92h10" stroke="#1d2632"/><text x="187" y="106" font-size="12">4</text>
+    </svg>
+    <figcaption>依原題重繪（<i class="v">h</i>：<i class="v">M</i> 的底面離電梯地板的高度；兩木塊同大小）</figcaption>
+  </figure>
+  <p class="note" style="margin-top:0">先選出答案，再按「核對」：</p>
+  <div class="fillq" id="fill">
+    <span>時間 <i class="v">t</i></span><select data-ans="t1" aria-label="達同一高度的時間"><option value="">— 選擇 —</option>
+      <option value="t2">√[ (M + m)h ／ (M − m)g ]</option>
+      <option value="t3">√[ 4(M + m)h ／ 3(M − m)g ]</option>
+      <option value="t1">√[ 4(M + m)h ／ 5(M − m)g ]</option>
+      <option value="t4">√[ 8(M + m)h ／ 5(M − m)g ]</option>
+      <option value="t5">√[ 5(M + m)h ／ 4(M − m)g ]</option></select>
+  </div>
+  <button class="btn primary check-fill" data-for="fill" data-fb="fbfill">核對</button>
+  <p class="fb" id="fbfill"></p>
+  <div class="reveal-bar">
+    <button class="rbtn" data-toggle="guide"><span class="chev">▸</span>引導提示 <small>一步一步想</small></button>
+    <button class="rbtn" data-toggle="sol"><span class="chev">▸</span>詳細解說</button>
+  </div>
+</section>
+
+<section class="lab card" id="lab" aria-label="互動模擬">
+  <div class="lab-head">
+    <h2>互動模擬</h2>
+    <div class="seg" id="viewSeg" role="group" aria-label="觀察者">
+      <button data-v="lift" aria-pressed="true">電梯內觀察者</button>
+      <button data-v="ground" aria-pressed="false">地面觀察者</button>
+    </div>
+  </div>
+  <div class="canvas-box"><canvas id="scene" aria-label="電梯與滑輪模擬畫面"></canvas><div class="hud" id="hud"></div></div>
+  <div class="simbar">
+    <button class="btn primary" id="playBtn">▶ 播放</button><button class="btn" id="rstBtn">⟲ 重設</button>
+    <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="時間軸"><span class="tlab" id="tlab">t = 0.00 s</span>
+    <div class="seg" id="spdSeg" role="group" aria-label="播放速度"><button data-v="1">1×</button><button data-v="0.5">½×</button><button data-v="0.25">¼×</button></div>
+  </div>
+  <div class="controls">
+    <div class="ctl"><label for="ae"><span>電梯加速度（向上為正）</span><b id="aev"></b></label><input type="range" id="ae" min="-0.5" max="0.75" step="0.05" value="0.25"></div>
+    <div class="ctl"><label for="hh"><span>高度差 <i class="v">h</i></span><b id="hhv"></b></label><input type="range" id="hh" min="0.4" max="1.4" step="0.05" value="1"></div>
+    <div class="ctl"><label for="MM"><span><i class="v">M</i></span><b id="MMv"></b></label><input type="range" id="MM" min="1.5" max="6" step="0.5" value="3"></div>
+    <div class="ctl"><label for="mm"><span><i class="v">m</i></span><b id="mmv"></b></label><input type="range" id="mm" min="0.5" max="4" step="0.5" value="1"></div>
+    <div class="toggles">
+      <label><input type="checkbox" id="tF" checked>力圖</label>
+      <label><input type="checkbox" id="tGhost" checked>同時顯示「靜止電梯」的情形（虛影）</label>
+      <label><input type="checkbox" id="tNum">顯示計算結果</label>
+      <button class="btn sm" id="dfBtn" type="button">回到 g/4 ↑</button>
+    </div>
+  </div>
+  <div class="readout" id="readout" aria-live="polite"></div>
+  <div class="graph-box"><canvas id="graph" aria-label="離電梯地板高度–時間圖"></canvas><div class="legend" id="legend"></div></div>
+  <p class="note">取 <i class="v">g</i> = 10 m/s²。畫面跟著電梯移動，左邊電梯井的樓層標線往下退表示電梯往上走。模擬到 <i class="v">M</i> 落到電梯地板為止。</p>
+</section>
+
+<div class="panels">
+<section class="panel card guide" id="guide" hidden>
+  <h3>引導提示</h3>
+  <p class="think">一次打開一個提示，先自己想，再往下看。</p>
+  <ol class="hints">
+    <li>「達同一高度」是兩個物體彼此比較，它們都在電梯裡。站在電梯裡看最方便。電梯向上加速 <i class="v">g</i>/4，電梯裡的物體會感覺到什麼額外的力？<br><button class="btn demo" data-demo="lift">電梯內觀察者的力圖</button></li>
+    <li>每個物體要加一個向下的假想力 <i class="v">m</i>·<i class="v">g</i>/4，和重力合起來就像重力加速度變成 <i class="v">g</i>′ = <i class="v">g</i> + <i class="v">g</i>/4 = ？</li>
+    <li><i class="v">g</i>′ = 5<i class="v">g</i>/4。電梯裡就是一台普通的阿特午機，只是 <i class="v">g</i> 換成 <i class="v">g</i>′：相對電梯的加速度 <i class="v">a</i> = ？</li>
+    <li><i class="v">a</i> = <span class="fr"><span><i class="v">M</i> − <i class="v">m</i></span><span><i class="v">M</i> + <i class="v">m</i></span></span>·<span class="fr"><span>5<i class="v">g</i></span><span>4</span></span>。兩者一上一下互相靠近，各要走多遠才會同高？<br><button class="btn demo" data-demo="same">停在同高的瞬間</button></li>
+    <li>各走 <i class="v">h</i>/2：<i class="v">h</i>/2 = ½<i class="v">at</i>²。和靜止電梯比，時間變長還是變短？<br><button class="btn demo" data-demo="ghost">和靜止電梯比較</button></li>
+  </ol>
+  <div class="hint-ctl">
+    <button class="btn primary next-hint">顯示第 1 個提示</button>
+    <button class="btn all-hints">全部顯示</button>
+    <button class="btn reset-hints">重來</button>
+  </div>
+</section>
+
+<section class="panel card" id="sol" hidden>
+  <h3>詳細解說</h3>
+  <h4>解法一：電梯內觀察者（講義解法）</h4>
+  <ol class="steps">
+    <li><b>等效重力。</b>電梯以 <i class="v">g</i>/4 向上加速，以電梯為參考座標，每個物體都要加上向下的假想力 <i class="v">m</i>(<i class="v">g</i>/4)。重力與假想力合起來：
+      <span class="eq"><i>g</i>′ = <i>g</i> + <span class="fr"><span><i>g</i></span><span>4</span></span> = <span class="fr"><span>5</span><span>4</span></span><i>g</i></span><button class="btn demo" data-demo="lift">看力圖</button></li>
+    <li><b>電梯內的阿特午機。</b>
+      <span class="eq"><i>M</i>：<i>Mg</i>′ − <i>T</i> = <i>Ma</i>　　<i>m</i>：<i>T</i> − <i>mg</i>′ = <i>ma</i></span>
+      <span class="eq"><i>a</i> = <span class="fr"><span><i>M</i> − <i>m</i></span><span><i>M</i> + <i>m</i></span></span><i>g</i>′ = <span class="fr"><span><i>M</i> − <i>m</i></span><span><i>M</i> + <i>m</i></span></span> · <span class="fr"><span>5<i>g</i></span><span>4</span></span>（相對電梯）</span></li>
+    <li><b>同一高度。</b>兩者高度差 <i class="v">h</i>，一下一上、速率相同，各走 <i class="v">h</i>/2：
+      <span class="eq"><span class="fr"><span><i>h</i></span><span>2</span></span> = <span class="fr"><span>1</span><span>2</span></span><i>at</i><sup>2</sup>　⇒　<i>t</i> = <span class="sqrt">√<span class="rad"><span class="fr"><span><i>h</i></span><span><i>a</i></span></span></span></span> = <span class="sqrt">√<span class="rad"><span class="fr"><span>4(<i>M</i> + <i>m</i>)<i>h</i></span><span>5(<i>M</i> − <i>m</i>)<i>g</i></span></span></span></span></span>
+      <button class="btn demo" data-demo="same">看同高瞬間</button></li>
+  </ol>
+  <div class="ans">答案：<b><i class="v">t</i> = <span class="sqrt">√<span class="rad"><span class="fr"><span>4(<i class="v">M</i> + <i class="v">m</i>)<i class="v">h</i></span><span>5(<i class="v">M</i> − <i class="v">m</i>)<i class="v">g</i></span></span></span></span></b></div>
+
+  <h4>解法二：地面觀察者</h4>
+  <p>設 <i class="v">M</i> 相對電梯以 <i class="v">a</i> 下降，則對地（向上為正）：<i class="v">M</i> 的加速度 = <i class="v">g</i>/4 − <i class="v">a</i>，<i class="v">m</i> 的加速度 = <i class="v">g</i>/4 + <i class="v">a</i>：</p>
+  <span class="eq"><i>T</i> − <i>Mg</i> = <i>M</i>(<span class="fr"><span><i>g</i></span><span>4</span></span> − <i>a</i>)　，　<i>T</i> − <i>mg</i> = <i>m</i>(<span class="fr"><span><i>g</i></span><span>4</span></span> + <i>a</i>)</span>
+  <p>兩式相減：(<i class="v">M</i> − <i class="v">m</i>)(<i class="v">g</i> + <i class="v">g</i>/4) = (<i class="v">M</i> + <i class="v">m</i>)<i class="v">a</i>，得到同樣的 <i class="v">a</i>。不用假想力也能做，只是要多處理電梯本身的加速度。<button class="btn demo" data-demo="ground">切到地面觀察者</button></p>
+
+  <h4>和靜止電梯比較</h4>
+  <p>靜止電梯：<i class="v">t</i>₀ = √[(<i class="v">M</i> + <i class="v">m</i>)<i class="v">h</i>/(<i class="v">M</i> − <i class="v">m</i>)<i class="v">g</i>]。向上加速的電梯 <i class="v">g</i>′ 較大，<i class="v">t</i> = <i class="v">t</i>₀·√(4/5) ≈ 0.89<i class="v">t</i>₀，比較快同高。若電梯向下加速，<i class="v">g</i>′ = <i class="v">g</i> − <i class="v">a</i> 變小，時間變長；若電梯自由落下（<i class="v">a</i> = <i class="v">g</i> 向下），<i class="v">g</i>′ = 0，兩物永遠不會動。<button class="btn demo" data-demo="ghost">看比較</button></p>
+
+  <h4>常見錯誤</h4>
+  <div class="warnbox">
+    ・沿用 <i class="v">g</i>：忘記電梯加速會改變等效重力。<br>
+    ・用 <i class="v">g</i> − <i class="v">g</i>/4：電梯向<b>上</b>加速，假想力向<b>下</b>，等效重力變大（像電梯起動時覺得身體變重）。<br>
+    ・同高時以為要走 <i class="v">h</i>：兩者相向運動，各走 <i class="v">h</i>/2。
+  </div>
+</section>
+</div>
+</main>
+
+<footer>Claude 版｜題目取自高雄中學物理講義第四章 §4-2（圖依原題重繪），解說與模擬由 Claude 製作。<a href="https://github.com/addielu-phy/claude-sims/tree/main/pulley-4-2">原始碼</a>｜MIT License</footer>
+</div>
+
+<script>/*@@COMMON_JS@@*/</script>
+<script id="physics-core">
+/* 物理核心（SI，g = 10 m/s²）。ae：電梯加速度（向上為正）。a：M 相對電梯向下的加速度。 */
+var P = (function () {
+  var g = 10;
+  function solve(M, m, ae, h) {
+    var gp = g + ae;
+    var a = (M - m) / (M + m) * gp;
+    var T = 2 * M * m * gp / (M + m);
+    var tSame = a > 0 ? Math.sqrt(h / a) : Infinity;
+    var tLand = a > 0 ? Math.sqrt(2 * h / a) : Infinity;
+    return { gp: gp, a: a, T: T, tSame: tSame, tLand: tLand, aMground: ae - a, amground: ae + a };
+  }
+  /* 講義答案公式（ae = g/4） */
+  function answer(M, m, h) { return Math.sqrt(4 * (M + m) * h / (5 * (M - m) * g)); }
+  var choices = {
+    t1: function (M, m, h) { return Math.sqrt(4 * (M + m) * h / (5 * (M - m) * g)); },
+    t2: function (M, m, h) { return Math.sqrt((M + m) * h / ((M - m) * g)); },
+    t3: function (M, m, h) { return Math.sqrt(4 * (M + m) * h / (3 * (M - m) * g)); },
+    t4: function (M, m, h) { return Math.sqrt(8 * (M + m) * h / (5 * (M - m) * g)); },
+    t5: function (M, m, h) { return Math.sqrt(5 * (M + m) * h / (4 * (M - m) * g)); }
+  };
+  var P = { g: g, solve: solve, answer: answer, choices: choices };
+  if (typeof module !== 'undefined') module.exports = P;
+  return P;
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = U.$, g = P.g;
+  var cv = $('#scene'), gv = $('#graph'), hud = $('#hud'), rdEl = $('#readout');
+  var S = { ae: 2.5, h: 1, M: 3, m: 1, view: 'lift', tF: true, tGhost: true, tNum: false };
+  var Hc = 2.45, r = 0.15, bh = 0.26, bw = 0.3, xL = -r, xR = r;
+  var cs, gs, R, sc = 100, ox = 0, oy = 0;
+  function X(x) { return ox + x * sc; }
+  function Y(y) { return oy - y * sc; }
+  function sol() { return P.solve(S.M, S.m, S.ae, S.h); }
+  function sol0() { return P.solve(S.M, S.m, 0, S.h); }
+  function tEnd() { var s = sol(); return isFinite(s.tLand) ? s.tLand : 2; }
+  function dOf(s, t) { return s.a > 0 ? Math.min(S.h, 0.5 * s.a * t * t) : 0; }
+  function draw() { render(R ? R.t() : 0); }
+  function render(t) {
+    if (!cs) return;
+    var ctx = cs.ctx, W = cs.w, H = cs.h, s = sol(), s0 = sol0();
+    ctx.clearRect(0, 0, W, H);
+    sc = Math.min(W / 3.3, (H - U.hudPad(58)) / (Hc + 0.35)); ox = W / 2 + 0.1 * sc; oy = H - 0.16 * sc;
+    var Ye = 0.5 * S.ae * t * t;
+    // 電梯井（左側）樓層標線
+    ctx.save(); ctx.fillStyle = '#ece5d3'; ctx.fillRect(X(-1.55), 0, 0.3 * sc, H); ctx.fillRect(X(1.25), 0, 0.3 * sc, H);
+    ctx.strokeStyle = '#a99d82'; ctx.lineWidth = 2;
+    for (var i = -6; i < 12; i++) {
+      var yy = i * 0.6 - Ye; yy = ((yy % 3.6) + 3.6) % 3.6 - 0.6;
+      U.line(ctx, X(-1.55), Y(yy), X(-1.25), Y(yy)); U.line(ctx, X(1.25), Y(yy), X(1.55), Y(yy));
+    }
+    ctx.restore();
+    // 電梯箱
+    ctx.save(); ctx.fillStyle = '#fbfaf6'; ctx.strokeStyle = '#3d4652'; ctx.lineWidth = 2.5;
+    ctx.fillRect(X(-1.15), Y(Hc), 2.3 * sc, Hc * sc); ctx.strokeRect(X(-1.15), Y(Hc), 2.3 * sc, Hc * sc);
+    ctx.lineWidth = 2; U.line(ctx, X(0), Y(Hc + 0.35), X(0), Y(Hc)); ctx.restore();
+    // 電梯加速度箭頭
+    if (Math.abs(S.ae) > 1e-9) {
+      var La = Math.min(0.9, Math.abs(S.ae) * 0.12 + 0.1) * sc, xa = X(1.4), ya = Y(Hc * 0.55);
+      U.arrow(ctx, xa, ya + (S.ae > 0 ? La / 2 : -La / 2), xa, ya + (S.ae > 0 ? -La / 2 : La / 2), '#e08a1e', 3.4);
+      U.text(ctx, '電梯 ' + U.gtxt(Math.abs(S.ae) / g) + (S.ae > 0 ? ' ↑' : ' ↓'), xa, ya + La / 2 + 14, { size: 12.5, color: '#b4501c', align: 'center', bold: true });
+    }
+    var pcY = Hc - 0.28;
+    ctx.save(); ctx.strokeStyle = '#56606d'; ctx.lineWidth = 2.5; U.line(ctx, X(0), Y(Hc), X(0), Y(pcY)); ctx.restore();
+    // 靜止電梯的對照虛影
+    if (S.tGhost && Math.abs(S.ae) > 1e-9) {
+      var d0 = dOf(s0, t);
+      U.block(ctx, X(xL - 0.36), Y(S.h - d0 + bh / 2), bw * sc, bh * sc, { color: '#2f8f6b', alpha: 0.18, noText: true });
+      U.block(ctx, X(xR + 0.36), Y(d0 + bh / 2), bw * sc, bh * sc, { color: '#d9622b', alpha: 0.18, noText: true });
+      U.text(ctx, '靜止電梯對照', X(xR + 0.36), Y(d0 + bh + 0.08), { size: 11, color: '#8a929c', align: 'center' });
+    }
+    var d = dOf(s, t), yM = S.h - d, ym = d;
+    ctx.save(); U.ropeStyle(ctx);
+    ctx.beginPath(); ctx.moveTo(X(xL), Y(yM + bh)); ctx.lineTo(X(xL), Y(pcY)); ctx.arc(X(0), Y(pcY), r * sc, Math.PI, 0, false); ctx.lineTo(X(xR), Y(ym + bh)); ctx.stroke(); ctx.restore();
+    U.pulley(ctx, X(0), Y(pcY), r * sc, { rot: -d / r });
+    var cM = { x: X(xL - 0.02), y: Y(yM + bh / 2) }, cm = { x: X(xR + 0.02), y: Y(ym + bh / 2) };
+    // 同高線與 h 標示
+    U.dim(ctx, X(-0.85), Y(0), X(-0.85), Y(S.h), 'h', { dx: -10 });
+    if (t >= s.tSame - 1e-9) {
+      ctx.save(); ctx.strokeStyle = '#a86400'; ctx.setLineDash([6, 4]); U.line(ctx, X(-1.1), Y(S.h / 2), X(1.1), Y(S.h / 2)); ctx.restore();
+      U.text(ctx, '同高' + (S.tNum ? '  t = ' + U.fixed(s.tSame, 3) + ' s' : ''), X(1.08), Y(S.h / 2) - 9, { size: 12, color: '#a86400', align: 'right' });
+    }
+    U.block(ctx, cM.x, cM.y, bw * sc, bh * sc, { color: '#2f8f6b', noText: true });
+    U.block(ctx, cm.x, cm.y, bw * sc, bh * sc, { color: '#d9622b', noText: true });
+    if (S.tF) {
+      var k = 0.3 * sc / (S.M * (g + Math.max(0, S.ae)));
+      U.force(ctx, cM.x - 0.21 * sc, cM.y, 0, -s.T * k, '#cf3b35', 'T', { off: -10 });
+      U.force(ctx, cM.x - 0.21 * sc, cM.y, 0, S.M * g * k, '#2c5fc8', 'Mg', { off: -12 });
+      U.force(ctx, cm.x + 0.21 * sc, cm.y, 0, -s.T * k, '#cf3b35', 'T', { off: 10 });
+      U.force(ctx, cm.x + 0.21 * sc, cm.y, 0, S.m * g * k, '#2c5fc8', 'mg', { off: 12 });
+      if (S.view === 'lift' && Math.abs(S.ae) > 1e-9) {
+        U.force(ctx, cM.x - 0.08 * sc, cM.y + 4, 0, S.M * S.ae * k, '#7a3db8', 'Ma_e', { dash: [5, 4], off: 14, size: 12 });
+        U.force(ctx, cm.x + 0.08 * sc, cm.y + 4, 0, S.m * S.ae * k, '#7a3db8', 'ma_e', { dash: [5, 4], off: -14, size: 12 });
+      }
+    }
+    U.block(ctx, cM.x, cM.y, bw * sc, bh * sc, { color: '#2f8f6b', label: 'M', sub: U.fixed(S.M, 1) + ' kg', textOnly: true });
+    U.block(ctx, cm.x, cm.y, bw * sc, bh * sc, { color: '#d9622b', label: 'm', sub: U.fixed(S.m, 1) + ' kg', textOnly: true });
+    // 加速度（電梯內：相對；地面：對地）
+    function acc(x, y, aUp) { if (Math.abs(aUp) < 1e-9) return; var L = Math.min(0.5, 0.035 * Math.abs(aUp) + 0.06) * sc; U.arrow(ctx, x, y + (aUp > 0 ? L / 2 : -L / 2), x, y + (aUp > 0 ? -L / 2 : L / 2), '#e08a1e', 3); }
+    if (S.view === 'lift') { acc(cM.x + 0.3 * sc, cM.y, -s.a); acc(cm.x - 0.3 * sc, cm.y, s.a); }
+    else { acc(cM.x + 0.3 * sc, cM.y, s.aMground); acc(cm.x - 0.3 * sc, cm.y, s.amground); }
+    var msg = S.view === 'lift' ? '電梯內：等效重力 g′ = g + a<sub>電梯</sub>' + (S.tNum ? ' = ' + U.gtxt(s.gp / g) : '') + '，紫色虛線＝假想力' : '地面觀察者：橘色箭頭＝對地加速度（電梯本身也在加速）';
+    var st = s.a > 0 ? '<div class="pill">' + (t >= s.tSame - 1e-9 ? 'M 與 m 已達同一高度' : 'M 下降、m 上升（相對電梯）') + '</div>' : '<div class="pill warn">' + (S.ae <= -g + 1e-9 ? '電梯自由落下：g′ = 0，兩物不動' : 'M 必須大於 m 才會下降') + '</div>';
+    hud.innerHTML = st + '<div class="hint">' + msg + '</div>';
+    U.readout(rdEl, [
+      { k: '等效重力 g′', v: U.fixed(s.gp, 2) + ' m/s²（' + U.gtxt(s.gp / g) + '）', secret: true },
+      { k: '相對電梯的加速度 a', v: U.fixed(s.a, 3) + ' m/s²', hl: true, secret: true },
+      { k: '達同高的時間', v: isFinite(s.tSame) ? U.fixed(s.tSame, 3) + ' s' : '不會同高', hl: true, secret: true },
+      { k: '講義公式（g/4 ↑）', v: S.M > S.m ? U.fixed(P.answer(S.M, S.m, S.h), 3) + ' s' : '—', secret: true },
+      { k: '靜止電梯的同高時間', v: isFinite(s0.tSame) ? U.fixed(s0.tSame, 3) + ' s' : '—', secret: true },
+      { k: '繩張力 T', v: U.fixed(s.T, 2) + ' N', secret: true }
+    ], S.tNum);
+    drawGraph(t);
+  }
+  function drawGraph(t) {
+    if (!gs) return;
+    var s = sol(), s0 = sol0(), te = tEnd(), ctx = gs.ctx;
+    ctx.clearRect(0, 0, gs.w, gs.h);
+    var curves = [
+      { f: function (x) { return S.h - dOf(s, x); }, color: '#2f8f6b', w: 1, dash: [4, 4] }, { f: function (x) { return x <= t ? S.h - dOf(s, x) : NaN; }, color: '#2f8f6b', w: 2.6 },
+      { f: function (x) { return dOf(s, x); }, color: '#d9622b', w: 1, dash: [4, 4] }, { f: function (x) { return x <= t ? dOf(s, x) : NaN; }, color: '#d9622b', w: 2.6 }
+    ];
+    if (S.tGhost && Math.abs(S.ae) > 1e-9) {
+      curves.push({ f: function (x) { return S.h - dOf(s0, x); }, color: '#9aa1aa', w: 1.3, dash: [2, 3] }, { f: function (x) { return dOf(s0, x); }, color: '#9aa1aa', w: 1.3, dash: [2, 3] });
+    }
+    U.plot(ctx, gs.w, gs.h, {
+      xmin: 0, xmax: te, ymin: 0, ymax: S.h * 1.1, xlabel: 't (s)', ylabel: '離電梯地板的高度 (m)',
+      vlines: isFinite(s.tSame) ? [{ x: s.tSame, label: '同高', color: '#a86400' }] : [], curves: curves,
+      marks: [{ x: t, y: S.h - dOf(s, t), color: '#2f8f6b' }, { x: t, y: dOf(s, t), color: '#d9622b' }]
+    });
+    $('#legend').innerHTML = '<span><span class="sw" style="background:#2f8f6b"></span>M</span><span><span class="sw" style="background:#d9622b"></span>m</span>' + (S.tGhost && Math.abs(S.ae) > 1e-9 ? '<span><span class="sw dash" style="color:#9aa1aa"></span>靜止電梯對照</span>' : '') + '<span>兩線交叉＝同高</span>';
+  }
+  function syncLabels() {
+    $('#aev').textContent = (S.ae >= 0 ? '' : '−') + U.gtxt(Math.abs(S.ae) / g).replace(/^0$/, '0') + (S.ae > 0 ? ' ↑' : S.ae < 0 ? ' ↓' : '');
+    $('#hhv').textContent = U.fixed(S.h, 2) + ' m'; $('#MMv').textContent = U.fixed(S.M, 1) + ' kg'; $('#mmv').textContent = U.fixed(S.m, 1) + ' kg';
+  }
+  $('#ae').addEventListener('input', function (e) { S.ae = Math.round(parseFloat(e.target.value) * 100) / 100 * g; syncLabels(); R.reset(); });
+  $('#hh').addEventListener('input', function (e) { S.h = parseFloat(e.target.value); syncLabels(); R.reset(); });
+  $('#MM').addEventListener('input', function (e) { S.M = parseFloat(e.target.value); syncLabels(); R.reset(); });
+  $('#mm').addEventListener('input', function (e) { S.m = parseFloat(e.target.value); syncLabels(); R.reset(); });
+  ['tF', 'tGhost', 'tNum'].forEach(function (id) { $('#' + id).addEventListener('change', function (e) { S[id] = e.target.checked; draw(); }); });
+  function setDefault() { S.ae = 2.5; $('#ae').value = 0.25; S.h = 1; $('#hh').value = 1; S.M = 3; $('#MM').value = 3; S.m = 1; $('#mm').value = 1; syncLabels(); R.reset(); }
+  $('#dfBtn').addEventListener('click', setDefault);
+  var viewSeg = U.seg($('#viewSeg'), function (v) { S.view = v; draw(); });
+
+  cs = U.makeCanvas(cv, { aspect: 0.8, minH: 340, maxH: 560 }, draw);
+  gs = U.makeCanvas(gv, { aspect: 0.3, minH: 150, maxH: 210 }, function () { drawGraph(R ? R.t() : 0); });
+  R = U.runner({ playBtn: $('#playBtn'), resetBtn: $('#rstBtn'), scrub: $('#scrub'), tlab: $('#tlab'), speedSeg: $('#spdSeg'), speed: 0.5, tEnd: tEnd, render: render });
+  syncLabels(); R.reset();
+
+  U.setupReveal(); U.setupHints(); U.setupChoices();
+  U.setupDemos(function (name) {
+    setDefault();
+    S.tF = true; $('#tF').checked = true;
+    S.view = name === 'ground' ? 'ground' : 'lift'; viewSeg.set(S.view);
+    if (name === 'lift') { R.set(sol().tSame * 0.5); return; }
+    if (name === 'same') { R.set(sol().tSame); return; }
+    if (name === 'ghost') { S.tGhost = true; $('#tGhost').checked = true; }
+    R.play();
+  }, $('#lab'));
+})();
+</script>
+</body>
+</html>

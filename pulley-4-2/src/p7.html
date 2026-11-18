@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>練習 7：天平上的阿特午機｜4-2 滑輪練習題（Claude 版）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M2 4h12M8 4v11M5 15h6%22 stroke=%22%2356606d%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%222%22 cy=%227%22 r=%222%22 fill=%22%2398a3b1%22/%3E%3Crect x=%2211%22 y=%227%22 width=%224%22 height=%223%22 fill=%22%23b0472f%22/%3E%3C/svg%3E">
+<meta name="description" content="高中物理 4-2 牛頓第二運動定律・滑輪練習題 7：質量 3m、m 的 A、B 以繩跨過滑輪，滑輪吊在等臂天平左端，右端放多少質量才能平衡？比較按住不動（4m）與放手運動（3m）的差別。互動模擬。Claude 版。">
+<style>/*@@COMMON_CSS@@*/</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <span class="badge"><span class="dot"></span>Claude 版</span><span class="crumbs"><a href="../../">claude-sims</a> › <a href="../">4-2 滑輪練習題</a> › 練習 7</span>
+  <h1>練習 7｜天平上的阿特午機</h1>
+  <p class="sub">天平量到的不是 A、B 的總重，而是吊住滑輪的力 2<i class="v">T</i>；物體在加速時，這個力會變。</p>
+  <!--@@NAV@@-->
+</header>
+
+<main class="layout">
+<section class="problem card" id="problem">
+  <h2>題目 <span class="src">講義 §4-2 七、滑輪　練習題第 7 題（p.4-22）</span></h2>
+  <p class="qtext">附圖中，質量分別為 3<i class="v">m</i>、<i class="v">m</i> 之 A、B 兩物，以輕繩連結後，跨過質量不計之滑輪（不必考慮繩與滑輪的摩擦力），滑輪吊於等臂天平之左端，欲使天平呈平衡狀態，則右端秤盤上的 <i class="v">M</i> = ？</p>
+  <figure class="fig">
+    <svg width="260" height="160" viewBox="0 0 260 160" role="img" aria-label="等臂天平，左端吊著滑輪，滑輪兩側掛 A、B；右端秤盤上放 M">
+      <path d="M130 30V140M100 150H160M112 140h36v10h-36z" stroke="#56606d" stroke-width="2" fill="#c7cdd5"/>
+      <path d="M40 30H220" stroke="#56606d" stroke-width="3"/><circle cx="130" cy="30" r="4" fill="#3d4652"/><path d="M130 26l-4-8h8z" fill="#56606d"/>
+      <path d="M40 30V46" stroke="#56606d" stroke-width="1.5"/>
+      <circle cx="40" cy="56" r="10" fill="#4f7fb8" stroke="#2e5079" stroke-width="1.4"/><circle cx="40" cy="56" r="2" fill="#1d2632"/>
+      <g stroke="#7a5a33" stroke-width="1.5" fill="none"><path d="M30 56V104M50 56V96"/><path d="M30 56A10 10 0 0 1 50 56"/></g>
+      <rect x="22" y="104" width="16" height="26" rx="2" fill="#b0874f" stroke="#00000055"/><rect x="43" y="96" width="14" height="18" rx="2" fill="#b0874f" stroke="#00000055"/>
+      <text x="26" y="143" font-size="12">A</text><text x="46" y="128" font-size="12">B</text>
+      <g stroke="#56606d" stroke-width="1"><path d="M220 30L204 96M220 30L236 96"/></g><path d="M198 96H242L238 102H202Z" fill="#d9c36a" stroke="#8a7a3a"/>
+      <path d="M212 96V84h16v12z" fill="#9aa1aa" stroke="#56606d"/><text x="216" y="118" font-family="Times New Roman" font-style="italic" font-size="13">M</text>
+    </svg>
+    <figcaption>依原題重繪（原題為實物照片風格的插圖）</figcaption>
+  </figure>
+  <div class="choices" id="ch" data-ans="C" data-fb="fb">
+    <button class="opt" data-k="A" data-why="m 太小了。左端受的力是 2T，T 介於 mg 與 3mg 之間。">(A) <i class="v">m</i></button>
+    <button class="opt" data-k="B" data-why="2m 不對。先求 A、B 運動時的張力 T，再想左端受多大的力。">(B) 2<i class="v">m</i></button>
+    <button class="opt" data-k="C" data-why="T = 2(3m)(m)g/(4m) = 3mg/2，滑輪受吊繩拉力 2T = 3mg，所以 M = 3m。">(C) 3<i class="v">m</i></button>
+    <button class="opt" data-k="D" data-why="4m 是 A、B「不動」（例如滑輪被鎖住）時的答案。放手後 A 加速下降、B 加速上升，系統質心向下加速，左端受力只剩 2T = 3mg。">(D) 4<i class="v">m</i></button>
+    <button class="opt" data-k="E" data-why="5m 太大了，左端受的力不會超過 A、B 的總重 4mg。">(E) 5<i class="v">m</i></button>
+  </div>
+  <p class="fb" id="fb"></p>
+  <p class="note">點選項會立即核對，並告訴你理由。</p>
+  <div class="reveal-bar">
+    <button class="rbtn" data-toggle="guide"><span class="chev">▸</span>引導提示 <small>一步一步想</small></button>
+    <button class="rbtn" data-toggle="sol"><span class="chev">▸</span>詳細解說</button>
+  </div>
+</section>
+
+<section class="lab card" id="lab" aria-label="互動模擬">
+  <div class="lab-head">
+    <h2>互動模擬</h2>
+    <div class="seg" id="holdSeg" role="group" aria-label="A、B 的狀態">
+      <button data-v="hold" aria-pressed="false">鎖住滑輪（A、B 不動）</button>
+      <button data-v="free" aria-pressed="true">放手讓它們運動</button>
+    </div>
+  </div>
+  <div class="canvas-box"><canvas id="scene" aria-label="天平與滑輪模擬畫面"></canvas><div class="hud" id="hud"></div></div>
+  <div class="simbar">
+    <button class="btn primary" id="playBtn">▶ 播放</button><button class="btn" id="rstBtn">⟲ 重設</button>
+    <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="時間軸"><span class="tlab" id="tlab">t = 0.00 s</span>
+    <div class="seg" id="spdSeg" role="group" aria-label="播放速度"><button data-v="1">1×</button><button data-v="0.5">½×</button><button data-v="0.25">¼×</button></div>
+  </div>
+  <div class="controls">
+    <div class="ctl"><label for="MM"><span>右盤質量 <i class="v">M</i></span><b id="MMv"></b></label><input type="range" id="MM" min="1" max="6" step="0.5" value="4"></div>
+    <div class="ctl" style="display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap"><button class="btn sm" id="m3" type="button">M = 3m</button><button class="btn sm" id="m4" type="button">M = 4m</button></div>
+    <div class="ctl"><label for="mA"><span>A 的質量</span><b id="mAv"></b></label><input type="range" id="mA" min="1" max="5" step="0.5" value="3"></div>
+    <div class="ctl"><label for="mB"><span>B 的質量</span><b id="mBv"></b></label><input type="range" id="mB" min="1" max="5" step="0.5" value="1"></div>
+    <div class="toggles">
+      <label><input type="checkbox" id="tF" checked>力圖</label>
+      <label><input type="checkbox" id="tNum">顯示計算結果</label>
+    </div>
+  </div>
+  <div class="readout" id="readout" aria-live="polite"></div>
+  <p class="note"><i class="v">m</i> = 1 kg、<i class="v">g</i> = 10 m/s²。天平的傾斜只用來顯示「哪一邊受力較大」（實際天平一傾斜就會跟著轉動，這裡不模擬橫桿的轉動）。</p>
+</section>
+
+<div class="panels">
+<section class="panel card guide" id="guide" hidden>
+  <h3>引導提示</h3>
+  <p class="think">一次打開一個提示，先自己想，再往下看。</p>
+  <ol class="hints">
+    <li>天平左端「感覺」到的是什麼力？是 A、B 的重量，還是吊住滑輪那條繩子的拉力？<br><button class="btn demo" data-demo="hold">先鎖住滑輪看看</button></li>
+    <li>是吊繩的拉力 <i class="v">F</i>。滑輪質量不計，合力為 0：<i class="v">F</i> = 滑輪兩側繩張力之和 = 2<i class="v">T</i>。如果把滑輪鎖住讓 A、B 不動，吊繩拉力多大？放手之後呢？</li>
+    <li>鎖住時兩側張力分別是 3<i class="v">mg</i>、<i class="v">mg</i>，吊繩拉力就是總重 4<i class="v">mg</i>（要 <i class="v">M</i> = 4<i class="v">m</i>）。放手後 A、B 加速，張力改變：用阿特午機的方法求 <i class="v">a</i> 與 <i class="v">T</i>。<br><button class="btn demo" data-demo="free4">放手（M 仍是 4m）</button></li>
+    <li><i class="v">a</i> = (3<i class="v">m</i> − <i class="v">m</i>)<i class="v">g</i>/4<i class="v">m</i> = <i class="v">g</i>/2；<i class="v">T</i> = <i class="v">m</i>(<i class="v">g</i> + <i class="v">a</i>) = 3<i class="v">mg</i>/2。所以 2<i class="v">T</i> = ？右盤要放多少？<br><button class="btn demo" data-demo="free3">放手並改成 M = 3m</button></li>
+  </ol>
+  <div class="hint-ctl">
+    <button class="btn primary next-hint">顯示第 1 個提示</button>
+    <button class="btn all-hints">全部顯示</button>
+    <button class="btn reset-hints">重來</button>
+  </div>
+</section>
+
+<section class="panel card" id="sol" hidden>
+  <h3>詳細解說</h3>
+  <h4>解法一：先求張力</h4>
+  <ol class="steps">
+    <li><b>阿特午機。</b>A（3<i class="v">m</i>）下降、B（<i class="v">m</i>）上升，加速度大小相同：
+      <span class="eq">A：3<i>mg</i> − <i>T</i> = 3<i>ma</i>　　B：<i>T</i> − <i>mg</i> = <i>ma</i></span>
+      <span class="eq"><i>a</i> = <span class="fr"><span>3<i>m</i> − <i>m</i></span><span>3<i>m</i> + <i>m</i></span></span><i>g</i> = <span class="fr"><span><i>g</i></span><span>2</span></span>，　<i>T</i> = <i>m</i>(<i>g</i> + <i>a</i>) = <span class="fr"><span>3</span><span>2</span></span><i>mg</i></span>
+      （也可直接用公式 <i class="v">T</i> = <span class="fr"><span>2<i class="v">m</i><sub>A</sub><i class="v">m</i><sub>B</sub></span><span><i class="v">m</i><sub>A</sub> + <i class="v">m</i><sub>B</sub></span></span><i class="v">g</i>。）</li>
+    <li><b>滑輪受力。</b>滑輪質量不計，向下受兩段繩各 <i class="v">T</i>，向上受吊繩拉力 <i class="v">F</i>：
+      <span class="eq"><i>F</i> = 2<i>T</i> = 3<i>mg</i></span></li>
+    <li><b>天平平衡。</b>等臂天平兩端受力相等：<i class="v">Mg</i> = 3<i class="v">mg</i>，所以 <i class="v">M</i> = 3<i class="v">m</i>。<button class="btn demo" data-demo="free3">看模擬</button></li>
+  </ol>
+  <div class="ans">答案：<b>(C) 3<i class="v">m</i></b></div>
+
+  <h4>解法二：看整個系統的質心</h4>
+  <p>把 A、B、滑輪當成一個系統，外力只有總重 4<i class="v">mg</i>（向下）和吊繩拉力 <i class="v">F</i>（向上）。A 以 <i class="v">g</i>/2 向下、B 以 <i class="v">g</i>/2 向上：</p>
+  <span class="eq">4<i>mg</i> − <i>F</i> = 3<i>m</i> · <span class="fr"><span><i>g</i></span><span>2</span></span> − <i>m</i> · <span class="fr"><span><i>g</i></span><span>2</span></span> = <i>mg</i>　⇒　<i>F</i> = 3<i>mg</i></span>
+  <p>重的 A 往下加速、輕的 B 往上加速，整體的「質心」向下加速，就像電梯加速下降時磅秤讀數變小一樣（下一節「視重」的觀念）。</p>
+
+  <h4>為什麼 (D) 4<i class="v">m</i> 是陷阱？</h4>
+  <div class="cmp">
+    <div><b>鎖住滑輪，A、B 不動</b>兩側張力分別是 3<i class="v">mg</i> 與 <i class="v">mg</i>（滑輪被鎖住才可能不同），吊繩拉力 = 總重 4<i class="v">mg</i> ⇒ <i class="v">M</i> = 4<i class="v">m</i></div>
+    <div><b>放手運動中</b>兩側張力都是 3<i class="v">mg</i>/2，吊繩拉力 2<i class="v">T</i> = 3<i class="v">mg</i> &lt; 4<i class="v">mg</i> ⇒ <i class="v">M</i> = 3<i class="v">m</i></div>
+  </div>
+  <p>在模擬中先選「鎖住滑輪」並放 <i class="v">M</i> = 4<i class="v">m</i>（平衡），再切到「放手」，天平立刻往右盤傾斜。<button class="btn demo" data-demo="free4">看看</button></p>
+
+  <h4>一般化</h4>
+  <p>2<i class="v">T</i> = <span class="fr"><span>4<i class="v">m</i><sub>A</sub><i class="v">m</i><sub>B</sub></span><span><i class="v">m</i><sub>A</sub> + <i class="v">m</i><sub>B</sub></span></span><i class="v">g</i> ≤ (<i class="v">m</i><sub>A</sub> + <i class="v">m</i><sub>B</sub>)<i class="v">g</i>，等號只在 <i class="v">m</i><sub>A</sub> = <i class="v">m</i><sub>B</sub>（不加速）時成立。兩物質量差越大，天平左端越「輕」。</p>
+</section>
+</div>
+</main>
+
+<footer>Claude 版｜題目取自高雄中學物理講義第四章 §4-2（圖依原題重繪），解說與模擬由 Claude 製作。<a href="https://github.com/addielu-phy/claude-sims/tree/main/pulley-4-2">原始碼</a>｜MIT License</footer>
+</div>
+
+<script>/*@@COMMON_JS@@*/</script>
+<script id="physics-core">
+/* 物理核心（SI，g = 10 m/s²，m = 1 kg）。A、B 跨過吊在天平左端的滑輪。 */
+var P = (function () {
+  var g = 10;
+  function solve(mA, mB, held) {
+    if (held) return { a: 0, TA: mA * g, TB: mB * g, F: (mA + mB) * g, Mbal: mA + mB };
+    var a = (mA - mB) / (mA + mB) * g;            // A 向下為正
+    var T = 2 * mA * mB * g / (mA + mB);
+    return { a: a, TA: T, TB: T, T: T, F: 2 * T, Mbal: 2 * T / g };
+  }
+  var P = { g: g, solve: solve };
+  if (typeof module !== 'undefined') module.exports = P;
+  return P;
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = U.$, g = P.g;
+  var cv = $('#scene'), hud = $('#hud'), rdEl = $('#readout');
+  var S = { M: 4, mA: 3, mB: 1, held: false, tF: true, tNum: false };
+  var arm = 1.05, pivotY = 2.35, hang = 0.3, r = 0.15, dA0 = 0.75, dB0 = 0.75;
+  var cs, R, sc = 100, ox = 0, oy = 0;
+  function X(x) { return ox + x * sc; }
+  function Y(y) { return oy - y * sc; }
+  function sol() { return P.solve(S.mA, S.mB, S.held); }
+  function hA(m) { return 0.18 + 0.06 * m; }
+  function tEnd() {
+    var s = sol();
+    if (S.held || Math.abs(s.a) < 1e-9) return 2;
+    var room = s.a > 0 ? dB0 - 0.12 : dA0 - 0.12; // 輕的那個上升到滑輪附近
+    return Math.sqrt(2 * room / Math.abs(s.a));
+  }
+  function draw() { render(R ? R.t() : 0); }
+  function render(t) {
+    if (!cs) return;
+    var ctx = cs.ctx, W = cs.w, H = cs.h, s = sol();
+    ctx.clearRect(0, 0, W, H);
+    sc = Math.min(W / 3.0, (H - U.hudPad(64)) / 2.85); ox = W / 2; oy = H - 0.08 * sc;
+    var d = S.held ? 0 : 0.5 * s.a * t * t;  // A 下降量 = B 上升量
+    // 天平傾角（只表示哪邊受力大）
+    var diff = s.F - S.M * g, ang = Math.max(-0.16, Math.min(0.16, 0.5 * diff / (s.F + S.M * g)));
+    // 底座與支柱
+    ctx.save(); ctx.fillStyle = '#c7cdd5'; ctx.strokeStyle = '#56606d'; ctx.lineWidth = 1.5;
+    U.rrect(ctx, X(-0.42), Y(0.1), 0.84 * sc, 0.1 * sc, 4); ctx.fill(); ctx.stroke();
+    ctx.fillRect(X(-0.05), Y(pivotY), 0.1 * sc, (pivotY - 0.1) * sc); ctx.strokeRect(X(-0.05), Y(pivotY), 0.1 * sc, (pivotY - 0.1) * sc); ctx.restore();
+    U.hatch(ctx, X(-1.45), X(1.45), Y(0), 'down');
+    // 刻度與指針
+    ctx.save(); ctx.strokeStyle = '#8a929c'; ctx.lineWidth = 1;
+    for (var i = -3; i <= 3; i++) { var aa = i * 0.05; U.line(ctx, X(0) + Math.sin(aa) * 0.62 * sc, Y(pivotY) + Math.cos(aa) * 0.62 * sc, X(0) + Math.sin(aa) * 0.7 * sc, Y(pivotY) + Math.cos(aa) * 0.7 * sc); }
+    ctx.restore();
+    // 橫桿（ang > 0：左端下沉）
+    var ca = Math.cos(ang), sa = Math.sin(ang);
+    var Lend = { x: -arm * ca, y: pivotY - arm * sa }, Rend = { x: arm * ca, y: pivotY + arm * sa };
+    ctx.save(); ctx.strokeStyle = '#3d4652'; ctx.lineWidth = 5; ctx.lineCap = 'round'; U.line(ctx, X(Lend.x), Y(Lend.y), X(Rend.x), Y(Rend.y));
+    ctx.strokeStyle = Math.abs(ang) < 0.004 ? '#1c7a4c' : '#cf3b35'; ctx.lineWidth = 2.5; U.line(ctx, X(0), Y(pivotY), X(0) - Math.sin(ang) * 0.66 * sc, Y(pivotY) + Math.cos(ang) * 0.66 * sc); ctx.restore();
+    ctx.fillStyle = '#1d2632'; ctx.beginPath(); ctx.arc(X(0), Y(pivotY), 5, 0, 7); ctx.fill();
+    // 左端：滑輪
+    var pc = { x: Lend.x, y: Lend.y - hang };
+    ctx.save(); ctx.strokeStyle = '#56606d'; ctx.lineWidth = 2; U.line(ctx, X(Lend.x), Y(Lend.y), X(pc.x), Y(pc.y)); ctx.restore();
+    var hAa = hA(S.mA), hBb = hA(S.mB), wA = 0.24, wB = 0.24;
+    var topA = pc.y - dA0 - d, topB = pc.y - dB0 + d;
+    ctx.save(); U.ropeStyle(ctx);
+    ctx.beginPath(); ctx.moveTo(X(pc.x - r), Y(topA)); ctx.lineTo(X(pc.x - r), Y(pc.y)); ctx.arc(X(pc.x), Y(pc.y), r * sc, Math.PI, 0, false); ctx.lineTo(X(pc.x + r), Y(topB)); ctx.stroke(); ctx.restore();
+    U.pulley(ctx, X(pc.x), Y(pc.y), r * sc, { rot: -d / r, light: '#9cc0e8', dark: '#3f6fa8' });
+    var cA = { x: X(pc.x - r - 0.02), y: Y(topA - hAa / 2) }, cB = { x: X(pc.x + r + 0.02), y: Y(topB - hBb / 2) };
+    U.block(ctx, cA.x, cA.y, wA * sc, hAa * sc, { color: '#b0874f', noText: true });
+    U.block(ctx, cB.x, cB.y, wB * sc, hBb * sc, { color: '#c49a5e', noText: true });
+    // 右端：秤盤
+    var panY = Rend.y - 0.95, panW = 0.62;
+    ctx.save(); ctx.strokeStyle = '#56606d'; ctx.lineWidth = 1.2;
+    U.line(ctx, X(Rend.x), Y(Rend.y), X(Rend.x - panW / 2), Y(panY)); U.line(ctx, X(Rend.x), Y(Rend.y), X(Rend.x + panW / 2), Y(panY));
+    ctx.fillStyle = '#d9c36a'; ctx.strokeStyle = '#8a7a3a'; ctx.beginPath(); ctx.moveTo(X(Rend.x - panW / 2), Y(panY)); ctx.lineTo(X(Rend.x + panW / 2), Y(panY)); ctx.lineTo(X(Rend.x + panW / 2 - 0.05), Y(panY - 0.06)); ctx.lineTo(X(Rend.x - panW / 2 + 0.05), Y(panY - 0.06)); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+    var hM = 0.12 + 0.05 * S.M;
+    U.block(ctx, X(Rend.x), Y(panY + hM / 2), 0.32 * sc, hM * sc, { color: '#8d96a3', noText: true });
+    // 力圖
+    if (S.tF) {
+      var k = 0.32 * sc / (Math.max(s.F, S.M * g));
+      var LF = s.F * k, LM = S.M * g * k;
+      U.arrow(ctx, X(Lend.x), Y(Lend.y) - 6 - LF, X(Lend.x), Y(Lend.y) - 4, '#cf3b35', 2.6);
+      U.text(ctx, S.held ? '4mg（總重）' : '2T', X(Lend.x) + 8, Y(Lend.y) - 10 - LF, { size: 13, color: '#cf3b35', bold: true });
+      U.arrow(ctx, X(Rend.x), Y(Rend.y) - 6 - LM, X(Rend.x), Y(Rend.y) - 4, '#2c5fc8', 2.6);
+      U.text(ctx, 'Mg', X(Rend.x) - 8, Y(Rend.y) - 10 - LM, { size: 13, color: '#2c5fc8', bold: true, align: 'right', serif: true, italic: true });
+      var k2 = 0.24 * sc / (Math.max(S.mA, S.mB) * g);
+      U.force(ctx, cA.x - 0.16 * sc, cA.y, 0, -s.TA * k2, '#cf3b35', 'T', { off: -10 });
+      U.force(ctx, cA.x - 0.16 * sc, cA.y, 0, S.mA * g * k2, '#2c5fc8', 'm_A g', { off: -12 });
+      U.force(ctx, cB.x + 0.16 * sc, cB.y, 0, -s.TB * k2, '#cf3b35', 'T', { off: 10 });
+      U.force(ctx, cB.x + 0.16 * sc, cB.y, 0, S.mB * g * k2, '#2c5fc8', 'm_B g', { off: 12 });
+    }
+    U.block(ctx, cA.x, cA.y, wA * sc, hAa * sc, { color: '#b0874f', label: 'A', sub: U.fixed(S.mA, 1) + 'm', textOnly: true, roman: true });
+    U.block(ctx, cB.x, cB.y, wB * sc, hBb * sc, { color: '#c49a5e', label: 'B', sub: U.fixed(S.mB, 1) + 'm', textOnly: true, roman: true, fs2: 10 });
+    U.block(ctx, X(Rend.x), Y(panY + hM / 2), 0.32 * sc, hM * sc, { color: '#8d96a3', label: 'M', sub: U.fixed(S.M, 1) + 'm', textOnly: true });
+    if (S.held) {
+      ctx.save(); ctx.strokeStyle = '#cf3b35'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      U.line(ctx, X(pc.x) - r * sc * 0.9, Y(pc.y) - r * sc * 0.9, X(pc.x) + r * sc * 0.9, Y(pc.y) + r * sc * 0.9); ctx.restore();
+      U.text(ctx, '滑輪鎖住', X(pc.x), Y(pc.y + r) - 12, { size: 12, color: '#cf3b35', align: 'center', bold: true });
+    }
+    // HUD
+    var st;
+    if (Math.abs(diff) < 1e-6) st = '<div class="pill ok">天平平衡：左端受力 ＝ 右端 Mg</div>';
+    else if (diff > 0) st = '<div class="pill warn">左端受力較大 → 左邊下沉</div>';
+    else st = '<div class="pill warn">右端 Mg 較大 → 右邊下沉</div>';
+    hud.innerHTML = st + '<div class="hint">' + (S.held ? '滑輪鎖住，A、B 不動' : 'A 加速下降、B 加速上升') + '</div>';
+    U.readout(rdEl, [
+      { k: 'A、B 的加速度', v: S.held ? '0（鎖住）' : U.fixed(Math.abs(s.a), 2) + ' m/s²（' + U.gtxt(Math.abs(s.a) / g) + '）', secret: !S.held },
+      { k: '繩張力 T', v: S.held ? 'A 側 ' + U.fixed(s.TA, 0) + ' N、B 側 ' + U.fixed(s.TB, 0) + ' N' : U.fixed(s.T, 1) + ' N（' + U.gtxt(s.T / g, 'mg') + '）', secret: !S.held },
+      { k: '左端受力（吊繩拉力）', v: U.fixed(s.F, 1) + ' N（' + U.gtxt(s.F / g, 'mg') + '）', hl: true, secret: true },
+      { k: '右端 Mg', v: U.fixed(S.M * g, 1) + ' N' },
+      { k: '平衡所需 M', v: U.gtxt(s.Mbal, 'm'), hl: true, secret: true },
+      { k: 'A、B 總重', v: U.fixed((S.mA + S.mB) * g, 1) + ' N' }
+    ], S.tNum);
+  }
+  function syncLabels() { $('#MMv').textContent = U.fixed(S.M, 1) + 'm（' + U.fixed(S.M, 1) + ' kg）'; $('#mAv').textContent = U.fixed(S.mA, 1) + 'm'; $('#mBv').textContent = U.fixed(S.mB, 1) + 'm'; }
+  function setM(v) { S.M = v; $('#MM').value = v; syncLabels(); draw(); }
+  $('#MM').addEventListener('input', function (e) { S.M = parseFloat(e.target.value); syncLabels(); draw(); });
+  ['mA', 'mB'].forEach(function (id) { $('#' + id).addEventListener('input', function (e) { S[id] = parseFloat(e.target.value); syncLabels(); R.reset(); }); });
+  ['tF', 'tNum'].forEach(function (id) { $('#' + id).addEventListener('change', function (e) { S[id] = e.target.checked; draw(); }); });
+  $('#m3').addEventListener('click', function () { setM(3); });
+  $('#m4').addEventListener('click', function () { setM(4); });
+  var holdSeg = U.seg($('#holdSeg'), function (v) { S.held = v === 'hold'; R.reset(); if (!S.held) R.play(); });
+
+  cs = U.makeCanvas(cv, { aspect: 0.82, minH: 340, maxH: 580 }, draw);
+  R = U.runner({ playBtn: $('#playBtn'), resetBtn: $('#rstBtn'), scrub: $('#scrub'), tlab: $('#tlab'), speedSeg: $('#spdSeg'), speed: 0.25, tEnd: tEnd, render: render });
+  syncLabels(); R.reset();
+
+  U.setupReveal(); U.setupHints(); U.setupChoices();
+  U.setupDemos(function (name) {
+    S.mA = 3; S.mB = 1; $('#mA').value = 3; $('#mB').value = 1;
+    if (name === 'hold') { S.held = true; holdSeg.set('hold'); setM(4); R.reset(); }
+    if (name === 'free4') { S.held = false; holdSeg.set('free'); setM(4); R.reset(); R.play(); }
+    if (name === 'free3') { S.held = false; holdSeg.set('free'); setM(3); R.reset(); R.play(); }
+  }, $('#lab'));
+})();
+</script>
+</body>
+</html>

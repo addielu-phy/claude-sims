@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>練習 1：兩光滑斜面上的物體交換位置｜4-2 滑輪練習題（Claude 版）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%224%22 r=%223%22 fill=%22%2398a3b1%22/%3E%3Cpath d=%22M1 15L8 5l7 10z%22 fill=%22%23d9622b%22/%3E%3C/svg%3E">
+<meta name="description" content="高中物理 4-2 牛頓第二運動定律・滑輪練習題 1：53° 與 37° 兩光滑斜面上的物體以繩跨過頂端滑輪，平衡後交換位置，求加速度。互動模擬、引導提示、詳細解說。Claude 版。">
+<style>/*@@COMMON_CSS@@*/</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <span class="badge"><span class="dot"></span>Claude 版</span><span class="crumbs"><a href="../../">claude-sims</a> › <a href="../">4-2 滑輪練習題</a> › 練習 1</span>
+  <h1>練習 1｜兩光滑斜面上的物體交換位置</h1>
+  <p class="sub">平衡條件先求出質量比；交換後把兩物體當成一個系統，沿著繩子的方向列 <i class="v">F</i> = <i class="v">ma</i>。</p>
+  <!--@@NAV@@-->
+</header>
+
+<main class="layout">
+<section class="problem card" id="problem">
+  <h2>題目 <span class="src">講義 §4-2 七、滑輪　練習題第 1 題（p.4-21）</span></h2>
+  <p class="qtext">如圖所示，<i class="v">m</i><sub>1</sub>、<i class="v">m</i><sub>2</sub> 置於和水平成 53°、37° 角之光滑斜面上，保持平衡，若將 <i class="v">m</i><sub>1</sub>、<i class="v">m</i><sub>2</sub> 位置交換，則 <i class="v">m</i><sub>1</sub> 之加速度大小為</p>
+  <figure class="fig">
+    <svg width="280" height="150" viewBox="0 0 280 150" role="img" aria-label="三角形斜面，左側 53 度斜面上放 m1，右側 37 度斜面上放 m2，兩物以繩跨過頂端滑輪相連">
+      <path d="M20 132L103 22L250 132Z" fill="#ece5d3" stroke="#8a7f68" stroke-width="1.5"/>
+      <path d="M8 132H266" stroke="#5b6674" stroke-width="1.6"/>
+      <g stroke="#7a5a33" stroke-width="1.8"><path d="M58 70L97 17"/><path d="M109 16L180 69"/></g>
+      <circle cx="103" cy="17" r="7" fill="#c7cdd5" stroke="#56606d" stroke-width="1.4"/><circle cx="103" cy="17" r="1.8" fill="#3d4652"/>
+      <g transform="translate(54 74) rotate(-53.13)"><rect x="-14" y="-10" width="28" height="20" rx="3" fill="#d9622b" stroke="#00000055"/><text x="0" y="5" text-anchor="middle" font-family="Times New Roman" font-style="italic" font-size="13" fill="#fff">m₁</text></g>
+      <g transform="translate(184 70) rotate(36.87)"><rect x="-14" y="-10" width="28" height="20" rx="3" fill="#2f8f6b" stroke="#00000055"/><text x="0" y="5" text-anchor="middle" font-family="Times New Roman" font-style="italic" font-size="13" fill="#fff">m₂</text></g>
+      <path d="M44 132A24 24 0 0 0 34.4 113" fill="none" stroke="#5b6674"/><text x="48" y="126" font-size="12" fill="#5b6674">53°</text>
+      <path d="M220 132A30 30 0 0 1 226 114" fill="none" stroke="#5b6674"/><text x="194" y="126" font-size="12" fill="#5b6674">37°</text>
+    </svg>
+    <figcaption>依原題重繪（斜面光滑，繩與滑輪質量不計）</figcaption>
+  </figure>
+  <div class="choices" id="ch" data-ans="C" data-fb="fb">
+    <button class="opt" data-k="A" data-why="1/3 g 太大了。交換後的合力只有兩個下滑分力的「差」，而且要推動的是 m₁ + m₂ 兩個物體。">(A) <span class="fr"><span>1</span><span>3</span></span><i class="v">g</i></button>
+    <button class="opt" data-k="B" data-why="若把合力 (3.2 − 1.8)kg 除以 m₂ = 4k 會得到 0.35g，也不是 1/4 g。再檢查：分母要用兩物體的總質量 7k。">(B) <span class="fr"><span>1</span><span>4</span></span><i class="v">g</i></button>
+    <button class="opt" data-k="C" data-why="平衡時 m₁ : m₂ = 3 : 4；交換後合力 = (4k·0.8 − 3k·0.6)g = 1.4kg，總質量 7k，a = 1.4kg / 7k = g/5。">(C) <span class="fr"><span>1</span><span>5</span></span><i class="v">g</i></button>
+    <button class="opt" data-k="D" data-why="1/6 g 不對。先由平衡求 m₁ : m₂，再比較交換後兩邊的下滑分力 m g sinθ。">(D) <span class="fr"><span>1</span><span>6</span></span><i class="v">g</i></button>
+    <button class="opt" data-k="E" data-why="1/7 g 不對。常見原因是把 sin53° 和 sin37° 的數值對調，或忘記交換後兩個物體都換了斜面。">(E) <span class="fr"><span>1</span><span>7</span></span><i class="v">g</i></button>
+  </div>
+  <p class="fb" id="fb"></p>
+  <p class="note">點選項會立即核對，並告訴你理由。</p>
+  <div class="reveal-bar">
+    <button class="rbtn" data-toggle="guide"><span class="chev">▸</span>引導提示 <small>一步一步想</small></button>
+    <button class="rbtn" data-toggle="sol"><span class="chev">▸</span>詳細解說</button>
+  </div>
+</section>
+
+<section class="lab card" id="lab" aria-label="互動模擬">
+  <div class="lab-head">
+    <h2>互動模擬</h2>
+    <div class="seg" id="modeSeg" role="group" aria-label="擺放方式">
+      <button data-v="orig" aria-pressed="true">原位置</button>
+      <button data-v="swap" aria-pressed="false">交換位置後</button>
+    </div>
+  </div>
+  <div class="canvas-box"><canvas id="scene" aria-label="斜面與滑輪模擬畫面"></canvas><div class="hud" id="hud"></div></div>
+  <div class="simbar">
+    <button class="btn primary" id="playBtn">▶ 播放</button><button class="btn" id="rstBtn">⟲ 重設</button>
+    <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="時間軸"><span class="tlab" id="tlab">t = 0.00 s</span>
+    <div class="seg" id="spdSeg" role="group" aria-label="播放速度"><button data-v="1">1×</button><button data-v="0.5">½×</button><button data-v="0.25">¼×</button></div>
+  </div>
+  <div class="controls">
+    <div class="ctl"><label for="m1"><span>質量 <i class="v">m</i><sub>1</sub></span><b id="m1v"></b></label><input type="range" id="m1" min="1" max="8" step="0.5" value="3"></div>
+    <div class="ctl"><label for="m2"><span>質量 <i class="v">m</i><sub>2</sub></span><b id="m2v"></b></label><input type="range" id="m2" min="1" max="8" step="0.5" value="4"></div>
+    <div class="toggles">
+      <label><input type="checkbox" id="tF" checked>力圖（<i class="v">mg</i>、<i class="v">N</i>、<i class="v">T</i>）</label>
+      <label><input type="checkbox" id="tC" checked>下滑分力 <i class="v">mg</i> sinθ</label>
+      <label><input type="checkbox" id="tNum">顯示計算結果（<i class="v">a</i>、<i class="v">T</i>）</label>
+      <button class="btn sm" id="ratioBtn" type="button">設回 3 kg : 4 kg</button>
+    </div>
+  </div>
+  <div class="readout" id="readout" aria-live="polite"></div>
+  <div class="graph-box"><canvas id="graph" aria-label="m1 的速度–時間圖"></canvas><div class="legend" id="legend"></div></div>
+  <p class="note">取 <i class="v">g</i> = 10 m/s²，sin53° = 0.8、sin37° = 0.6。模擬到木塊碰到斜面頂端或底端為止。</p>
+</section>
+
+<div class="panels">
+<section class="panel card guide" id="guide" hidden>
+  <h3>引導提示</h3>
+  <p class="think">一次打開一個提示，先自己想，再往下看。</p>
+  <ol class="hints">
+    <li>斜面光滑，所以沿斜面方向只有兩個力：重力沿斜面的分量（下滑分力）和繩子的張力。物體放在傾角 θ 的斜面上，下滑分力是多少？<br><button class="btn demo" data-demo="orig">看原位置的力圖</button></li>
+    <li>下滑分力 = <i class="v">mg</i> sinθ。「保持平衡」表示兩邊的下滑分力一樣大：<i class="v">m</i><sub>1</sub><i class="v">g</i> sin53° = <i class="v">m</i><sub>2</sub><i class="v">g</i> sin37°。由此可以得到 <i class="v">m</i><sub>1</sub> : <i class="v">m</i><sub>2</sub> = ？</li>
+    <li>0.8<i class="v">m</i><sub>1</sub> = 0.6<i class="v">m</i><sub>2</sub>，所以 <i class="v">m</i><sub>1</sub> : <i class="v">m</i><sub>2</sub> = 3 : 4。不妨設 <i class="v">m</i><sub>1</sub> = 3<i class="v">k</i>、<i class="v">m</i><sub>2</sub> = 4<i class="v">k</i>。交換後，<i class="v">m</i><sub>2</sub> 到了 53° 斜面、<i class="v">m</i><sub>1</sub> 到了 37° 斜面，哪一邊的下滑分力比較大？誰會往下滑？<br><button class="btn demo" data-demo="swap">交換位置並播放</button></li>
+    <li><i class="v">m</i><sub>2</sub>：4<i class="v">k</i> · <i class="v">g</i> · 0.8 = 3.2<i class="v">kg</i>；<i class="v">m</i><sub>1</sub>：3<i class="v">k</i> · <i class="v">g</i> · 0.6 = 1.8<i class="v">kg</i>。<i class="v">m</i><sub>2</sub> 下滑、<i class="v">m</i><sub>1</sub> 被拉上 37° 斜面。把兩物體和繩子當成<b>一個系統</b>，沿繩子方向：合力是多少？要推動的總質量是多少？</li>
+    <li>張力是系統的內力，會互相抵消。合力 = 3.2<i class="v">kg</i> − 1.8<i class="v">kg</i> = 1.4<i class="v">kg</i>，總質量 = 7<i class="v">k</i>，所以 <i class="v">a</i> = ？</li>
+  </ol>
+  <div class="hint-ctl">
+    <button class="btn primary next-hint">顯示第 1 個提示</button>
+    <button class="btn all-hints">全部顯示</button>
+    <button class="btn reset-hints">重來</button>
+  </div>
+</section>
+
+<section class="panel card" id="sol" hidden>
+  <h3>詳細解說</h3>
+  <ol class="steps">
+    <li><b>由平衡求質量比。</b>斜面光滑，沿斜面方向每個物體只受下滑分力 <i class="v">mg</i> sinθ 與繩張力 <i class="v">T</i>。平衡時兩物體的張力相同，所以兩邊的下滑分力相等：
+      <span class="eq"><i>m</i><sub>1</sub><i>g</i> sin53° = <i>m</i><sub>2</sub><i>g</i> sin37°　⇒　0.8<i>m</i><sub>1</sub> = 0.6<i>m</i><sub>2</sub></span><span class="eq">⇒　<i>m</i><sub>1</sub> : <i>m</i><sub>2</sub> = 3 : 4</span>
+      設 <i class="v">m</i><sub>1</sub> = 3<i class="v">k</i>、<i class="v">m</i><sub>2</sub> = 4<i class="v">k</i>。<button class="btn demo" data-demo="orig">看平衡</button></li>
+    <li><b>交換後比較下滑分力。</b><i class="v">m</i><sub>2</sub> 在 53° 斜面、<i class="v">m</i><sub>1</sub> 在 37° 斜面：
+      <span class="eq"><i>m</i><sub>2</sub>：4<i>k</i> · <i>g</i> · 0.8 = 3.2<i>kg</i>　　<i>m</i><sub>1</sub>：3<i>k</i> · <i>g</i> · 0.6 = 1.8<i>kg</i></span>
+      <i class="v">m</i><sub>2</sub> 那一邊較大，所以 <i class="v">m</i><sub>2</sub> 沿 53° 斜面下滑，<i class="v">m</i><sub>1</sub> 沿 37° 斜面上滑。<button class="btn demo" data-demo="swap">看交換後</button></li>
+    <li><b>系統法求加速度。</b>兩物體以繩相連，沿繩子方向加速度大小相同。張力是內力，不必考慮：
+      <span class="eq">（3.2 − 1.8）<i>kg</i> = （3<i>k</i> + 4<i>k</i>）<i>a</i>　⇒　<i>a</i> = <span class="fr"><span>1.4</span><span>7</span></span><i>g</i> = <span class="fr"><span>1</span><span>5</span></span><i>g</i></span></li>
+    <li><b>（加碼）隔離法求張力，順便驗算。</b>
+      <span class="eq"><i>m</i><sub>1</sub>：<i>T</i> − 3<i>k</i>·<i>g</i>·0.6 = 3<i>k</i>·<span class="fr"><span><i>g</i></span><span>5</span></span>　⇒　<i>T</i> = 2.4<i>kg</i></span>
+      <span class="eq"><i>m</i><sub>2</sub>：4<i>k</i>·<i>g</i>·0.8 − <i>T</i> = 4<i>k</i>·<span class="fr"><span><i>g</i></span><span>5</span></span>　⇒　<i>T</i> = 2.4<i>kg</i>　✔</span>
+      兩條式子求出的 <i class="v">T</i> 一致，表示 <i class="v">a</i> 正確。有趣的是，平衡時的張力 <i class="v">T</i> = 3<i class="v">k</i>·<i class="v">g</i>·0.8 = 2.4<i class="v">kg</i>，和交換後<b>一樣大</b>（原因見下方）。可以在模擬中打開「顯示計算結果」切換兩種擺法比較。</li>
+  </ol>
+  <div class="ans">答案：<b>(C)</b>　<i class="v">m</i><sub>1</sub> 的加速度大小為 <span class="fr"><span>1</span><span>5</span></span><i class="v">g</i>，方向沿 37° 斜面向上。</div>
+
+  <h4>快速驗算：一般化的結果</h4>
+  <p>平衡時 <i class="v">m</i><sub>1</sub> sin53° = <i class="v">m</i><sub>2</sub> sin37°，可設 <i class="v">m</i><sub>1</sub> = <i class="v">c</i> sin37°、<i class="v">m</i><sub>2</sub> = <i class="v">c</i> sin53°。交換後</p>
+  <span class="eq"><i>a</i> = <span class="fr"><span>(<i>m</i><sub>2</sub> sin53° − <i>m</i><sub>1</sub> sin37°)<i>g</i></span><span><i>m</i><sub>1</sub> + <i>m</i><sub>2</sub></span></span> = <span class="fr"><span>(sin²53° − sin²37°)<i>g</i></span><span>sin53° + sin37°</span></span></span><span class="eq">= (sin53° − sin37°)<i>g</i> = 0.2<i>g</i></span>
+  <p>答案和 <i class="v">k</i> 無關，只由兩個角度決定，這也說明「設 3<i class="v">k</i>、4<i class="v">k</i>」是安全的。</p>
+
+  <h4>為什麼張力在交換前後一樣？</h4>
+  <p>一般式 <i class="v">T</i> = <span class="fr"><span><i class="v">m</i><sub>1</sub><i class="v">m</i><sub>2</sub>(sin53° + sin37°)</span><span><i class="v">m</i><sub>1</sub> + <i class="v">m</i><sub>2</sub></span></span><i class="v">g</i>，對 <i class="v">m</i><sub>1</sub>、<i class="v">m</i><sub>2</sub> 是對稱的，所以把兩物體交換位置不會改變張力。在模擬裡換成別的質量也一樣成立。</p>
+
+  <h4>常見錯誤</h4>
+  <div class="warnbox">
+    ・以為交換後仍然平衡：質量比沒變，但兩物體所在的斜面角度互換了，下滑分力不再相等。<br>
+    ・用 <i class="v">mg</i> cosθ 當下滑分力：cosθ 是垂直斜面的分量，由正向力抵消。<br>
+    ・分母只用一個物體的質量：繩子連著的兩個物體一起加速，系統法的分母是總質量 <i class="v">m</i><sub>1</sub> + <i class="v">m</i><sub>2</sub>。
+  </div>
+</section>
+</div>
+</main>
+
+<footer>Claude 版｜題目取自高雄中學物理講義第四章 §4-2（圖依原題重繪），解說與模擬由 Claude 製作。<a href="https://github.com/addielu-phy/claude-sims/tree/main/pulley-4-2">原始碼</a>｜MIT License</footer>
+</div>
+
+<script>/*@@COMMON_JS@@*/</script>
+<script id="physics-core">
+/* 物理核心（SI 單位，g = 10 m/s²）。左斜面 53°、右斜面 37°。
+   a > 0：右邊物體沿斜面下滑、左邊物體上滑。 */
+var P = (function () {
+  var g = 10, S53 = 0.8, S37 = 0.6, C53 = 0.6, C37 = 0.8;
+  function solve(mL, mR) {
+    var a = g * (mR * S37 - mL * S53) / (mL + mR);
+    var T = mL * mR * g * (S53 + S37) / (mL + mR);
+    return { a: a, T: T, fL: mL * g * S53, fR: mR * g * S37, NL: mL * g * C53, NR: mR * g * C37 };
+  }
+  /* 題目：平衡 → 質量比；交換後 m1 的加速度（以 g 為單位） */
+  function ratio() { return S37 / S53; } // m1/m2
+  function answer() {
+    var m1 = 3, m2 = 4; // 3 : 4
+    var r = solve(m2, m1); // 交換後：左邊 m2、右邊 m1
+    return Math.abs(r.a) / g;
+  }
+  var choices = { A: 1 / 3, B: 1 / 4, C: 1 / 5, D: 1 / 6, E: 1 / 7 };
+  var P = { g: g, S53: S53, S37: S37, C53: C53, C37: C37, solve: solve, ratio: ratio, answer: answer, choices: choices };
+  if (typeof module !== 'undefined') module.exports = P;
+  return P;
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = U.$, g = P.g;
+  var cv = $('#scene'), gv = $('#graph'), hud = $('#hud'), rdEl = $('#readout');
+  var S = { mode: 'orig', m1: 3, m2: 4, tF: true, tC: true, tNum: false };
+  /* 幾何（公尺）：底邊 3 m，頂點 C；兩斜面互相垂直 */
+  var G = { Lb: 3, lenL: 1.8, lenR: 2.4, bw: 0.42, bh: 0.27, r: 0.12, s0L: 0.66, s0R: 1.1 };
+  var C = { x: G.Lb * P.C53 * P.C53, y: G.Lb * P.C53 * P.S53 };
+  var dL = { x: -P.C53, y: -P.S53 }, dR = { x: P.C37, y: -P.S37 };      // 由頂點沿斜面往下
+  var nL = { x: -P.S53, y: P.C53 }, nR = { x: P.S37, y: P.C37 };        // 斜面外法線
+  var cs, R, gs, sc = 100, ox = 0, oy = 0;
+  function X(x) { return ox + x * sc; }
+  function Y(y) { return oy - y * sc; }
+
+  function cfg() {
+    var orig = S.mode === 'orig';
+    var mL = orig ? S.m1 : S.m2, mR = orig ? S.m2 : S.m1;
+    var r = P.solve(mL, mR);
+    r.mL = mL; r.mR = mR; r.orig = orig;
+    r.a1 = orig ? r.a : -r.a; // m1 沿其斜面向上的加速度
+    return r;
+  }
+  function tEnd() {
+    var a = cfg().a;
+    if (Math.abs(a) < 1e-9) return 2.5;
+    var room = a > 0 ? Math.min(G.lenR - 0.22 - G.s0R, G.s0L - 0.3) : Math.min(G.lenL - 0.22 - G.s0L, G.s0R - 0.3);
+    return Math.min(4, Math.sqrt(2 * room / Math.abs(a)));
+  }
+
+  function draw() { render(R ? R.t() : 0); }
+  function render(t) {
+    if (!cs) return;
+    var ctx = cs.ctx, W = cs.w, H = cs.h;
+    ctx.clearRect(0, 0, W, H);
+    sc = Math.min(W / 3.7, H / 2.05); ox = W / 2 - 1.5 * sc; oy = H / 2 + 0.86 * sc;
+    var r = cfg(), d = 0.5 * r.a * t * t; // 右物沿斜面下滑的位移
+    var sL = G.s0L - d, sR = G.s0R + d;
+    // 地面與三角形
+    U.hatch(ctx, X(-0.3), X(3.3), Y(0), 'down');
+    ctx.save(); ctx.fillStyle = '#ece5d3'; ctx.strokeStyle = '#8a7f68'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(C.x), Y(C.y)); ctx.lineTo(X(G.Lb), Y(0)); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+    // 角度
+    ctx.save(); ctx.strokeStyle = '#5b6674'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(X(0), Y(0), 0.32 * sc, -Math.atan2(P.S53, P.C53), 0); ctx.stroke();
+    ctx.beginPath(); ctx.arc(X(G.Lb), Y(0), 0.4 * sc, Math.PI, Math.PI + Math.atan2(P.S37, P.C37)); ctx.stroke(); ctx.restore();
+    U.text(ctx, '53°', X(0.4), Y(0.12), { size: 13, color: '#5b6674' });
+    U.text(ctx, '37°', X(G.Lb - 0.5), Y(0.1), { size: 13, color: '#5b6674', align: 'right' });
+    // 滑輪中心（兩條繩子的平行線都與滑輪相切）
+    var h0 = G.bh / 2, bis = { x: (nL.x + nR.x) / Math.SQRT2, y: (nL.y + nR.y) / Math.SQRT2 };
+    var pc = { x: C.x + bis.x * (h0 - G.r) * Math.SQRT2, y: C.y + bis.y * (h0 - G.r) * Math.SQRT2 };
+    // 木塊位置
+    var bL = { x: C.x + dL.x * sL + nL.x * h0, y: C.y + dL.y * sL + nL.y * h0 };
+    var bR = { x: C.x + dR.x * sR + nR.x * h0, y: C.y + dR.y * sR + nR.y * h0 };
+    var attL = { x: bL.x - dL.x * G.bw / 2, y: bL.y - dL.y * G.bw / 2 }, attR = { x: bR.x - dR.x * G.bw / 2, y: bR.y - dR.y * G.bw / 2 };
+    var tL = { x: pc.x + nL.x * G.r, y: pc.y + nL.y * G.r }, tR = { x: pc.x + nR.x * G.r, y: pc.y + nR.y * G.r };
+    // 繩
+    ctx.save(); U.ropeStyle(ctx);
+    ctx.beginPath(); ctx.moveTo(X(attL.x), Y(attL.y)); ctx.lineTo(X(tL.x), Y(tL.y));
+    ctx.arc(X(pc.x), Y(pc.y), G.r * sc, Math.atan2(-nL.y, nL.x), Math.atan2(-nR.y, nR.x), false);
+    ctx.lineTo(X(attR.x), Y(attR.y)); ctx.stroke(); ctx.restore();
+    // 滑輪支架與滑輪
+    ctx.save(); ctx.strokeStyle = '#56606d'; ctx.lineWidth = 3; U.line(ctx, X(C.x), Y(C.y), X(pc.x), Y(pc.y)); ctx.restore();
+    U.pulley(ctx, X(pc.x), Y(pc.y), G.r * sc, { rot: d / G.r });
+    // 木塊
+    var colL = r.orig ? '#d9622b' : '#2f8f6b', colR = r.orig ? '#2f8f6b' : '#d9622b';
+    var labL = r.orig ? 'm₁' : 'm₂', labR = r.orig ? 'm₂' : 'm₁';
+    U.block(ctx, X(bL.x), Y(bL.y), G.bw * sc, G.bh * sc, { ang: -Math.atan2(P.S53, P.C53), color: colL, noText: true });
+    U.block(ctx, X(bR.x), Y(bR.y), G.bw * sc, G.bh * sc, { ang: Math.atan2(P.S37, P.C37), color: colR, noText: true });
+    // 力圖
+    var mmax = Math.max(S.m1, S.m2), k = 0.55 * sc / (mmax * g);
+    function fbd(b, m, dn, n, N, f, side) {
+      var x = X(b.x), y = Y(b.y);
+      if (S.tF) {
+        U.force(ctx, x, y, 0, m * g * k, '#2c5fc8', 'mg');
+        U.force(ctx, x, y, n.x * N * k, -n.y * N * k, '#1c7a4c', 'N');
+        U.force(ctx, x, y, -dn.x * r.T * k, dn.y * r.T * k, '#cf3b35', 'T', { off: 12, side: side });
+      }
+      if (S.tC) U.force(ctx, x, y, dn.x * f * k, -dn.y * f * k, '#2c5fc8', 'mg sinθ', { dash: [5, 4], w: 2, off: 16, side: -side, size: 12 });
+    }
+    fbd(bL, r.mL, dL, nL, r.NL, r.fL, 1);
+    fbd(bR, r.mR, dR, nR, r.NR, r.fR, -1);
+    U.block(ctx, X(bL.x), Y(bL.y), G.bw * sc, G.bh * sc, { ang: -Math.atan2(P.S53, P.C53), color: colL, label: labL, sub: U.fixed(r.mL, 1) + ' kg', textOnly: true });
+    U.block(ctx, X(bR.x), Y(bR.y), G.bw * sc, G.bh * sc, { ang: Math.atan2(P.S37, P.C37), color: colR, label: labR, sub: U.fixed(r.mR, 1) + ' kg', textOnly: true });
+    // 加速度箭頭
+    if (Math.abs(r.a) > 1e-9) {
+      var sgn = r.a > 0 ? 1 : -1, La = 0.32 * sc;
+      [[bL, dL, -sgn], [bR, dR, sgn]].forEach(function (q) {
+        var b = q[0], dn = q[1], s = q[2], off = { x: b.x + (dn === dL ? nL : nR).x * 0.24, y: b.y + (dn === dL ? nL : nR).y * 0.24 };
+        U.arrow(ctx, X(off.x), Y(off.y), X(off.x) + dn.x * La * s, Y(off.y) - dn.y * La * s, '#e08a1e', 3);
+      });
+    }
+    // HUD
+    var msg;
+    if (Math.abs(r.a) < 1e-9) msg = '<div class="pill ok">兩邊下滑分力相等 → 平衡，a = 0</div>';
+    else {
+      var who = r.a > 0 ? labR : labL, whoUp = r.a > 0 ? labL : labR;
+      msg = '<div class="pill warn">' + who + ' 沿' + (r.a > 0 ? '右側 37°' : '左側 53°') + '斜面下滑，' + whoUp + ' 被拉上' + (r.a > 0 ? '左側 53°' : '右側 37°') + '斜面</div>';
+    }
+    msg += '<div class="hint">' + (r.orig ? '原位置：m₁ 在 53°、m₂ 在 37°' : '交換後：m₂ 在 53°、m₁ 在 37°') + '　｜　橘色箭頭＝加速度方向</div>';
+    hud.innerHTML = msg;
+    // 數據
+    var a1 = r.a1;
+    U.readout(rdEl, [
+      { k: '左側下滑分力 ' + labL + 'g sin53°', v: U.fixed(r.fL, 1) + ' N' },
+      { k: '右側下滑分力 ' + labR + 'g sin37°', v: U.fixed(r.fR, 1) + ' N' },
+      { k: '系統加速度大小 a', v: U.fixed(Math.abs(r.a), 2) + ' m/s²（' + U.gtxt(Math.abs(r.a) / g) + '）', hl: true, secret: true },
+      { k: '繩張力 T', v: U.fixed(r.T, 1) + ' N', secret: true },
+      { k: 'm₁ 的加速度', v: Math.abs(a1) < 1e-9 ? '0（靜止）' : U.gtxt(Math.abs(a1) / g) + '，沿斜面' + (a1 > 0 ? '向上' : '向下'), hl: true, secret: true },
+      { k: 'm₁ 沿斜面位移', v: U.fixed(Math.abs(0.5 * a1 * t * t), 2) + ' m' + (Math.abs(a1) > 1e-9 && t > 0 ? (a1 > 0 ? '（向上）' : '（向下）') : '') }
+    ], S.tNum);
+    drawGraph(t);
+  }
+
+  function drawGraph(t) {
+    if (!gs) return;
+    var r = cfg(), te = tEnd(), a1 = r.a1;
+    var vmax = Math.max(0.5, Math.abs(a1) * te) * 1.15;
+    var ctx = gs.ctx;
+    ctx.clearRect(0, 0, gs.w, gs.h);
+    U.plot(ctx, gs.w, gs.h, {
+      xmin: 0, xmax: te, ymin: -vmax, ymax: vmax, xlabel: 't (s)', ylabel: 'm₁ 沿斜面速度 v (m/s，向上為正)',
+      curves: [{ f: function (x) { return x <= t ? a1 * x : NaN; }, color: '#d9622b', w: 2.6 }, { f: function (x) { return a1 * x; }, color: '#d9622b', w: 1, dash: [4, 4] }],
+      marks: [{ x: t, y: a1 * t, color: '#d9622b' }]
+    });
+    $('#legend').innerHTML = '<span><span class="sw" style="background:#d9622b"></span>m₁ 的速度（斜率 = 加速度' + (S.tNum ? ' = ' + U.fixed(a1, 2) + ' m/s²' : '') + '）</span>';
+  }
+
+  /* 控制 */
+  function syncLabels() { $('#m1v').textContent = U.fixed(S.m1, 1) + ' kg'; $('#m2v').textContent = U.fixed(S.m2, 1) + ' kg'; }
+  var modeSeg = U.seg($('#modeSeg'), function (v) { S.mode = v; R.reset(); });
+  ['m1', 'm2'].forEach(function (id) { $('#' + id).addEventListener('input', function (e) { S[id] = parseFloat(e.target.value); syncLabels(); R.reset(); }); });
+  [['tF', 'tF'], ['tC', 'tC'], ['tNum', 'tNum']].forEach(function (p) { $('#' + p[0]).addEventListener('change', function (e) { S[p[1]] = e.target.checked; draw(); }); });
+  $('#ratioBtn').addEventListener('click', function () { S.m1 = 3; S.m2 = 4; $('#m1').value = 3; $('#m2').value = 4; syncLabels(); R.reset(); });
+
+  cs = U.makeCanvas(cv, { aspect: 0.6, minH: 230, maxH: 520 }, draw);
+  gs = U.makeCanvas(gv, { aspect: 0.3, minH: 150, maxH: 210 }, function () { drawGraph(R ? R.t() : 0); });
+  R = U.runner({ playBtn: $('#playBtn'), resetBtn: $('#rstBtn'), scrub: $('#scrub'), tlab: $('#tlab'), speedSeg: $('#spdSeg'), speed: 0.5, tEnd: tEnd, render: render });
+  syncLabels(); R.reset();
+
+  U.setupReveal(); U.setupHints(); U.setupChoices();
+  U.setupDemos(function (name) {
+    if (name === 'orig' || name === 'swap') {
+      S.mode = name; modeSeg.set(name);
+      S.m1 = 3; S.m2 = 4; $('#m1').value = 3; $('#m2').value = 4; syncLabels();
+      S.tF = true; $('#tF').checked = true;
+      R.reset(); if (name === 'swap') R.play();
+    }
+  }, $('#lab'));
+})();
+</script>
+</body>
+</html>

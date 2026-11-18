@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>練習 3：讓 m₂ 靜止在車上的加速度｜4-2 滑輪練習題（Claude 版）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%224%22 y=%225%22 width=%2211%22 height=%227%22 fill=%22%2398a3b1%22/%3E%3Crect x=%229%22 y=%222%22 width=%224%22 height=%223%22 fill=%22%232f8f6b%22/%3E%3Crect x=%221%22 y=%227%22 width=%223%22 height=%223%22 fill=%22%23d9622b%22/%3E%3C/svg%3E">
+<meta name="description" content="高中物理 4-2 牛頓第二運動定律・滑輪練習題 3：車頂上的 m₂ 以繩跨過車角滑輪連接貼著車廂的 m₁，車要以多大加速度運動才能使 m₂ 相對車靜止？地面觀察者與車上觀察者（假想力）兩種觀點的互動模擬。Claude 版。">
+<style>/*@@COMMON_CSS@@*/</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <span class="badge"><span class="dot"></span>Claude 版</span><span class="crumbs"><a href="../../">claude-sims</a> › <a href="../">4-2 滑輪練習題</a> › 練習 3</span>
+  <h1>練習 3｜讓 <i class="v">m</i><sub>2</sub> 靜止在車上的加速度</h1>
+  <p class="sub">「相對車靜止」＝和車有相同的加速度。分別看 <i class="v">m</i><sub>1</sub> 的鉛直方向和 <i class="v">m</i><sub>2</sub> 的水平方向。</p>
+  <!--@@NAV@@-->
+</header>
+
+<main class="layout">
+<section class="problem card" id="problem">
+  <h2>題目 <span class="src">講義 §4-2 七、滑輪　練習題第 3 題（p.4-21）</span></h2>
+  <p class="qtext">如圖，若不計摩擦力，欲使 <i class="v">m</i><sub>2</sub> 靜止不動於車上時，車的加速度為【　　　】。</p>
+  <figure class="fig">
+    <svg width="250" height="140" viewBox="0 0 250 140" role="img" aria-label="車子 M 頂上放 m2，繩子跨過車左上角的滑輪，連接貼著車子左側面懸吊的 m1">
+      <rect x="50" y="38" width="180" height="72" fill="#fff" stroke="#3d4652" stroke-width="1.5"/>
+      <text x="160" y="80" font-family="Times New Roman" font-style="italic" font-size="16" fill="#3d4652">M</text>
+      <rect x="125" y="16" width="38" height="22" fill="#fff" stroke="#3d4652" stroke-width="1.4"/><text x="144" y="32" text-anchor="middle" font-family="Times New Roman" font-style="italic" font-size="13">m₂</text>
+      <circle cx="46" cy="34" r="8" fill="#fff" stroke="#3d4652" stroke-width="1.4"/>
+      <g stroke="#3d4652" stroke-width="1.3" fill="none"><path d="M46 26H125"/><path d="M38 34V70"/></g>
+      <rect x="28" y="70" width="22" height="24" fill="#fff" stroke="#3d4652" stroke-width="1.4"/><text x="39" y="87" text-anchor="middle" font-family="Times New Roman" font-style="italic" font-size="12">m₁</text>
+      <circle cx="80" cy="120" r="10" fill="#fff" stroke="#3d4652" stroke-width="1.4"/><circle cx="200" cy="120" r="10" fill="#fff" stroke="#3d4652" stroke-width="1.4"/>
+    </svg>
+    <figcaption>依原題重繪（<i class="v">m</i><sub>1</sub> 貼著車子左側面）</figcaption>
+  </figure>
+  <p class="note" style="margin-top:0">先選出答案，再按「核對」：</p>
+  <div class="fillq" id="fill">
+    <span>加速度大小</span><select data-ans="a1" aria-label="加速度大小"><option value="">— 選擇 —</option><option value="a2">m₂g / m₁</option><option value="a3">m₁g / (m₁ + m₂)</option><option value="a1">m₁g / m₂</option><option value="a4">g</option><option value="a5">(m₁ + m₂)g / m₂</option></select>
+    <span>加速度方向</span><select data-ans="d1" aria-label="加速度方向"><option value="">— 選擇 —</option><option value="d2">向右（遠離 m₁ 那一側）</option><option value="d1">向左（朝向滑輪、m₁ 那一側）</option></select>
+  </div>
+  <button class="btn primary check-fill" data-for="fill" data-fb="fbfill">核對</button>
+  <p class="fb" id="fbfill"></p>
+  <div class="reveal-bar">
+    <button class="rbtn" data-toggle="guide"><span class="chev">▸</span>引導提示 <small>一步一步想</small></button>
+    <button class="rbtn" data-toggle="sol"><span class="chev">▸</span>詳細解說</button>
+  </div>
+</section>
+
+<section class="lab card" id="lab" aria-label="互動模擬">
+  <div class="lab-head">
+    <h2>互動模擬</h2>
+    <div class="seg" id="viewSeg" role="group" aria-label="觀察者">
+      <button data-v="ground" aria-pressed="true">地面觀察者的力圖</button>
+      <button data-v="car" aria-pressed="false">車上觀察者（加假想力）</button>
+    </div>
+  </div>
+  <div class="canvas-box"><canvas id="scene" aria-label="車與滑輪模擬畫面"></canvas><div class="hud" id="hud"></div></div>
+  <div class="simbar">
+    <button class="btn primary" id="playBtn">▶ 播放</button><button class="btn" id="rstBtn">⟲ 重設</button>
+    <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="時間軸"><span class="tlab" id="tlab">t = 0.00 s</span>
+    <div class="seg" id="spdSeg" role="group" aria-label="播放速度"><button data-v="1">1×</button><button data-v="0.5">½×</button><button data-v="0.25">¼×</button></div>
+  </div>
+  <div class="controls">
+    <div class="ctl"><label for="aa"><span>車的加速度 <i class="v">a</i>（向左）</span><b id="aav"></b></label><input type="range" id="aa" min="0" max="16" step="0.1" value="2"></div>
+    <div class="ctl" style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap"><button class="btn" id="findBtn" type="button">自動調到 m₂ 不動</button></div>
+    <div class="ctl"><label for="m1"><span>質量 <i class="v">m</i><sub>1</sub></span><b id="m1v"></b></label><input type="range" id="m1" min="0.5" max="4" step="0.1" value="1"></div>
+    <div class="ctl"><label for="m2"><span>質量 <i class="v">m</i><sub>2</sub></span><b id="m2v"></b></label><input type="range" id="m2" min="0.5" max="4" step="0.1" value="2"></div>
+    <div class="toggles">
+      <label><input type="checkbox" id="tF" checked>力圖</label>
+      <label><input type="checkbox" id="tNum">顯示計算結果</label>
+    </div>
+  </div>
+  <div class="readout" id="readout" aria-live="polite"></div>
+  <div class="graph-box"><canvas id="graph" aria-label="m2 相對車的速度–時間圖"></canvas><div class="legend" id="legend"></div></div>
+  <p class="note">畫面跟著車子移動（地面向右退＝車向左加速）。取 <i class="v">g</i> = 10 m/s²，一切摩擦不計，車的加速度由外力維持固定。先用滑桿自己找找看哪個 <i class="v">a</i> 能讓 <i class="v">m</i><sub>2</sub> 不動。</p>
+</section>
+
+<div class="panels">
+<section class="panel card guide" id="guide" hidden>
+  <h3>引導提示</h3>
+  <p class="think">一次打開一個提示，先自己想，再往下看。</p>
+  <ol class="hints">
+    <li>「<i class="v">m</i><sub>2</sub> 靜止不動於車上」是對誰靜止？從地面看，<i class="v">m</i><sub>2</sub> 的加速度是多少？<i class="v">m</i><sub>1</sub> 會上下移動嗎？<br><button class="btn demo" data-demo="slow">看看 a 太小時會怎樣</button></li>
+    <li>相對車靜止 ⇒ <i class="v">m</i><sub>1</sub>、<i class="v">m</i><sub>2</sub> 都和車一起以 <i class="v">a</i> 水平加速，<i class="v">m</i><sub>1</sub> 沒有鉛直方向的加速度。先看 <i class="v">m</i><sub>1</sub> 的<b>鉛直方向</b>：哪兩個力要平衡？</li>
+    <li><i class="v">T</i> = <i class="v">m</i><sub>1</sub><i class="v">g</i>。再看 <i class="v">m</i><sub>2</sub> 的<b>水平方向</b>（車頂光滑，沒有摩擦力）：什麼力讓 <i class="v">m</i><sub>2</sub> 跟著車加速？</li>
+    <li>只有繩子張力：<i class="v">T</i> = <i class="v">m</i><sub>2</sub><i class="v">a</i>。兩式合併求 <i class="v">a</i>。方向呢？繩子把 <i class="v">m</i><sub>2</sub> 往哪邊拉？<br><button class="btn demo" data-demo="just">調到剛好的加速度</button></li>
+    <li>（另一種看法）在車上看，<i class="v">m</i><sub>2</sub> 靜止，但要加上與 <i class="v">a</i> 反向的假想力 <i class="v">m</i><sub>2</sub><i class="v">a</i>，它和張力平衡。<br><button class="btn demo" data-demo="car">切到車上觀察者</button></li>
+  </ol>
+  <div class="hint-ctl">
+    <button class="btn primary next-hint">顯示第 1 個提示</button>
+    <button class="btn all-hints">全部顯示</button>
+    <button class="btn reset-hints">重來</button>
+  </div>
+</section>
+
+<section class="panel card" id="sol" hidden>
+  <h3>詳細解說</h3>
+  <h4>解法一：地面觀察者（牛頓第二定律）</h4>
+  <ol class="steps">
+    <li><b>翻譯條件。</b><i class="v">m</i><sub>2</sub> 相對車靜止，繩長不變，所以 <i class="v">m</i><sub>1</sub> 也相對車靜止。從地面看，三者都以同一個加速度 <i class="v">a</i> 水平運動，<i class="v">m</i><sub>1</sub>、<i class="v">m</i><sub>2</sub> 沒有鉛直加速度。</li>
+    <li><b>看 <i class="v">m</i><sub>1</sub>（鉛直方向）。</b>受張力 <i class="v">T</i> 向上、重力 <i class="v">m</i><sub>1</sub><i class="v">g</i> 向下，鉛直加速度為 0：
+      <span class="eq"><i>T</i> = <i>m</i><sub>1</sub><i>g</i>　……(1)</span>
+      （水平方向由車壁的正向力 <i class="v">N</i> = <i class="v">m</i><sub>1</sub><i class="v">a</i> 推著 <i class="v">m</i><sub>1</sub> 一起加速，和本題的答案無關。）</li>
+    <li><b>看 <i class="v">m</i><sub>2</sub>（水平方向）。</b>車頂光滑，水平方向只有張力：
+      <span class="eq"><i>T</i> = <i>m</i><sub>2</sub><i>a</i>　……(2)</span></li>
+    <li><b>合併。</b>由 (1)(2)：
+      <span class="eq"><i>a</i> = <span class="fr"><span><i>m</i><sub>1</sub></span><span><i>m</i><sub>2</sub></span></span><i>g</i></span>
+      張力把 <i class="v">m</i><sub>2</sub> 拉向滑輪（左方），所以加速度方向<b>向左</b>（朝 <i class="v">m</i><sub>1</sub> 那一側）。<button class="btn demo" data-demo="just">看模擬</button></li>
+  </ol>
+  <div class="ans">答案：<b><i class="v">a</i> = <span class="fr"><span><i class="v">m</i><sub>1</sub></span><span><i class="v">m</i><sub>2</sub></span></span><i class="v">g</i></b>，方向向左（朝滑輪那側）。</div>
+
+  <h4>解法二：車上觀察者（假想力）</h4>
+  <p>以車為參考座標（加速度 <i class="v">a</i> 向左），每個物體都要加上一個<b>向右</b>、大小 <i class="v">ma</i> 的假想力。車上看 <i class="v">m</i><sub>1</sub>、<i class="v">m</i><sub>2</sub> 都靜止，所以合力為 0：</p>
+  <div class="cmp">
+    <div><b><i class="v">m</i><sub>2</sub>（水平）</b>張力 <i class="v">T</i>（左）＝假想力 <i class="v">m</i><sub>2</sub><i class="v">a</i>（右）</div>
+    <div><b><i class="v">m</i><sub>1</sub>（鉛直）</b>張力 <i class="v">T</i>（上）＝重力 <i class="v">m</i><sub>1</sub><i class="v">g</i>（下）</div>
+  </div>
+  <p>得到同樣的 <i class="v">a</i> = <i class="v">m</i><sub>1</sub><i class="v">g</i>/<i class="v">m</i><sub>2</sub>。<i class="v">m</i><sub>1</sub> 的水平假想力 <i class="v">m</i><sub>1</sub><i class="v">a</i> 把它壓在車壁上，由車壁的正向力平衡。<button class="btn demo" data-demo="car">看車上觀察者的力圖</button></p>
+
+  <h4>加速度不對會怎樣？（用模擬驗證）</h4>
+  <p>一般情形（<i class="v">m</i><sub>1</sub> 仍貼著車壁），<i class="v">m</i><sub>2</sub> 相對車朝滑輪方向的加速度為</p>
+  <span class="eq"><i>a</i><sub>相對</sub> = <span class="fr"><span><i>m</i><sub>1</sub><i>g</i> − <i>m</i><sub>2</sub><i>a</i></span><span><i>m</i><sub>1</sub> + <i>m</i><sub>2</sub></span></span></span>
+  <p>・<i class="v">a</i> &lt; <i class="v">m</i><sub>1</sub><i class="v">g</i>/<i class="v">m</i><sub>2</sub>：<i class="v">m</i><sub>2</sub> 滑向滑輪、<i class="v">m</i><sub>1</sub> 下降（車「拉不住」<i class="v">m</i><sub>1</sub>）。<br>
+     ・<i class="v">a</i> &gt; <i class="v">m</i><sub>1</sub><i class="v">g</i>/<i class="v">m</i><sub>2</sub>：<i class="v">m</i><sub>2</sub> 相對車往後滑、<i class="v">m</i><sub>1</sub> 上升。<br>
+     ・剛好相等時才相對靜止。<button class="btn demo" data-demo="fast">看 a 太大</button></p>
+
+  <h4>延伸思考：如果 <i class="v">m</i><sub>1</sub> 沒有貼著車壁？</h4>
+  <p>若 <i class="v">m</i><sub>1</sub> 懸空，車加速時它會向後偏一個角度 θ（tanθ = <i class="v">a</i>/<i class="v">g</i>），此時張力 <i class="v">T</i> = <i class="v">m</i><sub>1</sub>√(<i class="v">g</i>² + <i class="v">a</i>²)，不再等於 <i class="v">m</i><sub>1</sub><i class="v">g</i>，答案會變成 <i class="v">a</i> = <i class="v">m</i><sub>1</sub><i class="v">g</i>/√(<i class="v">m</i><sub>2</sub>² − <i class="v">m</i><sub>1</sub>²)（需 <i class="v">m</i><sub>2</sub> &gt; <i class="v">m</i><sub>1</sub>）。本題圖中 <i class="v">m</i><sub>1</sub> 貼著車壁，所以是 <i class="v">m</i><sub>1</sub><i class="v">g</i>/<i class="v">m</i><sub>2</sub>。</p>
+
+  <h4>常見錯誤</h4>
+  <div class="warnbox">
+    ・用系統法寫 <i class="v">m</i><sub>1</sub><i class="v">g</i> = (<i class="v">m</i><sub>1</sub> + <i class="v">m</i><sub>2</sub>)<i class="v">a</i>：那是「車子固定不動、<i class="v">m</i><sub>1</sub> 拉著 <i class="v">m</i><sub>2</sub> 滑動」的情形，和本題相反。<br>
+    ・把方向弄反：要讓 <i class="v">m</i><sub>2</sub> 不被拉走，車必須「追著」<i class="v">m</i><sub>2</sub> 一起往滑輪那邊加速。
+  </div>
+</section>
+</div>
+</main>
+
+<footer>Claude 版｜題目取自高雄中學物理講義第四章 §4-2（圖依原題重繪），解說與模擬由 Claude 製作。<a href="https://github.com/addielu-phy/claude-sims/tree/main/pulley-4-2">原始碼</a>｜MIT License</footer>
+</div>
+
+<script>/*@@COMMON_JS@@*/</script>
+<script id="physics-core">
+/* 物理核心（SI，g = 10 m/s²）。車以 a（向左為正，a ≥ 0）加速；m1 貼著車左壁懸吊，m2 在光滑車頂。
+   rel：m2 相對車「朝滑輪（向左）」的加速度＝m1 相對車向下的加速度。 */
+var P = (function () {
+  var g = 10;
+  function rel(m1, m2, a) { return (m1 * g - m2 * a) / (m1 + m2); }
+  function tension(m1, m2, a) { return m1 * m2 * (g + a) / (m1 + m2); }
+  function wallN(m1, a) { return m1 * a; }
+  function aNeeded(m1, m2) { return m1 * g / m2; }
+  /* 延伸：m1 懸空時（擺角 tanθ = a/g）的條件 */
+  function aNeededFree(m1, m2) { return m2 > m1 ? m1 * g / Math.sqrt(m2 * m2 - m1 * m1) : Infinity; }
+  var choices = {
+    a1: function (m1, m2) { return m1 * g / m2; }, a2: function (m1, m2) { return m2 * g / m1; },
+    a3: function (m1, m2) { return m1 * g / (m1 + m2); }, a4: function () { return g; }, a5: function (m1, m2) { return (m1 + m2) * g / m2; }
+  };
+  var P = { g: g, rel: rel, tension: tension, wallN: wallN, aNeeded: aNeeded, aNeededFree: aNeededFree, choices: choices };
+  if (typeof module !== 'undefined') module.exports = P;
+  return P;
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = U.$, g = P.g;
+  var cv = $('#scene'), gv = $('#graph'), hud = $('#hud'), rdEl = $('#readout');
+  var S = { a: 2, m1: 1, m2: 2, view: 'ground', tF: true, tNum: false };
+  /* 車座標（公尺）：車身 x 0~2.2，底 0.22，頂 yTop；滑輪在左上角 */
+  var yTop = 1.3, carL = 0, carR = 2.2, wr = 0.17, pr = 0.12, bh2 = 0.26, w2 = 0.42, w1 = 0.34, h1 = 0.3;
+  var pc = { x: -0.04 - 0.0, y: yTop + bh2 / 2 - pr }; // 滑輪中心：上緣與 m2 中心等高
+  var xRope = pc.x - pr;                                // 垂直繩的 x
+  var x20 = 1.15, y1top0 = yTop - 0.45;                 // m2 中心起始 x、m1 頂面起始高度
+  var cs, gs, R, sc = 100, ox = 0, oy = 0;
+  function X(x) { return ox + x * sc; }
+  function Y(y) { return oy - y * sc; }
+  function relA() { return P.rel(S.m1, S.m2, S.a); }
+  function tEnd() {
+    var ar = relA();
+    if (Math.abs(ar) < 1e-6) return 3;
+    var room = ar > 0 ? Math.min(x20 - w2 / 2 - 0.12, y1top0 - h1 - 0.08) : Math.min(carR - (x20 + w2 / 2), yTop - 0.02 - y1top0 - 0.12);
+    return Math.min(3, Math.sqrt(2 * room / Math.abs(ar)));
+  }
+
+  function draw() { render(R ? R.t() : 0); }
+  function render(t) {
+    if (!cs) return;
+    var ctx = cs.ctx, W = cs.w, H = cs.h;
+    ctx.clearRect(0, 0, W, H);
+    sc = Math.min(W / 3.55, (H - U.hudPad(62)) / 1.85); ox = W / 2 - 0.95 * sc; oy = H - 0.12 * sc;
+    var ar = relA(), d = 0.5 * ar * t * t;          // m2 朝滑輪移動量 = m1 下降量
+    var Xc = 0.5 * S.a * t * t, vc = S.a * t;       // 車向左的位移與速度
+    // 地面（向右退）與路樁
+    var off = (Xc * sc) % 9;
+    U.hatch(ctx, X(-0.95), X(2.75), Y(0), 'down', { offset: off });
+    for (var i = -2; i < 6; i++) {
+      var px = ((i * 1.0 + Xc) % 4.5 + 4.5) % 4.5 - 1.0;
+      ctx.save(); ctx.strokeStyle = '#c9c0ab'; ctx.lineWidth = 3; U.line(ctx, X(px), Y(0), X(px), Y(0.32)); ctx.restore();
+    }
+    // 車身與輪子
+    ctx.save(); ctx.fillStyle = '#e6eaf0'; ctx.strokeStyle = '#3d4652'; ctx.lineWidth = 1.6;
+    U.rrect(ctx, X(carL), Y(yTop), (carR - carL) * sc, (yTop - 0.24) * sc, 6); ctx.fill(); ctx.stroke(); ctx.restore();
+    U.text(ctx, 'M', X(1.5), Y(0.75), { serif: true, italic: true, size: 20, color: '#56606d', align: 'center' });
+    [0.45, 1.75].forEach(function (wx) { U.pulley(ctx, X(wx), Y(wr), wr * sc, { rot: -Xc / wr, light: '#5d6673', dark: '#2b3139' }); });
+    // 滑輪支架
+    ctx.save(); ctx.strokeStyle = '#56606d'; ctx.lineWidth = 3; U.line(ctx, X(0.06), Y(yTop - 0.06), X(pc.x), Y(pc.y)); ctx.restore();
+    // 木塊位置
+    var x2 = x20 - d, y1top = y1top0 - d;
+    var c2 = { x: X(x2), y: Y(yTop + bh2 / 2) }, c1 = { x: X(-w1 / 2), y: Y(y1top - h1 / 2) };
+    // 繩
+    ctx.save(); U.ropeStyle(ctx);
+    ctx.beginPath(); ctx.moveTo(X(x2 - w2 / 2), Y(pc.y + pr)); ctx.lineTo(X(pc.x), Y(pc.y + pr));
+    ctx.arc(X(pc.x), Y(pc.y), pr * sc, -Math.PI / 2, -Math.PI, true); ctx.lineTo(X(xRope), Y(y1top)); ctx.stroke(); ctx.restore();
+    U.pulley(ctx, X(pc.x), Y(pc.y), pr * sc, { rot: -d / pr });
+    U.block(ctx, c2.x, c2.y, w2 * sc, bh2 * sc, { color: '#2f8f6b', noText: true });
+    U.block(ctx, c1.x, c1.y, w1 * sc, h1 * sc, { color: '#d9622b', noText: true });
+    // 力圖
+    var T = P.tension(S.m1, S.m2, S.a);
+    if (S.tF) {
+      var mmax = Math.max(S.m1, S.m2), k = 0.42 * sc / (mmax * g);
+      U.force(ctx, c2.x, c2.y, 0, S.m2 * g * k, '#2c5fc8', 'm₂g', { off: 14 });
+      U.force(ctx, c2.x + 8, c2.y, 0, -S.m2 * g * k, '#1c7a4c', 'N₂', { off: 14 });
+      U.force(ctx, c2.x, c2.y, -T * k, 0, '#cf3b35', 'T', { off: 12 });
+      U.force(ctx, c1.x, c1.y, 0, S.m1 * g * k, '#2c5fc8', 'm₁g', { off: 14 });
+      U.force(ctx, c1.x - 4, c1.y, 0, -T * k, '#cf3b35', 'T', { off: -12 });
+      if (S.a > 0) U.force(ctx, c1.x, c1.y + 6, -P.wallN(S.m1, S.a) * k, 0, '#1c7a4c', 'N₁', { off: -12 });
+      if (S.view === 'car' && S.a > 0) {
+        U.force(ctx, c2.x, c2.y - 6, S.m2 * S.a * k, 0, '#7a3db8', 'm₂a', { dash: [5, 4], off: -12 });
+        U.force(ctx, c1.x, c1.y - 8, S.m1 * S.a * k, 0, '#7a3db8', 'm₁a', { dash: [5, 4], off: -12 });
+      }
+    }
+    U.block(ctx, c2.x, c2.y, w2 * sc, bh2 * sc, { color: '#2f8f6b', label: 'm₂', sub: U.fixed(S.m2, 1) + ' kg', textOnly: true });
+    U.block(ctx, c1.x, c1.y, w1 * sc, h1 * sc, { color: '#d9622b', label: 'm₁', sub: U.fixed(S.m1, 1) + ' kg', textOnly: true });
+    // 車的加速度與速度
+    if (S.a > 0) {
+      U.arrow(ctx, X(1.9), Y(yTop + 0.42), X(1.9) - Math.min(1.1, 0.06 * S.a) * sc - 10, Y(yTop + 0.42), '#e08a1e', 3);
+      U.text(ctx, '車 a = ' + U.fixed(S.a, 1) + ' m/s²', X(1.95), Y(yTop + 0.42), { size: 12.5, color: '#b4501c', bold: true });
+    }
+    // HUD
+    var st;
+    if (Math.abs(ar) < 1e-6) st = '<div class="pill ok">m₂ 相對車靜止（m₁ 也不上下動）</div>';
+    else if (ar > 0) st = '<div class="pill warn">a 不夠大：m₂ 相對車滑向滑輪，m₁ 下降</div>';
+    else st = '<div class="pill warn">a 太大：m₂ 相對車往後滑，m₁ 上升</div>';
+    var vtxt = S.view === 'car' ? '車上觀察者：紫色虛線＝假想力 ma（與 a 反向）' : '地面觀察者：只畫真實的力';
+    hud.innerHTML = st + '<div class="hint">' + vtxt + '</div>';
+    var need = P.aNeeded(S.m1, S.m2);
+    U.readout(rdEl, [
+      { k: 'm₂ 不動所需的 a', v: U.fixed(need, 2) + ' m/s²（m₁g/m₂）', hl: true, secret: true },
+      { k: '繩張力 T', v: U.fixed(T, 2) + ' N' + (Math.abs(ar) < 1e-6 ? '（= m₁g）' : ''), secret: true },
+      { k: 'm₂ 相對車的加速度', v: Math.abs(ar) < 1e-6 ? '0' : U.fixed(Math.abs(ar), 2) + ' m/s² ' + (ar > 0 ? '朝滑輪' : '向後'), secret: true },
+      { k: '車壁推 m₁ 的力 N₁', v: U.fixed(P.wallN(S.m1, S.a), 2) + ' N', secret: true },
+      { k: '車的速度（向左）', v: U.fixed(vc, 2) + ' m/s' },
+      { k: 'm₂ 相對車的位移', v: U.fixed(Math.abs(d), 3) + ' m' + (Math.abs(d) > 1e-4 ? (d > 0 ? '（朝滑輪）' : '（向後）') : '') }
+    ], S.tNum);
+    drawGraph(t);
+  }
+
+  function drawGraph(t) {
+    if (!gs) return;
+    var ar = relA(), te = tEnd(), ctx = gs.ctx, vmax = Math.max(0.6, Math.abs(ar) * te) * 1.15;
+    ctx.clearRect(0, 0, gs.w, gs.h);
+    U.plot(ctx, gs.w, gs.h, {
+      xmin: 0, xmax: te, ymin: -vmax, ymax: vmax, xlabel: 't (s)', ylabel: 'm₂ 相對車的速度 (m/s，朝滑輪為正)',
+      curves: [{ f: function (x) { return ar * x; }, color: '#2f8f6b', w: 1, dash: [4, 4] }, { f: function (x) { return x <= t ? ar * x : NaN; }, color: '#2f8f6b', w: 2.6 }],
+      marks: [{ x: t, y: ar * t, color: '#2f8f6b' }]
+    });
+    $('#legend').innerHTML = '<span><span class="sw" style="background:#2f8f6b"></span>m₂ 相對車的速度：水平線＝相對靜止</span>';
+  }
+
+  function syncLabels() { $('#aav').textContent = U.fixed(S.a, 1) + ' m/s²'; $('#m1v').textContent = U.fixed(S.m1, 1) + ' kg'; $('#m2v').textContent = U.fixed(S.m2, 1) + ' kg'; }
+  function setA(v) { S.a = Math.round(v * 100) / 100; $('#aa').value = S.a; syncLabels(); }
+  $('#aa').addEventListener('input', function (e) { S.a = parseFloat(e.target.value); syncLabels(); R.reset(); });
+  ['m1', 'm2'].forEach(function (id) { $('#' + id).addEventListener('input', function (e) { S[id] = parseFloat(e.target.value); syncLabels(); R.reset(); }); });
+  ['tF', 'tNum'].forEach(function (id) { $('#' + id).addEventListener('change', function (e) { S[id] = e.target.checked; draw(); }); });
+  $('#findBtn').addEventListener('click', function () { setA(P.aNeeded(S.m1, S.m2)); R.reset(); R.play(); });
+  var viewSeg = U.seg($('#viewSeg'), function (v) { S.view = v; draw(); });
+
+  cs = U.makeCanvas(cv, { aspect: 0.62, minH: 230, maxH: 520 }, draw);
+  gs = U.makeCanvas(gv, { aspect: 0.3, minH: 150, maxH: 210 }, function () { drawGraph(R ? R.t() : 0); });
+  R = U.runner({ playBtn: $('#playBtn'), resetBtn: $('#rstBtn'), scrub: $('#scrub'), tlab: $('#tlab'), speedSeg: $('#spdSeg'), speed: 0.5, tEnd: tEnd, render: render });
+  syncLabels(); R.reset();
+
+  U.setupReveal(); U.setupHints(); U.setupChoices();
+  U.setupDemos(function (name) {
+    S.m1 = 1; S.m2 = 2; $('#m1').value = 1; $('#m2').value = 2;
+    if (name === 'slow') setA(2);
+    else if (name === 'just' || name === 'car') setA(P.aNeeded(1, 2));
+    else if (name === 'fast') setA(9);
+    S.view = name === 'car' ? 'car' : 'ground'; viewSeg.set(S.view);
+    S.tF = true; $('#tF').checked = true;
+    R.reset(); R.play();
+  }, $('#lab'));
+})();
+</script>
+</body>
+</html>

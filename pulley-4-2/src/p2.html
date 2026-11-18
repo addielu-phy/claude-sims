@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>練習 2：阿特午機——2m 落地前後｜4-2 滑輪練習題（Claude 版）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%224%22 r=%223%22 fill=%22%2398a3b1%22/%3E%3Crect x=%222%22 y=%228%22 width=%225%22 height=%225%22 fill=%22%232f8f6b%22/%3E%3Crect x=%2210%22 y=%2211%22 width=%224%22 height=%223%22 fill=%22%23d9622b%22/%3E%3C/svg%3E">
+<meta name="description" content="高中物理 4-2 牛頓第二運動定律・滑輪練習題 2：質量 m 與 2m 的阿特午機，2m 從高 h 處釋放。求加速度、張力、兩者同高的時間、m 上升的最大高度。互動模擬含繩子鬆弛後的上拋運動。Claude 版。">
+<style>/*@@COMMON_CSS@@*/</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <span class="badge"><span class="dot"></span>Claude 版</span><span class="crumbs"><a href="../../">claude-sims</a> › <a href="../">4-2 滑輪練習題</a> › 練習 2</span>
+  <h1>練習 2｜阿特午機：2<i class="v">m</i> 落地前後</h1>
+  <p class="sub">落地前：繩子拉緊，兩物等加速度；落地後：繩子鬆弛，<i class="v">m</i> 變成只受重力的鉛直上拋。</p>
+  <!--@@NAV@@-->
+</header>
+
+<main class="layout">
+<section class="problem card" id="problem">
+  <h2>題目 <span class="src">講義 §4-2 七、滑輪　練習題第 2 題（p.4-21）</span></h2>
+  <p class="qtext">圖中質量為 <i class="v">m</i> 與 2<i class="v">m</i> 的物體用細繩連接跨過定滑輪，不計任何摩擦力及繩與滑輪的質量。<i class="v">m</i> 最初在地面，而 2<i class="v">m</i> 由距離地面高 <i class="v">h</i> 處釋放，則下列敘述何者正確？（多選）</p>
+  <figure class="fig">
+    <svg width="210" height="170" viewBox="0 0 210 170" role="img" aria-label="天花板下掛定滑輪，左側 2m 離地 h，右側 m 在地面">
+      <path d="M40 10H170" stroke="#5b6674" stroke-width="1.6"/><g stroke="#5b6674"><path d="M46 10l-6-7M58 10l-6-7M70 10l-6-7M82 10l-6-7M94 10l-6-7M106 10l-6-7M118 10l-6-7M130 10l-6-7M142 10l-6-7M154 10l-6-7M166 10l-6-7"/></g>
+      <path d="M105 10V30" stroke="#56606d" stroke-width="2.4"/>
+      <circle cx="105" cy="36" r="13" fill="#c7cdd5" stroke="#56606d" stroke-width="1.4"/><circle cx="105" cy="36" r="2.4" fill="#3d4652"/>
+      <g stroke="#7a5a33" stroke-width="1.8" fill="none"><path d="M92 36V78M118 36V136"/><path d="M92 36A13 13 0 0 1 118 36"/></g>
+      <rect x="78" y="78" width="28" height="24" rx="3" fill="#2f8f6b" stroke="#00000055"/><text x="92" y="95" text-anchor="middle" font-family="Times New Roman" font-style="italic" font-size="14" fill="#fff">2m</text>
+      <rect x="106" y="136" width="24" height="18" rx="3" fill="#d9622b" stroke="#00000055"/><text x="118" y="150" text-anchor="middle" font-family="Times New Roman" font-style="italic" font-size="13" fill="#fff">m</text>
+      <path d="M20 154H190" stroke="#5b6674" stroke-width="1.6"/>
+      <path d="M62 102V154" stroke="#5b6674"/><path d="M58 108l4-6 4 6M58 148l4 6 4-6" fill="none" stroke="#5b6674"/>
+      <text x="48" y="133" font-family="Times New Roman" font-style="italic" font-size="15" fill="#5b6674">h</text>
+    </svg>
+    <figcaption>依原題重繪</figcaption>
+  </figure>
+  <div class="choices" id="ch" data-ans="A,C,D" data-fb="fb" data-multi>
+    <button class="opt" data-k="A" data-why="系統法：a = (2m − m)g / (m + 2m) = g/3。">(A) 2<i class="v">m</i> 在落地前的加速度為 <span class="fr"><span><i class="v">g</i></span><span>3</span></span></button>
+    <button class="opt" data-k="B" data-why="對 m：T − mg = m·(g/3)，T = 4mg/3。mg/3 是 m 所受的「合力」，不是張力。">(B) 2<i class="v">m</i> 在落地前繩的張力是 <span class="fr"><span><i class="v">mg</i></span><span>3</span></span></button>
+    <button class="opt" data-k="C" data-why="同高時兩物各移動 h/2：h/2 = ½·(g/3)·t²，t = √(3h/g)。">(C) 釋放後至兩者達相同高度歷時 <span class="sqrt">√<span class="rad"><span class="fr"><span>3<i class="v">h</i></span><span><i class="v">g</i></span></span></span></span></button>
+    <button class="opt" data-k="D" data-why="2m 落地時 m 已上升 h，v² = 2(g/3)h；之後再上拋 v²/2g = h/3，最大高度 h + h/3 = 4h/3。">(D) <i class="v">m</i> 可達距地面的最大高度是 <span class="fr"><span>4<i class="v">h</i></span><span>3</span></span></button>
+    <button class="opt" data-k="E" data-why="2m 落地後繩子鬆弛，張力為 0，m 只受重力，加速度是 g（向下），不是 g/3。">(E) <i class="v">m</i> 由開始向上到最高點，加速度均為 <span class="fr"><span><i class="v">g</i></span><span>3</span></span></button>
+  </div>
+  <div class="multi-ctl"><button class="btn primary check-multi" data-for="ch" type="button">核對</button><button class="btn clear-multi" data-for="ch" type="button">清除</button><span class="note" style="margin:0">可複選，選好再按「核對」。</span></div>
+  <div class="fb" id="fb"></div>
+  <div class="reveal-bar">
+    <button class="rbtn" data-toggle="guide"><span class="chev">▸</span>引導提示 <small>一步一步想</small></button>
+    <button class="rbtn" data-toggle="sol"><span class="chev">▸</span>詳細解說</button>
+  </div>
+</section>
+
+<section class="lab card" id="lab" aria-label="互動模擬">
+  <div class="lab-head">
+    <h2>互動模擬</h2>
+  </div>
+  <div class="canvas-box"><canvas id="scene" aria-label="阿特午機模擬畫面"></canvas><div class="hud" id="hud"></div></div>
+  <div class="simbar">
+    <button class="btn primary" id="playBtn">▶ 播放</button><button class="btn" id="rstBtn">⟲ 重設</button>
+    <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="時間軸"><span class="tlab" id="tlab">t = 0.00 s</span>
+    <div class="seg" id="spdSeg" role="group" aria-label="播放速度"><button data-v="1">1×</button><button data-v="0.5">½×</button><button data-v="0.25">¼×</button></div>
+  </div>
+  <div class="controls">
+    <div class="ctl"><label for="kk"><span>重物質量 <i class="v">M</i>（題目：2<i class="v">m</i>）</span><b id="kkv"></b></label><input type="range" id="kk" min="1.2" max="5" step="0.1" value="2"></div>
+    <div class="ctl"><label for="hh"><span>釋放高度 <i class="v">h</i></span><b id="hhv"></b></label><input type="range" id="hh" min="0.6" max="1.5" step="0.05" value="1.2"></div>
+    <div class="toggles">
+      <label><input type="checkbox" id="tF" checked>力圖</label>
+      <label><input type="checkbox" id="tG" checked>起始位置與標記線</label>
+      <label><input type="checkbox" id="tNum">顯示計算結果</label>
+      <button class="btn sm" id="dfBtn" type="button">回到題目設定</button>
+    </div>
+  </div>
+  <div class="readout" id="readout" aria-live="polite"></div>
+  <div class="graph-box">
+    <div class="seg" id="gSeg" role="group" aria-label="圖表" style="margin:4px"><button data-v="v" aria-pressed="true">m 的 v–t 圖</button><button data-v="y" aria-pressed="false">高度–時間圖</button></div>
+    <canvas id="graph" aria-label="運動圖"></canvas><div class="legend" id="legend"></div>
+  </div>
+  <p class="note">取 <i class="v">g</i> = 10 m/s²，<i class="v">m</i> = 1 kg。高度以木塊底面計。模擬到 <i class="v">m</i> 落回、繩子再次拉緊為止。</p>
+</section>
+
+<div class="panels">
+<section class="panel card guide" id="guide" hidden>
+  <h3>引導提示</h3>
+  <p class="think">一次打開一個提示，先自己想，再往下看。</p>
+  <ol class="hints">
+    <li>兩物體用同一條繩子跨過定滑輪，繩子拉緊時兩者的加速度有什麼關係？用「系統法」：合力是多少？總質量是多少？</li>
+    <li>加速度大小相同（2<i class="v">m</i> 向下、<i class="v">m</i> 向上）。合力 = 2<i class="v">mg</i> − <i class="v">mg</i>，總質量 3<i class="v">m</i>，所以 <i class="v">a</i> = <i class="v">g</i>/3。要找張力，只看 <i class="v">m</i> 一個物體：它受哪些力？合力等於什麼？<br><button class="btn demo" data-demo="fbd">看力圖</button></li>
+    <li><i class="v">T</i> − <i class="v">mg</i> = <i class="v">m</i>·<i class="v">g</i>/3，所以 <i class="v">T</i> = ？「達到相同高度」時，2<i class="v">m</i> 下降了多少？<i class="v">m</i> 上升了多少？<br><button class="btn demo" data-demo="same">停在同高的瞬間</button></li>
+    <li>兩者各走 <i class="v">h</i>/2，用 <i class="v">h</i>/2 = ½<i class="v">at</i>² 求 <i class="v">t</i>。接著想：2<i class="v">m</i> 落地的瞬間，<i class="v">m</i> 在多高？速度多大？之後繩子還拉得緊嗎？<br><button class="btn demo" data-demo="land">停在落地瞬間</button></li>
+    <li>落地後繩子鬆弛，<i class="v">m</i> 只受重力，做初速 <i class="v">v</i> 的鉛直上拋，加速度變成 <i class="v">g</i>（向下）。再上升 <i class="v">v</i>²/2<i class="v">g</i>。最大高度 = <i class="v">h</i> + <i class="v">v</i>²/2<i class="v">g</i>。<br><button class="btn demo" data-demo="top">停在最高點</button></li>
+  </ol>
+  <div class="hint-ctl">
+    <button class="btn primary next-hint">顯示第 1 個提示</button>
+    <button class="btn all-hints">全部顯示</button>
+    <button class="btn reset-hints">重來</button>
+  </div>
+</section>
+
+<section class="panel card" id="sol" hidden>
+  <h3>詳細解說</h3>
+  <h4>第一階段：2<i class="v">m</i> 落地前（繩子拉緊）</h4>
+  <ol class="steps">
+    <li><b>分別列運動方程式</b>（取各自的運動方向為正）：
+      <span class="eq">2<i>m</i>：2<i>mg</i> − <i>T</i> = 2<i>ma</i>　……①</span>
+      <span class="eq"><i>m</i>：<i>T</i> − <i>mg</i> = <i>ma</i>　……②</span>
+      ①＋②：<i class="v">mg</i> = 3<i class="v">ma</i>，所以
+      <span class="eq"><i>a</i> = <span class="fr"><span><i>g</i></span><span>3</span></span>　，　<i>T</i> = <i>m</i>(<i>g</i> + <i>a</i>) = <span class="fr"><span>4</span><span>3</span></span><i>mg</i></span>
+      (A) 正確；(B) 錯，<i class="v">mg</i>/3 是 <i class="v">m</i> 受到的合力。<button class="btn demo" data-demo="fbd">看力圖</button></li>
+    <li><b>(C) 達到相同高度。</b>兩者相距 <i class="v">h</i>，一個下降、一個上升，速率相同，所以各走 <i class="v">h</i>/2：
+      <span class="eq"><span class="fr"><span><i>h</i></span><span>2</span></span> = <span class="fr"><span>1</span><span>2</span></span>（<span class="fr"><span><i>g</i></span><span>3</span></span>）<i>t</i><sup>2</sup>　⇒　<i>t</i> = <span class="sqrt">√<span class="rad"><span class="fr"><span>3<i>h</i></span><span><i>g</i></span></span></span></span></span>
+      (C) 正確。<button class="btn demo" data-demo="same">看同高</button></li>
+    <li><b>2<i class="v">m</i> 落地瞬間。</b>2<i class="v">m</i> 下降 <i class="v">h</i>，<i class="v">m</i> 也上升 <i class="v">h</i>，此時 <i class="v">m</i> 的速度
+      <span class="eq"><i>v</i><sup>2</sup> = 2<i>ah</i> = <span class="fr"><span>2</span><span>3</span></span><i>gh</i></span><button class="btn demo" data-demo="land">看落地瞬間</button></li>
+  </ol>
+  <h4>第二階段：2<i class="v">m</i> 落地後（繩子鬆弛）</h4>
+  <ol class="steps" start="4" style="counter-reset:st 3">
+    <li><b>繩子為什麼會鬆？</b>2<i class="v">m</i> 停在地面，但 <i class="v">m</i> 還帶著向上的速度繼續上升，繩子不再被拉緊，張力變為 0。<i class="v">m</i> 只受重力，做<b>鉛直上拋</b>，加速度 <i class="v">g</i> 向下。所以 (E) 錯。</li>
+    <li><b>(D) 最大高度。</b>上拋階段再上升
+      <span class="eq"><i>h</i>′ = <span class="fr"><span><i>v</i><sup>2</sup></span><span>2<i>g</i></span></span> = <span class="fr"><span>(2/3)<i>gh</i></span><span>2<i>g</i></span></span> = <span class="fr"><span><i>h</i></span><span>3</span></span>　⇒　<i>H</i><sub>max</sub> = <i>h</i> + <span class="fr"><span><i>h</i></span><span>3</span></span> = <span class="fr"><span>4<i>h</i></span><span>3</span></span></span>
+      (D) 正確。<button class="btn demo" data-demo="top">看最高點</button></li>
+  </ol>
+  <div class="ans">答案：<b>(A)(C)(D)</b></div>
+
+  <h4>從 v–t 圖看整個過程</h4>
+  <p><i class="v">m</i> 的 v–t 圖由兩段直線組成：落地前斜率 +<i class="v">g</i>/3，落地後斜率 −<i class="v">g</i>（斜率突然變陡）。圖線下的面積就是位移：第一段面積 = <i class="v">h</i>，第二段面積 = <i class="v">h</i>/3。模擬下方切換到「高度–時間圖」可以看到兩條曲線在同高時交叉。</p>
+
+  <h4>一般化（可用模擬驗證）</h4>
+  <p>若重物質量 <i class="v">M</i> = <i class="v">km</i>，則 <i class="v">a</i> = <span class="fr"><span><i class="v">k</i> − 1</span><span><i class="v">k</i> + 1</span></span><i class="v">g</i>、<i class="v">T</i> = <span class="fr"><span>2<i class="v">k</i></span><span><i class="v">k</i> + 1</span></span><i class="v">mg</i>，最大高度 <i class="v">H</i><sub>max</sub> = <i class="v">h</i>(1 + <i class="v">a</i>/<i class="v">g</i>) = <span class="fr"><span>2<i class="v">k</i></span><span><i class="v">k</i> + 1</span></span><i class="v">h</i>。<i class="v">k</i> 越大，<i class="v">H</i><sub>max</sub> 越接近 2<i class="v">h</i>，但不會超過。</p>
+
+  <h4>常見錯誤</h4>
+  <div class="warnbox">
+    ・把張力當成 <i class="v">mg</i>/3 或 2<i class="v">mg</i>：繩子拉著 <i class="v">m</i> 向上加速，張力一定大於 <i class="v">mg</i>；拉著 2<i class="v">m</i> 時又讓它加速下降，所以張力小於 2<i class="v">mg</i>，介於 <i class="v">mg</i> 與 2<i class="v">mg</i> 之間。<br>
+    ・以為 <i class="v">m</i> 最高只到 <i class="v">h</i>：落地時 <i class="v">m</i> 仍有向上的速度，會再往上衝一段。<br>
+    ・以為「同高」時 <i class="v">m</i> 要走 <i class="v">h</i>：兩者互相靠近，各走一半就同高了。
+  </div>
+</section>
+</div>
+</main>
+
+<footer>Claude 版｜題目取自高雄中學物理講義第四章 §4-2（圖依原題重繪），解說與模擬由 Claude 製作。<a href="https://github.com/addielu-phy/claude-sims/tree/main/pulley-4-2">原始碼</a>｜MIT License</footer>
+</div>
+
+<script>/*@@COMMON_JS@@*/</script>
+<script id="physics-core">
+/* 物理核心（SI，g = 10 m/s²，輕物 m = 1 kg）。重物 M = k·m 從高 h 釋放，輕物 m 由地面出發。
+   高度 = 木塊底面離地高度；m 向上為正。 */
+var P = (function () {
+  var g = 10;
+  function solve(k, h) {
+    var a = (k - 1) / (k + 1) * g;          // 繩子拉緊時的加速度
+    var T = 2 * k / (k + 1) * g;            // 張力（m = 1 kg，單位 N；以 mg 為單位即 2k/(k+1)）
+    var tSame = Math.sqrt(h / a);           // 各走 h/2
+    var tLand = Math.sqrt(2 * h / a);       // 重物落地
+    var vLand = a * tLand;                  // = √(2ah)
+    var hUp = vLand * vLand / (2 * g);      // 落地後再上升
+    var tTop = tLand + vLand / g;
+    var yMax = h + hUp;
+    var tBack = tTop + Math.sqrt(2 * hUp / g); // m 落回高度 h，繩子再次拉緊
+    return { k: k, h: h, a: a, T: T, tSame: tSame, tLand: tLand, vLand: vLand, hUp: hUp, tTop: tTop, yMax: yMax, tBack: tBack };
+  }
+  function state(s, t) {
+    if (t <= s.tLand) return { ym: 0.5 * s.a * t * t, yM: s.h - 0.5 * s.a * t * t, vm: s.a * t, am: s.a, T: s.T, landed: false };
+    var u = t - s.tLand;
+    return { ym: s.h + s.vLand * u - 0.5 * g * u * u, yM: 0, vm: s.vLand - g * u, am: -g, T: 0, landed: true };
+  }
+  /* 題目（k = 2）的各選項，以 g、h、m 為單位 */
+  function options(h) {
+    var s = solve(2, h);
+    return { A: s.a / g, B: s.T / g, C: s.tSame, Cformula: Math.sqrt(3 * h / g), D: s.yMax, Dformula: 4 * h / 3, Eafter: -g };
+  }
+  var P = { g: g, solve: solve, state: state, options: options };
+  if (typeof module !== 'undefined') module.exports = P;
+  return P;
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = U.$, g = P.g;
+  var cv = $('#scene'), gv = $('#graph'), hud = $('#hud'), rdEl = $('#readout');
+  var S = { k: 2, h: 1.2, tF: true, tG: true, tNum: false, gm: 'v' };
+  var r = 0.15, bh = 0.26;
+  var cs, gs, R, sc = 100, ox = 0, oy = 0;
+  function X(x) { return ox + x * sc; }
+  function Y(y) { return oy - y * sc; }
+  function sol() { return P.solve(S.k, S.h); }
+  function tEnd() { return sol().tBack; }
+  function bw(mass) { return 0.24 + 0.05 * Math.min(mass, 5); }
+
+  function draw() { render(R ? R.t() : 0); }
+  function render(t) {
+    if (!cs) return;
+    var ctx = cs.ctx, W = cs.w, H = cs.h, s = sol(), q = P.state(s, t);
+    ctx.clearRect(0, 0, W, H);
+    var Hp = Math.max(s.h, s.yMax) + bh + r + 0.32; // 滑輪中心高度
+    var top = Hp + r + 0.2;
+    sc = Math.min(W / 2.6, (H - U.hudPad(64)) / (top + 0.12)); ox = W / 2; oy = H - 0.08 * sc - 4;
+    // 天花板、地面
+    U.hatch(ctx, X(-0.6), X(0.6), Y(top), 'up');
+    U.hatch(ctx, X(-1.25), X(1.25), Y(0), 'down');
+    ctx.save(); ctx.strokeStyle = '#56606d'; ctx.lineWidth = 3; U.line(ctx, X(0), Y(top), X(0), Y(Hp)); ctx.restore();
+    var wM = bw(S.k), wm = bw(1), xM = -r, xm = r;
+    // 起始位置（虛影）與標記線
+    if (S.tG) {
+      U.block(ctx, X(xM), Y(s.h + bh / 2), wM * sc, bh * sc, { color: '#2f8f6b', alpha: 0.16, noText: true });
+      U.dim(ctx, X(xM - wM / 2 - 0.12), Y(0), X(xM - wM / 2 - 0.12), Y(s.h), 'h', { dx: -10 });
+      if (t >= s.tSame - 1e-9) {
+        ctx.save(); ctx.strokeStyle = '#a86400'; ctx.setLineDash([6, 4]); U.line(ctx, X(-0.95), Y(s.h / 2), X(0.95), Y(s.h / 2)); ctx.restore();
+        U.text(ctx, '同高（h/2）' + (S.tNum ? '  t = ' + U.fixed(s.tSame, 2) + ' s' : ''), X(0.95), Y(s.h / 2) - 9, { size: 12, color: '#a86400', align: 'right' });
+      }
+      if (t >= s.tTop - 1e-9) {
+        ctx.save(); ctx.strokeStyle = '#cf3b35'; ctx.setLineDash([6, 4]); U.line(ctx, X(0.0), Y(s.yMax), X(1.2), Y(s.yMax)); ctx.restore();
+        U.text(ctx, '最高點' + (S.tNum ? ' ' + U.fixed(s.yMax, 2) + ' m = ' + U.gtxt(s.yMax / s.h, 'h') : ''), X(1.2), Y(s.yMax) - 9, { size: 12, color: '#cf3b35', align: 'right' });
+        ctx.save(); ctx.strokeStyle = '#9aa1aa'; ctx.setLineDash([3, 3]); U.line(ctx, X(0.0), Y(s.h), X(1.2), Y(s.h)); ctx.restore();
+        U.text(ctx, '落地時 m 的高度 h', X(1.2), Y(s.h) + 10, { size: 11.5, color: '#6b7380', align: 'right' });
+      }
+    }
+    // 繩子
+    var yMtop = q.yM + bh, ymtop = q.ym + bh;
+    ctx.save(); U.ropeStyle(ctx);
+    ctx.beginPath(); ctx.moveTo(X(xM), Y(yMtop)); ctx.lineTo(X(-r), Y(Hp)); ctx.arc(X(0), Y(Hp), r * sc, Math.PI, 0, false); ctx.stroke();
+    var slack = q.landed ? Math.max(0, q.ym - s.h) : 0;
+    var d = Hp - ymtop;
+    ctx.beginPath(); ctx.moveTo(X(r), Y(Hp));
+    if (slack < 1e-4) ctx.lineTo(X(xm), Y(ymtop));
+    else {
+      var c = Math.min(0.45, Math.sqrt(3 * slack * Math.max(d, 0.05) / 8)) * 2; // 拋物線鬆弛
+      ctx.quadraticCurveTo(X(r + c), Y((Hp + ymtop) / 2), X(xm), Y(ymtop));
+    }
+    ctx.stroke(); ctx.restore();
+    U.pulley(ctx, X(0), Y(Hp), r * sc, { rot: -Math.min(q.ym, s.h) / r });
+    // 木塊
+    U.block(ctx, X(xM), Y(q.yM + bh / 2), wM * sc, bh * sc, { color: '#2f8f6b', noText: true });
+    U.block(ctx, X(xm), Y(q.ym + bh / 2), wm * sc, bh * sc, { color: '#d9622b', noText: true });
+    // 力圖（N 與 kg 換算：m = 1 kg）
+    if (S.tF) {
+      var kf = 0.42 * sc / (Math.max(S.k, 2) * g);
+      var cM = { x: X(xM), y: Y(q.yM + bh / 2) }, cm = { x: X(xm), y: Y(q.ym + bh / 2) };
+      U.force(ctx, cM.x - 6, cM.y, 0, S.k * g * kf, '#2c5fc8', 'Mg');
+      if (q.T > 0) U.force(ctx, cM.x - 6, cM.y, 0, -q.T * kf, '#cf3b35', 'T');
+      else U.force(ctx, cM.x + 8, cM.y, 0, -S.k * g * kf, '#1c7a4c', 'N');
+      U.force(ctx, cm.x + 6, cm.y, 0, g * kf, '#2c5fc8', 'mg');
+      if (q.T > 0) U.force(ctx, cm.x + 6, cm.y, 0, -q.T * kf, '#cf3b35', 'T');
+    }
+    U.block(ctx, X(xM), Y(q.yM + bh / 2), wM * sc, bh * sc, { color: '#2f8f6b', label: S.k === 2 ? '2m' : 'M', sub: U.fixed(S.k, 1) + ' kg', textOnly: true });
+    U.block(ctx, X(xm), Y(q.ym + bh / 2), wm * sc, bh * sc, { color: '#d9622b', label: 'm', sub: '1 kg', textOnly: true });
+    // 加速度箭頭
+    var La = 0.3 * sc * Math.min(1, Math.abs(q.am) / g * 1.6 + 0.25);
+    if (!q.landed) U.arrow(ctx, X(xM - wM / 2 - 0.08), Y(q.yM + bh / 2) - La / 2, X(xM - wM / 2 - 0.08), Y(q.yM + bh / 2) + La / 2, '#e08a1e', 3);
+    var dir = q.am > 0 ? -1 : 1;
+    U.arrow(ctx, X(xm + wm / 2 + 0.1), Y(q.ym + bh / 2) - dir * La / 2, X(xm + wm / 2 + 0.1), Y(q.ym + bh / 2) + dir * La / 2, '#e08a1e', 3);
+    // HUD
+    var ph;
+    if (t >= s.tBack - 1e-9) ph = '<div class="pill warn">m 落回高度 h，繩子再次拉緊（之後的瞬間拉扯不在本題範圍）</div>';
+    else if (!q.landed) ph = '<div class="pill">第一階段：繩子拉緊，兩物加速度大小相同' + (S.tNum ? '（' + U.gtxt(s.a / g) + '）' : '') + '</div>';
+    else ph = '<div class="pill ok">第二階段：' + (S.k === 2 ? '2m' : 'M') + ' 已落地，繩子鬆弛，m 只受重力（a = g 向下）</div>';
+    hud.innerHTML = ph + '<div class="hint">橘色箭頭＝加速度方向</div>';
+    U.readout(rdEl, [
+      { k: '落地前加速度 a', v: U.fixed(s.a, 2) + ' m/s²（' + U.gtxt(s.a / g) + '）', hl: true, secret: true },
+      { k: '落地前張力 T', v: U.fixed(s.T, 2) + ' N（' + U.gtxt(s.T / g, 'mg') + '）', secret: true },
+      { k: '同高時刻', v: U.fixed(s.tSame, 3) + ' s（√(3h/g) = ' + U.fixed(Math.sqrt(3 * s.h / g), 3) + ' s）', secret: true },
+      { k: 'm 的最大高度', v: U.fixed(s.yMax, 3) + ' m（' + U.gtxt(s.yMax / s.h, 'h') + '）', hl: true, secret: true },
+      { k: 'm 的高度／速度', v: U.fixed(q.ym, 2) + ' m／' + U.fixed(q.vm, 2) + ' m/s' },
+      { k: 'm 此刻的加速度', v: q.am > 0 ? '向上 ' + U.fixed(q.am, 2) + ' m/s²' : '向下 ' + U.fixed(-q.am, 2) + ' m/s²（= g）', secret: !q.landed }
+    ], S.tNum);
+    drawGraph(t);
+  }
+
+  function drawGraph(t) {
+    if (!gs) return;
+    var s = sol(), te = s.tBack, ctx = gs.ctx;
+    ctx.clearRect(0, 0, gs.w, gs.h);
+    var vl = [{ x: s.tSame, label: '同高', color: '#a86400' }, { x: s.tLand, label: '落地', color: '#2f8f6b' }, { x: s.tTop, label: '最高點', color: '#cf3b35' }];
+    if (S.gm === 'v') {
+      var vmax = s.vLand * 1.25;
+      U.plot(ctx, gs.w, gs.h, {
+        xmin: 0, xmax: te, ymin: -vmax, ymax: vmax, xlabel: 't (s)', ylabel: 'm 的速度 v (m/s，向上為正)', vlines: vl,
+        curves: [{ f: function (x) { return P.state(s, x).vm; }, color: '#d9622b', w: 1, dash: [4, 4] }, { f: function (x) { return x <= t ? P.state(s, x).vm : NaN; }, color: '#d9622b', w: 2.6 }],
+        marks: [{ x: t, y: P.state(s, t).vm, color: '#d9622b' }]
+      });
+      $('#legend').innerHTML = '<span><span class="sw" style="background:#d9622b"></span>m 的速度：落地前斜率 ' + (S.tNum ? '+' + U.gtxt(s.a / g) : '?') + '，落地後斜率 −g</span>';
+    } else {
+      var ymax = s.yMax * 1.12 + 0.05;
+      U.plot(ctx, gs.w, gs.h, {
+        xmin: 0, xmax: te, ymin: 0, ymax: ymax, xlabel: 't (s)', ylabel: '高度 (m)', vlines: vl,
+        curves: [
+          { f: function (x) { return P.state(s, x).ym; }, color: '#d9622b', w: 1, dash: [4, 4] }, { f: function (x) { return x <= t ? P.state(s, x).ym : NaN; }, color: '#d9622b', w: 2.6 },
+          { f: function (x) { return P.state(s, x).yM; }, color: '#2f8f6b', w: 1, dash: [4, 4] }, { f: function (x) { return x <= t ? P.state(s, x).yM : NaN; }, color: '#2f8f6b', w: 2.6 }
+        ],
+        marks: [{ x: t, y: P.state(s, t).ym, color: '#d9622b' }, { x: t, y: P.state(s, t).yM, color: '#2f8f6b' }]
+      });
+      $('#legend').innerHTML = '<span><span class="sw" style="background:#d9622b"></span>m</span><span><span class="sw" style="background:#2f8f6b"></span>' + (S.k === 2 ? '2m' : 'M') + '</span><span>兩線交叉＝同高</span>';
+    }
+  }
+
+  function syncLabels() { $('#kkv').textContent = U.fixed(S.k, 1) + ' kg' + (S.k === 2 ? '（= 2m）' : '（= ' + U.fixed(S.k, 1) + 'm）'); $('#hhv').textContent = U.fixed(S.h, 2) + ' m'; }
+  $('#kk').addEventListener('input', function (e) { S.k = Math.round(parseFloat(e.target.value) * 10) / 10; syncLabels(); R.reset(); });
+  $('#hh').addEventListener('input', function (e) { S.h = parseFloat(e.target.value); syncLabels(); R.reset(); });
+  ['tF', 'tG', 'tNum'].forEach(function (id) { $('#' + id).addEventListener('change', function (e) { S[id] = e.target.checked; draw(); }); });
+  $('#dfBtn').addEventListener('click', function () { S.k = 2; S.h = 1.2; $('#kk').value = 2; $('#hh').value = 1.2; syncLabels(); R.reset(); });
+  U.seg($('#gSeg'), function (v) { S.gm = v; drawGraph(R.t()); });
+
+  cs = U.makeCanvas(cv, { aspect: 0.78, minH: 320, maxH: 560 }, draw);
+  gs = U.makeCanvas(gv, { aspect: 0.32, minH: 160, maxH: 220 }, function () { drawGraph(R ? R.t() : 0); });
+  R = U.runner({ playBtn: $('#playBtn'), resetBtn: $('#rstBtn'), scrub: $('#scrub'), tlab: $('#tlab'), speedSeg: $('#spdSeg'), speed: 0.5, tEnd: tEnd, render: render });
+  syncLabels(); R.reset();
+
+  U.setupReveal(); U.setupHints(); U.setupChoices();
+  U.setupDemos(function (name) {
+    if (S.k !== 2) { S.k = 2; $('#kk').value = 2; syncLabels(); }
+    var s = sol();
+    S.tG = true; $('#tG').checked = true;
+    if (name === 'fbd') { S.tF = true; $('#tF').checked = true; R.set(s.tSame * 0.6); }
+    else if (name === 'same') R.set(s.tSame);
+    else if (name === 'land') R.set(s.tLand);
+    else if (name === 'top') R.set(s.tTop);
+  }, $('#lab'));
+})();
+</script>
+</body>
+</html>
