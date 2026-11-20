@@ -1,6 +1,6 @@
 # claude-sims：Claude 版互動物理模擬總庫
 
-由 Claude 製作的高中物理互動教材，集中放在這個 repo。
+由 Claude 製作的物理與自然科互動教材（高中、國中），集中放在這個 repo。
 
 總目錄：<https://addielu-phy.github.io/claude-sims/>
 
@@ -10,6 +10,8 @@
 | [efield-12-2](efield-12-2/) | 第 12 章 §12-2 電場與電力線：例題 1–5 互動解說（每題一頁：兩點電荷疊加、帶電圓環、金屬球與同心球殼、平行板加速＋帶電單擺、感應電荷與靜電屏蔽），附引導提示、詳細解說與類題 | <https://addielu-phy.github.io/claude-sims/efield-12-2/> |
 | [box-slide-or-tip](box-slide-or-tip/) | 範例 11：推木箱，先滑動還是先傾倒（摩擦力、力矩、正向力作用點） | <https://addielu-phy.github.io/claude-sims/box-slide-or-tip/> |
 | [torque-lever](torque-lever/) | 國中 2-5 力矩與槓桿原理：力臂偵測器、米尺槓桿、三種槓桿分類器＋七個情境例題 | <https://addielu-phy.github.io/claude-sims/torque-lever/> |
+| [earth-ch5-6](earth-ch5-6/) | 國三地科 CH5–6（地球的環境、板塊運動與岩層的祕密）：9 張重點圖＋15 題會考／基測真題互動詳解 | <https://addielu-phy.github.io/claude-sims/earth-ch5-6/> |
+| [kh-exam-index](kh-exam-index/) | 高雄六校國三上第二次段考考古題索引（112–114 學年度），標出自然科可用卷 | <https://addielu-phy.github.io/claude-sims/kh-exam-index/> |
 
 ## 結構
 

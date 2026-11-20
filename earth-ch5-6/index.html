@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地科 CH5–6 圖解與會考真題（Claude 版）</title>
+<meta name="description" content="國三地科（翰林版第五冊）CH5 地球的環境、CH6 板塊運動與岩層的祕密：9 張重點圖、必考重點、15 題會考與基測真題互動詳解。Claude 版。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 版面：單欄講義，每節「重點圖 → 必考重點 → 真題」，岩層色票貫穿全頁 */
+  --bg:#f3f5f6; --surface:#ffffff; --ink:#1c2630; --muted:#56636f; --line:#d4dbe1;
+  --accent:#0b7480; --magma:#d9480f; --water:#2f74b5; --good:#1f8a4c; --bad:#c2362b;
+  --sand:#efe2bf; --shale:#cdd5dc; --sat:#bcd5ea; --gray:#a8b1ba; --dike:#56606b; --soft:#e7eef2;
+  --display:"Noto Serif TC","Songti TC",serif; --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161b; --surface:#192028; --ink:#e4eaef; --muted:#9ba7b2; --line:#2d3742;
+  --accent:#43b9c4; --magma:#ff7d47; --water:#62a6ef; --good:#4cc47e; --bad:#ff6b5e;
+  --sand:#4a4231; --shale:#323c47; --sat:#20405d; --gray:#56616d; --dike:#8b97a4; --soft:#1f2932; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#11161b; --surface:#192028; --ink:#e4eaef; --muted:#9ba7b2; --line:#2d3742;
+  --accent:#43b9c4; --magma:#ff7d47; --water:#62a6ef; --good:#4cc47e; --bad:#ff6b5e;
+  --sand:#4a4231; --shale:#323c47; --sat:#20405d; --gray:#56616d; --dike:#8b97a4; --soft:#1f2932; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.75}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 64px}
+header.top{padding:36px 0 18px;border-bottom:3px solid var(--ink)}
+.eyebrow{font-size:13px;letter-spacing:.12em;color:var(--accent);font-weight:700}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,40px);line-height:1.25;margin:6px 0 10px;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:14.5px}
+.meta b{color:var(--ink)}
+.cb{display:inline-block;background:var(--ink);color:var(--bg);border-radius:999px;padding:0 10px;font-size:13px;font-weight:700;letter-spacing:.06em}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:6px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+nav.toc a{font-size:14px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--surface);padding:3px 10px;border-radius:999px}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.score{margin-left:auto;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.score b{color:var(--accent)}
+section.ch{padding-top:30px}
+h2{font-family:var(--display);font-size:clamp(22px,3.6vw,28px);margin:18px 0 4px;line-height:1.35;text-wrap:balance}
+h2 .no{color:var(--accent);margin-right:.35em}
+h3{font-size:18px;margin:26px 0 8px;text-wrap:balance}
+.chap{margin-top:40px;padding:10px 14px;background:var(--ink);color:var(--bg);font-family:var(--display);font-size:20px;font-weight:900}
+figure{margin:14px 0;background:var(--surface);border:1px solid var(--line);padding:14px 14px 8px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+.keys{margin:10px 0 6px;padding-left:1.2em}
+.keys li{margin:4px 0}
+.keys li::marker{color:var(--accent)}
+.trap{border-left:4px solid var(--magma);background:var(--surface);padding:10px 14px;margin:14px 0;font-size:15.5px}
+.trap b{color:var(--magma)}
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700}
+.q{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);padding:14px 16px;margin:18px 0}
+.q .src{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:4px}
+.tag{font-size:12px;font-weight:700;padding:1px 8px;border-radius:3px;background:var(--accent);color:var(--surface)}
+.tag.jc{background:var(--magma)}
+.q p.stem{margin:6px 0 10px}
+.opts{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;font-size:15.5px;line-height:1.6;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:7px 10px;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.opt .k{font-weight:700;min-width:1.6em}
+.opt.right{border-color:var(--good);box-shadow:inset 4px 0 0 var(--good)}
+.opt.wrong{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad);opacity:.85}
+.verdict{font-weight:700;margin:8px 0 0;min-height:1.2em}
+.verdict.ok{color:var(--good)} .verdict.no{color:var(--bad)}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:15px}
+summary:focus-visible{outline:2px solid var(--accent)}
+.sol{font-size:15.5px}
+.sol .ans{display:inline-block;font-weight:900;color:var(--surface);background:var(--good);padding:0 8px;margin-right:6px}
+.sol .tip{background:var(--soft);padding:8px 12px;margin-top:8px}
+.qfig{max-width:460px}
+.cheat{columns:2 300px;column-gap:28px;background:var(--surface);border:1px solid var(--line);padding:16px 18px 16px 34px;margin:12px 0}
+.cheat li{break-inside:avoid;margin:0 0 8px}
+footer{margin-top:40px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+footer a{color:var(--accent)}
+svg text{font-family:var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+svg text[style*="#fff"],svg text[style*="#1c2630"]{stroke:none}
+svg .mut{fill:var(--muted)}
+svg .acc{fill:var(--accent)} svg .mag{fill:var(--magma)} svg .wat{fill:var(--water)}
+svg .ln{stroke:var(--ink);stroke-width:1.6}
+svg .thin{stroke:var(--ink);stroke-width:1}
+svg .dash{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:6 4}
+svg .ln:not([fill]),svg .thin:not([fill]),svg .dash:not([fill]){fill:none}
+</style>
+</head>
+<body>
+<!-- 共用圖樣：砂岩點、頁岩斜線、石灰岩磚、礫岩圓、飽水層 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<pattern id="pSand" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" style="fill:var(--sand)"/><circle cx="2.5" cy="3" r="1" style="fill:var(--ink)"/><circle cx="7.5" cy="7.5" r="1" style="fill:var(--ink)"/></pattern>
+<pattern id="pShale" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" style="fill:var(--shale)"/><line x1="0" y1="0" x2="0" y2="10" style="stroke:var(--ink);stroke-width:1"/></pattern>
+<pattern id="pDash" width="22" height="9" patternUnits="userSpaceOnUse"><rect width="22" height="9" style="fill:var(--gray)"/><line x1="2" y1="4.5" x2="14" y2="4.5" style="stroke:var(--ink);stroke-width:1"/></pattern>
+<pattern id="pBrick" width="24" height="12" patternUnits="userSpaceOnUse"><rect width="24" height="12" style="fill:var(--surface)"/><path d="M0 0H24M0 6H24M6 0V6M18 6V12" style="stroke:var(--ink);stroke-width:1;fill:none"/></pattern>
+<pattern id="pPebble" width="16" height="14" patternUnits="userSpaceOnUse"><rect width="16" height="14" style="fill:var(--surface)"/><circle cx="4" cy="4" r="2.2" style="fill:none;stroke:var(--ink);stroke-width:.9"/><circle cx="12" cy="10" r="2.6" style="fill:none;stroke:var(--ink);stroke-width:.9"/></pattern>
+<pattern id="pSatSand" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" style="fill:var(--sat)"/><circle cx="2.5" cy="3" r="1" style="fill:var(--ink)"/><circle cx="7.5" cy="7.5" r="1" style="fill:var(--ink)"/></pattern>
+<pattern id="pGrayDot" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" style="fill:var(--gray)"/><circle cx="3" cy="3" r="1.1" style="fill:var(--ink)"/><circle cx="8" cy="8" r="1.1" style="fill:var(--ink)"/></pattern>
+<marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+<marker id="arwA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+<marker id="arwM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--magma)"/></marker>
+</defs>
+</svg>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">附中國三・第二次段考・地科（翰林版）</div>
+  <h1>地科 CH5–6 圖解重點與會考真題</h1>
+  <div class="meta">
+    <span>範圍：<b>CH5 地球的環境</b>＋<b>CH6 板塊運動與岩層的祕密</b></span>
+    <span>考試：<b>11/25（三）第 3 節 11:00–12:00</b>（60 分鐘）</span>
+    <span class="cb">Claude 版</span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="章節">
+  <a href="#s51">5-1 地球上的水</a><a href="#s52">5-2 外營力</a><a href="#s53">5-3 岩石礦物</a>
+  <a href="#s61">6-1 地球構造與板塊</a><a href="#s62">6-2 褶皺斷層地震</a><a href="#s63">6-3 岩層的祕密</a><a href="#cheat">考前速記</a>
+  <span class="score" id="score" aria-live="polite">真題 <b>0</b> / 15 已作答・答對 <b>0</b></span>
+</nav>
+
+<div class="chap">CH5　地球的環境</div>
+
+<!-- ===================== 5-1 ===================== -->
+<section class="ch" id="s51">
+<h2><span class="no">5-1</span>我們的地球：水圈與地下水</h2>
+<figure>
+<svg viewBox="0 0 680 230" role="img" aria-label="地球上水的分布：海水約97%，淡水約3%；淡水中冰川約69%，地下水約30%，湖泊河川等約1%">
+  <text x="0" y="20" font-size="15" font-weight="700">地球上所有的水</text>
+  <rect x="0" y="32" width="640" height="38" class="wat" style="fill:var(--water)"/>
+  <rect x="621" y="32" width="19" height="38" style="fill:var(--accent)"/>
+  <text x="14" y="57" font-size="15" style="fill:#fff" font-weight="700">海水 約 97%（鹹水，不能直接飲用）</text>
+  <text x="640" y="88" font-size="13" text-anchor="end" class="acc" font-weight="700">淡水 約 3%</text>
+  <path d="M621 70 L0 130 M640 70 L640 130" class="thin" style="stroke-dasharray:3 3"/>
+  <text x="0" y="122" font-size="15" font-weight="700">淡水裡面（當作 100%）</text>
+  <rect x="0" y="132" width="440" height="38" style="fill:#e9f2f8;stroke:var(--ink)"/>
+  <rect x="440" y="132" width="192" height="38" style="fill:var(--sat);stroke:var(--ink)"/>
+  <rect x="632" y="132" width="8" height="38" style="fill:var(--accent)"/>
+  <text x="12" y="157" font-size="15" style="fill:#1c2630">冰川與冰帽 約 69%（最多，但難取用）</text>
+  <text x="450" y="157" font-size="14">地下水 約 30%</text>
+  <path d="M636 172 L636 192 L560 192" class="thin"/>
+  <text x="556" y="197" font-size="13" text-anchor="end" class="acc" font-weight="700">湖泊、河川等 約 1%</text>
+  <text x="0" y="222" font-size="13.5" class="mut">人類最方便取用的是湖泊、河川和淺層地下水，不到地球總水量的 1%，所以要節約用水。</text>
+</svg>
+<figcaption>圖 1　水的分布：考題常問「淡水中最多的是哪一種」→ 冰川。</figcaption>
+</figure>
+
+<figure>
+<svg viewBox="0 0 680 270" role="img" aria-label="地下水剖面示意：透水層上部未飽水，下部飽含地下水，兩者交界為地下水面，下方為不透水層">
+  <!-- 地表與河谷 -->
+  <path d="M0 60 L250 70 Q300 120 330 120 Q360 120 410 72 L680 60 L680 200 L0 200 Z" fill="url(#pSand)" class="thin"/>
+  <!-- 飽水帶 -->
+  <path d="M0 120 L300 118 Q330 122 360 118 L680 120 L680 200 L0 200 Z" fill="url(#pSatSand)"/>
+  <path d="M0 120 L300 118 Q330 122 360 118 L680 120" class="dash" style="stroke:var(--water);stroke-width:2.2"/>
+  <path d="M0 60 L250 70 Q300 120 330 120 Q360 120 410 72 L680 60" class="ln"/>
+  <path d="M300 116 Q330 124 360 116 Q330 121 300 116Z" style="fill:var(--water)"/>
+  <!-- 不透水層 -->
+  <rect x="0" y="200" width="680" height="50" fill="url(#pShale)" class="thin"/>
+  <!-- 水井 -->
+  <rect x="120" y="20" width="10" height="150" style="fill:var(--surface);stroke:var(--ink)"/>
+  <path d="M110 20 H140" class="ln"/>
+  <path d="M125 160 L125 128" style="stroke:var(--water);stroke-width:3" marker-end="url(#arw)"/>
+  <text x="145" y="38" font-size="13.5">抽水井：要打到地下水面以下才抽得到水</text>
+  <!-- 標籤 -->
+  <text x="470" y="52" font-size="14">地表</text>
+  <text x="420" y="100" font-size="14">透水層（砂岩、礫石）：孔隙多，水可滲入</text>
+  <text x="430" y="138" font-size="14" class="wat" font-weight="700">地下水面（飽水層的頂面）</text>
+  <text x="430" y="178" font-size="14">飽含地下水的岩層</text>
+  <text x="430" y="232" font-size="14">不透水層（頁岩、黏土）：擋住水</text>
+  <text x="318" y="112" font-size="13" class="wat" font-weight="700">河川</text>
+  <text x="0" y="266" font-size="13.5" class="mut">雨水 → 滲入透水層 → 遇不透水層停住、累積 → 形成地下水。地下水面會隨降雨多寡升降。</text>
+</svg>
+<figcaption>圖 2　地下水剖面：分清「地表、地下水面、透水層與不透水層的交界」三條線。</figcaption>
+</figure>
+
+<ul class="keys">
+  <li><b>水圈</b>：海洋、冰川、地下水、湖泊河川、大氣中的水；水循環的能量來源是<b>太陽</b>。</li>
+  <li><b>地下水</b>存在於透水層的孔隙中；<b>不透水層</b>（頁岩、黏土層）阻擋水往下滲。</li>
+  <li><b>超抽地下水的後果</b>：地層下陷、海水入侵使地下水鹹化、低窪處易淹水（臺灣西南沿海最明顯）。</li>
+</ul>
+<div class="trap"><b>易錯</b>：「地下水面」不是「地表」，也不是「透水層與不透水層的交界」，而是<b>飽含水的部分的頂面</b>（111 會考第 15 題就考這個）。</div>
+
+<div class="q" data-ans="C" id="q1">
+  <div class="src"><span class="tag">會考</span>111 年第 15 題｜5-1 地下水</div>
+  <p class="stem">圖(四)為某一地區的地層剖面示意圖，圖中灰色部分岩層飽含地下水。關於甲、乙、丙、丁所指的各種交界面，何者為地下水面？</p>
+  <figure class="qfig"><svg viewBox="0 0 400 230" role="img" aria-label="111會考第15題地層剖面重繪">
+    <path d="M10 40 L150 40 Q185 112 200 112 Q215 112 250 40 L300 40 L300 160 L10 160 Z" fill="url(#pSand)"/>
+    <path d="M10 98 L182 98 Q200 116 218 98 L300 98 L300 160 L10 160 Z" fill="url(#pGrayDot)"/>
+    <path d="M10 98 L300 98" class="dash" style="stroke-width:1.3"/>
+    <path d="M10 40 L150 40 Q185 112 200 112 Q215 112 250 40 L300 40" class="ln"/>
+    <path d="M182 98 Q200 116 218 98 Q200 108 182 98Z" style="fill:var(--water)"/>
+    <rect x="10" y="160" width="290" height="44" fill="url(#pShale)" class="thin"/>
+    <rect x="10" y="40" width="290" height="164" class="ln"/>
+    <text x="198" y="30" font-size="13">河</text><path d="M200 34 L200 104" class="thin"/>
+    <text x="310" y="44" font-size="14" font-weight="700">甲</text><path d="M306 40 L270 40" class="thin"/>
+    <text x="150" y="132" font-size="14" font-weight="700">乙</text><path d="M162 128 L196 112" class="thin"/>
+    <text x="310" y="102" font-size="14" font-weight="700">丙</text><path d="M306 98 L290 98" class="thin"/>
+    <text x="310" y="164" font-size="14" font-weight="700">丁</text><path d="M306 160 L290 160" class="thin"/>
+    <text x="330" y="130" font-size="11.5" class="mut">灰色＝飽含</text><text x="330" y="144" font-size="11.5" class="mut">地下水的岩層</text>
+    <text x="16" y="34" font-size="11.5" class="mut">砂岩（透水層）</text>
+    <text x="16" y="220" font-size="11.5" class="mut">頁岩（不透水層）</text>
+  </svg><figcaption>依原題圖(四)重繪（簡化為正面剖面）</figcaption></figure>
+  <div class="opts"><button class="opt" data-k="A"><span class="k">(A)</span>甲</button><button class="opt" data-k="B"><span class="k">(B)</span>乙</button><button class="opt" data-k="C"><span class="k">(C)</span>丙</button><button class="opt" data-k="D"><span class="k">(D)</span>丁</button></div>
+  <p class="verdict"></p>
+  <details><summary>看答案與詳解</summary><div class="sol">
+    <p><span class="ans">C</span>地下水面＝「飽含地下水的岩層」的<b>頂面</b>，也就是灰色區域的上緣，圖中是丙（虛線）。</p>
+    <p>甲是地表；乙是河床（河水與岩層的接觸面）；丁是透水的砂岩與不透水的頁岩的交界，是飽水層的<b>底面</b>。</p>
+    <p class="tip">解題技巧：先找出題目定義的「灰色＝飽含地下水」，地下水面就是它的上界。看到河谷切到飽水層時，河水和地下水會互相補充。</p>
+  </div></details>
+</div>
+</section>
+
+<!-- ===================== 5-2 ===================== -->
+<section class="ch" id="s52">
+<h2><span class="no">5-2</span>地表的改變與平衡：風化、侵蝕、搬運、沉積</h2>
+<figure>
+<svg viewBox="0 0 700 344" role="img" aria-label="外營力四步驟與河流上中下游示意">
+  <g font-size="14">
+    <rect x="0" y="6" width="150" height="58" style="fill:var(--soft);stroke:var(--line)"/><text x="12" y="30" font-weight="700" class="acc">① 風化</text><text x="12" y="52" font-size="12.5">岩石在原地碎裂、分解</text>
+    <rect x="182" y="6" width="150" height="58" style="fill:var(--soft);stroke:var(--line)"/><text x="194" y="30" font-weight="700" class="acc">② 侵蝕</text><text x="194" y="52" font-size="12.5">把碎屑從原處剝離帶走</text>
+    <rect x="364" y="6" width="150" height="58" style="fill:var(--soft);stroke:var(--line)"/><text x="376" y="30" font-weight="700" class="acc">③ 搬運</text><text x="376" y="52" font-size="12.5">流水、風、冰川、波浪運送</text>
+    <rect x="546" y="6" width="150" height="58" style="fill:var(--soft);stroke:var(--line)"/><text x="558" y="30" font-weight="700" class="acc">④ 沉積</text><text x="558" y="52" font-size="12.5">流速變慢，碎屑堆積</text>
+    <path d="M152 35 H178" class="ln" marker-end="url(#arw)"/><path d="M334 35 H360" class="ln" marker-end="url(#arw)"/><path d="M516 35 H542" class="ln" marker-end="url(#arw)"/>
+  </g>
+  <!-- 河流縱剖面 -->
+  <path d="M20 110 Q90 112 150 190 Q210 250 330 262 Q480 274 690 278" class="ln" style="stroke-width:2.4"/>
+  <path d="M20 110 Q90 112 150 190 Q210 250 330 262 Q480 274 690 278 L690 300 L20 300 Z" style="fill:var(--soft)"/>
+  <path d="M600 278 L690 278 L690 300 L600 300Z" style="fill:var(--water);opacity:.55"/>
+  <text x="640" y="296" font-size="12.5" style="fill:#fff" font-weight="700">海</text>
+  <path d="M130 100 V300 M300 100 V300 M470 100 V300" class="thin" style="stroke-dasharray:3 4"/>
+  <text x="44" y="96" font-size="15" font-weight="700">上游</text>
+  <text x="200" y="96" font-size="15" font-weight="700">中游</text>
+  <text x="370" y="96" font-size="15" font-weight="700">下游</text>
+  <text x="560" y="96" font-size="15" font-weight="700">出海口</text>
+  <g font-size="12.5">
+    <text x="24" y="162">坡陡、流速快</text><text x="24" y="180" class="mag" font-weight="700">向下侵蝕最強</text><text x="24" y="198">→ V 形谷、峽谷</text>
+    <text x="170" y="150">側向侵蝕</text><text x="170" y="168" class="mag" font-weight="700">曲流</text><text x="170" y="186">外側蝕、內側積</text>
+    <text x="340" y="200">坡緩、流速慢</text><text x="340" y="218" class="acc" font-weight="700">沉積為主</text><text x="340" y="236">→ 沖積平原</text>
+    <text x="520" y="214" class="acc" font-weight="700">三角洲</text><text x="520" y="232">河口流速驟減</text>
+  </g>
+  <!-- 顆粒由粗到細 -->
+  <circle cx="86" cy="122" r="7" style="fill:var(--gray);stroke:var(--ink)"/><circle cx="101" cy="133" r="6" style="fill:var(--gray);stroke:var(--ink)"/>
+  <circle cx="232" cy="236" r="5" style="fill:var(--gray);stroke:var(--ink)"/><circle cx="246" cy="240" r="4" style="fill:var(--gray);stroke:var(--ink)"/>
+  <circle cx="420" cy="263" r="2.4" style="fill:var(--ink)"/><circle cx="430" cy="264" r="2" style="fill:var(--ink)"/><circle cx="440" cy="265" r="2" style="fill:var(--ink)"/>
+  <circle cx="560" cy="274" r="1.2" style="fill:var(--ink)"/><circle cx="566" cy="274" r="1.2" style="fill:var(--ink)"/><circle cx="572" cy="275" r="1.2" style="fill:var(--ink)"/>
+  <text x="20" y="318" font-size="13" class="mut">沉積物顆粒：上游大石塊 → 中游礫石 → 下游砂 → 河口泥。搬運越遠，顆粒越小、越圓（鵝卵石）。</text><text x="20" y="336" font-size="13" class="mut">河流出山口、坡度驟減處，碎屑堆成扇形的沖積扇。</text>
+</svg>
+<figcaption>圖 3　外營力四步驟與河流上、中、下游：流速決定「侵蝕還是沉積」。</figcaption>
+</figure>
+
+<div class="tbl"><table>
+<tr><th>比較</th><th>外營力</th><th>內營力</th></tr>
+<tr><td>能量來源</td><td>太陽能、重力</td><td>地球內部的熱能</td></tr>
+<tr><td>作用</td><td>風化、侵蝕、搬運、沉積，把高處削平、低處填平</td><td>板塊運動、造山、地震、火山，使地表隆起或下陷</td></tr>
+<tr><td>例子</td><td>V 形谷、曲流、三角洲、沙丘、海蝕平臺、鵝卵石</td><td>褶皺、斷層、火山（第 6 章）</td></tr>
+</table></div>
+<ul class="keys">
+  <li><b>動態平衡</b>：內營力把地表抬升，外營力把它削平，兩者長期相互抵銷，地貌看起來變化不大。</li>
+  <li><b>差異侵蝕</b>：抗侵蝕力強的岩石（砂岩、火成岩脈）留下來凸出，弱的（頁岩）被蝕凹。</li>
+  <li>流水是陸地上<b>最主要的</b>侵蝕力量；海浪造成海蝕洞、海蝕平臺；風造成沙丘。</li>
+</ul>
+<div class="trap"><b>易錯</b>：「風化」是岩石在<b>原地</b>破碎，沒有移動；一旦被帶走就是「侵蝕＋搬運」。熱脹冷縮、植物根撐裂、酸雨溶蝕都屬於風化。</div>
+
+<div class="q" data-ans="B" id="q2">
+  <div class="src"><span class="tag jc">基測</span>97 年第二次基測第 12 題｜5-2 搬運與沉積</div>
+  <p class="stem">比較臺灣東部與西部的海灘，可以發現西部多沙灘，東部則多礫石，下列何者是造成此種差異的主要原因？</p>
+  <div class="opts"><button class="opt" data-k="A"><span class="k">(A)</span>東西岸發生地震的頻率不同</button><button class="opt" data-k="B"><span class="k">(B)</span>東西岸的河流長度及山脈離岸遠近不同</button><button class="opt" data-k="C"><span class="k">(C)</span>東岸有板塊運動，而西岸的板塊運動已經停止</button><button class="opt" data-k="D"><span class="k">(D)</span>東岸火山活動較多，而西岸幾乎沒有火山活動</button></div>
+  <p class="verdict"></p>
+  <details><summary>看答案與詳解</summary><div class="sol">
+    <p><span class="ans">B</span>中央山脈偏東，東部河流短、山離海近，碎屑還沒被磨小就到海邊，所以多<b>礫石</b>；西部河流長，碎屑搬運距離長，被磨成細小的<b>沙</b>。</p>
+    <p class="tip">口訣：「搬得越遠，磨得越細越圓」。看到顆粒大小的題目，先想搬運距離和流速。</p>
+  </div></details>
+</div>
+
+<div class="q" data-ans="B" id="q3">
+  <div class="src"><span class="tag">會考</span>112 年第 10 題｜5-2 海水侵蝕＋6-3 先後順序</div>
+  <p class="stem">圖(五)為網友分享的海蝕平臺與火成岩脈照片，有研究指出此地的火成岩脈是岩漿侵入原有的岩層而形成，由於火成岩脈抵抗海水侵蝕的能力較原有的岩層強，因此會像牆一樣，立於海蝕平臺之上。根據上述說明，下列有關此地的火成岩脈、平臺上原有的岩層以及海水侵蝕作用的發生先後順序，何者最合理？</p>
+  <div class="opts"><button class="opt" data-k="A"><span class="k">(A)</span>火成岩脈最先形成，岩層再沉積，最後海水侵蝕</button><button class="opt" data-k="B"><span class="k">(B)</span>岩層最先沉積，火成岩脈再形成，最後海水侵蝕</button><button class="opt" data-k="C"><span class="k">(C)</span>海水最先侵蝕，岩層再沉積，最後火成岩脈形成</button><button class="opt" data-k="D"><span class="k">(D)</span>火成岩脈最先形成，海水再侵蝕，最後岩層沉積</button></div>
+  <p class="verdict"></p>
+  <details><summary>看答案與詳解</summary><div class="sol">
+    <p><span class="ans">B</span>「岩漿<b>侵入原有的岩層</b>」→ 岩層一定先存在（截切定律：切穿別人的比較年輕）。岩脈形成後，海水再侵蝕，抗蝕力弱的岩層被削低，岩脈像牆一樣留下來（差異侵蝕）。</p>
+    <p class="tip">技巧：題幹的關鍵字「侵入原有的」直接給出順序；「凸出來」代表侵蝕發生在最後。</p>
+  </div></details>
+</div>
+</section>
+
+<!-- ===================== 5-3 ===================== -->
+<section class="ch" id="s53">
+<h2><span class="no">5-3</span>岩石與礦物：三大岩類與岩石循環</h2>
+<figure>
+<svg viewBox="0 0 680 360" role="img" aria-label="岩石循環圖">
+  <g font-size="16" font-weight="700">
+    <rect x="245" y="14" width="190" height="46" rx="4" style="fill:var(--soft);stroke:var(--ink)"/><text x="340" y="44" text-anchor="middle">沉積物（碎屑）</text>
+    <rect x="20" y="150" width="150" height="50" rx="4" style="fill:var(--surface);stroke:var(--magma);stroke-width:2"/><text x="95" y="181" text-anchor="middle" class="mag">火成岩</text>
+    <rect x="510" y="150" width="150" height="50" rx="4" style="fill:var(--surface);stroke:var(--accent);stroke-width:2"/><text x="585" y="181" text-anchor="middle" class="acc">沉積岩</text>
+    <rect x="400" y="290" width="150" height="50" rx="4" style="fill:var(--surface);stroke:var(--ink);stroke-width:2"/><text x="475" y="321" text-anchor="middle">變質岩</text>
+    <ellipse cx="190" cy="315" rx="80" ry="27" style="fill:var(--magma);opacity:.9"/><text x="190" y="321" text-anchor="middle" style="fill:#fff">岩漿</text>
+  </g>
+  <g font-size="13">
+    <path d="M150 292 L110 206" class="ln" marker-end="url(#arw)"/><text x="40" y="258">冷卻凝固</text>
+    <path d="M140 148 L250 64" class="ln" marker-end="url(#arw)"/><text x="88" y="98">風化、侵蝕、搬運</text>
+    <path d="M435 52 L545 146" class="ln" marker-end="url(#arw)"/><text x="490" y="92">沉積、壓密、膠結</text>
+    <path d="M570 204 L515 286" class="ln" marker-end="url(#arw)"/><text x="560" y="254">高溫高壓</text>
+    <path d="M398 318 L274 316" class="ln" marker-end="url(#arw)"/><text x="300" y="306">熔融</text>
+    <path d="M172 186 L398 300" class="ln" style="stroke-dasharray:5 4" marker-end="url(#arw)"/><text x="226" y="270" class="mut">高溫高壓</text>
+    <path d="M520 160 L432 64" class="ln" style="stroke-dasharray:5 4" marker-end="url(#arw)"/>
+    <path d="M440 300 L360 64" class="ln" style="stroke-dasharray:5 4" marker-end="url(#arw)"/><text x="388" y="112" class="mut">任何岩石露出</text><text x="388" y="129" class="mut">地表都會風化</text>
+  </g>
+</svg>
+<figcaption>圖 4　岩石循環：每條箭頭上的「作用」最常被拿來考（113 會考第 25 題）。</figcaption>
+</figure>
+
+<div class="tbl"><table>
+<tr><th>岩類</th><th>怎麼形成</th><th>常見岩石</th><th>辨認特徵／臺灣例子</th></tr>
+<tr><td><b>火成岩</b></td><td>岩漿冷卻凝固</td><td>玄武岩、安山岩、花岡岩</td><td>礦物晶體交錯、無層理；澎湖玄武岩、大屯火山群安山岩、金門花岡岩</td></tr>
+<tr><td><b>沉積岩</b></td><td>碎屑沉積後<b>壓密、膠結</b></td><td>礫岩、砂岩、頁岩、石灰岩</td><td><b>有層理</b>、可能含<b>化石</b>；顆粒由粗到細：礫岩＞砂岩＞頁岩；臺灣西部最常見</td></tr>
+<tr><td><b>變質岩</b></td><td>原有岩石受<b>高溫高壓</b>，成分或結構改變</td><td>板岩、片岩、大理岩</td><td>頁岩→板岩（原住民石板屋），石灰岩→大理岩（太魯閣）</td></tr>
+</table></div>
+<ul class="keys">
+  <li><b>礦物</b>是天然的固態物質，有固定成分；<b>岩石</b>由一種或多種礦物組成（花岡岩＝石英＋長石＋雲母）。</li>
+  <li>礦物鑑定：顏色、條痕、光澤、<b>硬度</b>（互相刻劃，被刮傷的較軟）、晶形、解理。</li>
+  <li><b>方解石</b>（石灰岩、大理岩的主要礦物）滴稀鹽酸會冒出 CO₂ 氣泡；<b>石英</b>硬度高、抗風化，是沙灘上最常見的礦物。</li>
+</ul>
+<div class="trap"><b>易錯</b>：石灰岩、大理岩都是「岩石」，方解石才是「礦物」。題目問「下列何者屬於礦物」時要分清。</div>
+
+<div class="q" data-ans="B" id="q4">
+  <div class="src"><span class="tag jc">基測</span>97 年第一次基測第 3 題｜5-3 岩石</div>
+  <p class="stem">某地質觀察紀錄如下：「營地位於溪流旁，四周的山壁呈現一層一層的岩層，岩層組成的顆粒細小均勻，岩層中有時可看見貝殼的化石。」此紀錄所描述的最可能是下列哪一種岩層？</p>
+  <div class="opts"><button class="opt" data-k="A"><span class="k">(A)</span>火成岩層</button><button class="opt" data-k="B"><span class="k">(B)</span>沉積岩層</button><button class="opt" data-k="C"><span class="k">(C)</span>變質岩層</button><button class="opt" data-k="D"><span class="k">(D)</span>花岡岩層</button></div>
+  <p class="verdict"></p>
+  <details><summary>看答案與詳解</summary><div class="sol">
+    <p><span class="ans">B</span>「一層一層」＝層理，「貝殼化石」只會保存在沉積物中，這兩個特徵都指向沉積岩。火成岩由岩漿形成，高溫下生物遺骸不會保存；花岡岩是火成岩的一種。</p>
+    <p class="tip">關鍵字對照：層理、化石 → 沉積岩；晶體交錯、岩漿 → 火成岩；高溫高壓、葉理 → 變質岩。</p>
+  </div></details>
+</div>
+
+<div class="q" data-ans="D" id="q5">
+  <div class="src"><span class="tag">會考</span>113 年第 25 題｜5-3 岩石循環</div>
+  <p class="stem">圖(十四)為甲、乙兩種岩類的照片及說明，丙為一種作用。甲的碎屑物質經過長時間的丙後，會成為乙。下列有關甲、乙、丙的敘述，何者最合理？</p>
+  <div class="tbl"><table>
+    <tr><th>甲的說明</th><td>甲是由於岩漿侵入地殼或流出地表後，再冷卻凝固所形成。</td></tr>
+    <tr><th>乙的說明</th><td>在未經地殼變動下，乙的岩層是接近水平狀態，且越早形成的岩層在越下方。</td></tr>
+    <tr><th>關係</th><td>甲的碎屑物質 ──（丙）──→ 乙</td></tr>
+  </table></div>
+  <div class="opts"><button class="opt" data-k="A"><span class="k">(A)</span>甲為變質岩，乙為沉積岩</button><button class="opt" data-k="B"><span class="k">(B)</span>甲為火成岩，乙為火成岩</button><button class="opt" data-k="C"><span class="k">(C)</span>丙：高溫與高壓作用，岩石成分與結構發生變化</button><button class="opt" data-k="D"><span class="k">(D)</span>丙：壓密與膠結作用，碎屑顆粒緊密膠結在一起</button></div>
+  <p class="verdict"></p>
+  <details><summary>看答案與詳解</summary><div class="sol">
+    <p><span class="ans">D</span>甲由岩漿冷凝 → 火成岩；乙「接近水平、越早越下方」→ 沉積岩的層理與疊置。碎屑變成沉積岩要經過<b>壓密與膠結</b>。</p>
+    <p>(A) 甲是火成岩不是變質岩；(B) 乙是沉積岩；(C) 描述的是變質作用。</p>
+    <p class="tip">技巧：先把甲、乙「翻譯」成岩類，再對照岩石循環圖上箭頭的作用名稱。</p>
+  </div></details>
+</div>
+</section>
+
+<div class="chap">CH6　板塊運動與岩層的祕密</div>
+
+<!-- ===================== 6-1 ===================== -->
+<section class="ch" id="s61">
+<h2><span class="no">6-1</span>地球的構造與板塊運動</h2>
+<figure>
+<svg viewBox="0 0 700 330" role="img" aria-label="地球內部分層與岩石圈、軟流圈">
+  <g transform="translate(20,20)">
+    <path d="M0 290 A290 290 0 0 1 290 0 L290 290 Z" style="fill:var(--sand);stroke:var(--ink)"/>
+    <path d="M18 290 A272 272 0 0 1 290 18 L290 290 Z" style="fill:#e7a96b;stroke:var(--ink)"/>
+    <path d="M152 290 A138 138 0 0 1 290 152 L290 290 Z" style="fill:#e8743b;stroke:var(--ink)"/>
+    <path d="M230 290 A60 60 0 0 1 290 230 L290 290 Z" style="fill:#c2410c;stroke:var(--ink)"/>
+    <text x="70" y="70" font-size="13" style="fill:#1c2630" transform="rotate(-38 70 70)">地殼（最薄）</text>
+    <text x="110" y="168" font-size="16" font-weight="700" style="fill:#1c2630">地函</text>
+    <text x="178" y="250" font-size="14" font-weight="700" style="fill:#fff">外核</text>
+    <text x="246" y="282" font-size="11" font-weight="700" style="fill:#fff">內核</text>
+    <g font-size="12"><text x="300" y="22">0 km</text><text x="300" y="158">2900 km</text><text x="300" y="236">5100 km</text><text x="300" y="294">6370 km（地心）</text></g>
+  </g>
+  <g transform="translate(400,24)" font-size="13.5">
+    <text x="0" y="0" font-weight="700" font-size="15">依物理性質再分（放大地表附近）</text>
+    <rect x="0" y="16" width="70" height="26" style="fill:var(--sand);stroke:var(--ink)"/><text x="80" y="34">地殼</text>
+    <rect x="0" y="42" width="70" height="40" style="fill:#e7a96b;stroke:var(--ink)"/><text x="80" y="66">地函頂部</text>
+    <rect x="0" y="82" width="70" height="86" style="fill:#e7a96b;stroke:var(--ink);opacity:.75"/>
+    <path d="M0 82 Q18 76 35 82 T70 82" class="thin"/>
+    <path d="M150 16 V82" class="ln"/><path d="M144 16 H156 M144 82 H156" class="ln"/>
+    <text x="164" y="44" font-weight="700" class="acc">岩石圈</text><text x="164" y="62">剛性，約 0～100 km</text><text x="164" y="78">＝地殼＋地函頂部</text>
+    <path d="M150 86 V168" class="ln"/><path d="M144 168 H156" class="ln"/>
+    <text x="164" y="116" font-weight="700" class="mag">軟流圈</text><text x="164" y="134">部分熔融、可緩慢流動</text><text x="164" y="150">約 100～350 km</text>
+    <text x="0" y="200" class="mut">板塊＝岩石圈破成的大塊</text><text x="0" y="218" class="mut">板塊「浮」在軟流圈上移動</text>
+    <text x="0" y="252" font-weight="700">怎麼知道的？</text>
+    <text x="0" y="272">分析<tspan font-weight="700" class="acc">地震波</tspan>在地下傳播速度的變化</text>
+    <text x="0" y="290">（速度突變處就是分層界面）</text>
+  </g>
+</svg>
+<figcaption>圖 5　兩種分法：依成分分「地殼、地函、地核」；依軟硬分「岩石圈、軟流圈」。</figcaption>
+</figure>
+
+<figure>
+<svg viewBox="0 0 720 250" role="img" aria-label="三種板塊交界：張裂、聚合、錯動">
+  <g font-size="13">
+    <text x="0" y="18" font-size="15" font-weight="700" class="acc">① 張裂型（分離）</text>
+    <rect x="0" y="80" width="220" height="30" style="fill:var(--gray);stroke:var(--ink)"/>
+    <path d="M100 80 L110 64 L120 80 Z" style="fill:var(--gray);stroke:var(--ink)"/>
+    <rect x="0" y="110" width="220" height="60" style="fill:#e7a96b;opacity:.7"/>
+    <path d="M110 165 L110 84" style="stroke:var(--magma);stroke-width:4" marker-end="url(#arwM)"/>
+    <path d="M90 52 L30 52" class="ln" marker-end="url(#arw)"/><path d="M130 52 L190 52" class="ln" marker-end="url(#arw)"/>
+    <text x="0" y="192">中洋脊、裂谷（東非）</text><text x="0" y="210">新地殼在此生成</text><text x="0" y="228" class="mag">離中洋脊越遠，地殼越老</text>
+  </g>
+  <g font-size="13" transform="translate(250,0)">
+    <text x="0" y="18" font-size="15" font-weight="700" class="acc">② 聚合型（碰撞）</text>
+    <path d="M0 78 L120 82 L210 150" style="fill:none;stroke:var(--ink);stroke-width:14;stroke-opacity:.35"/>
+    <path d="M0 74 L120 78 L200 140" class="ln"/>
+    <path d="M128 76 L220 72" class="ln" style="stroke-width:2"/>
+    <path d="M150 74 L168 50 L186 72" style="fill:var(--gray);stroke:var(--ink)"/>
+    <path d="M168 50 L168 34" style="stroke:var(--magma);stroke-width:3"/>
+    <text x="96" y="100" font-size="12">海溝</text>
+    <path d="M20 54 L70 54" class="ln" marker-end="url(#arw)"/><path d="M215 54 L190 54" class="ln" marker-end="url(#arw)"/>
+    <text x="0" y="192">海溝、島弧、火山、造山帶</text><text x="0" y="210">密度大的海洋板塊隱沒</text><text x="0" y="228" class="mag">臺灣：菲律賓海板塊擠壓歐亞板塊</text>
+  </g>
+  <g font-size="13" transform="translate(500,0)">
+    <text x="0" y="18" font-size="15" font-weight="700" class="acc">③ 錯動型（平移）</text>
+    <rect x="10" y="40" width="190" height="56" style="fill:var(--soft);stroke:var(--ink)"/>
+    <rect x="10" y="96" width="190" height="56" style="fill:var(--gray);stroke:var(--ink)"/>
+    <path d="M10 96 H200" class="ln" style="stroke-width:2.4"/>
+    <path d="M150 68 L60 68" class="ln" marker-end="url(#arw)"/><path d="M60 124 L150 124" class="ln" marker-end="url(#arw)"/>
+    <text x="0" y="192">轉形斷層（俯視圖）</text><text x="0" y="210">地殼不生成也不消失</text><text x="0" y="228" class="mag">多地震、少火山</text>
+  </g>
+</svg>
+<figcaption>圖 6　三種板塊交界：火山與地震多集中在交界處（例如環太平洋火山帶）。</figcaption>
+</figure>
+
+<ul class="keys">
+  <li>地殼最薄：海洋地殼約 5～10 km，大陸地殼平均約 35 km；<b>外核是液態</b>（S 波無法通過）。</li>
+  <li>板塊交界<b>不等於</b>海陸交界，也不一定有高山；交界有張裂、聚合、錯動三種。</li>
+  <li><b>臺灣</b>位在菲律賓海板塊與歐亞板塊的聚合交界，所以多地震、山脈高聳且仍在上升。</li>
+</ul>
+
+<div class="q" data-ans="C" id="q6">
+  <div class="src"><span class="tag">會考</span>111 年第 13 題｜6-1 地球分層</div>
+  <p class="stem">根據地震波波速變化可知，地球內部可分為地殼、地函、地核三層。上述分層與岩石圈和軟流圈厚度範圍的關係，下列何者最合理？</p>
+  <div class="opts"><button class="opt" data-k="A"><span class="k">(A)</span>岩石圈的厚度範圍與地殼相等</button><button class="opt" data-k="B"><span class="k">(B)</span>軟流圈的厚度範圍與地函相等</button><button class="opt" data-k="C"><span class="k">(C)</span>岩石圈包括了地殼與一部分的地函</button><button class="opt" data-k="D"><span class="k">(D)</span>軟流圈包括了地函與一部分的地殼</button></div>
+  <p class="verdict"></p>
+  <details><summary>看答案與詳解</summary><div class="sol">
+    <p><span class="ans">C</span>岩石圈＝地殼＋地函最上部（約 100 km 厚）；軟流圈只是地函上部的一段，不是整個地函，也不包含地殼。</p>
+    <p class="tip">對照圖 5 右側的放大圖，兩種分法畫在同一條深度尺上就不會搞混。</p>
+  </div></details>
+</div>
+
+<div class="q" data-ans="C" id="q7">
+  <div class="src"><span class="tag jc">基測</span>94 年第一次基測第 13 題｜6-1 地球構造</div>
+  <p class="stem">地球內部存在有軟流圈。下列何者為此推論的最佳依據？</p>
+  <div class="opts"><button class="opt" data-k="A"><span class="k">(A)</span>直接從地表向下鑽探</button><button class="opt" data-k="B"><span class="k">(B)</span>觀察火山噴發的活動</button><button class="opt" data-k="C"><span class="k">(C)</span>分析地震波在地下傳播速度的變化</button><button class="opt" data-k="D"><span class="k">(D)</span>由太陽系中其他行星的結構來推測</button></div>
+  <p class="verdict"></p>
+  <details><summary>看答案與詳解</summary><div class="sol">
+    <p><span class="ans">C</span>人類鑽探最深只有十幾公里，連地殼都鑽不穿；地球內部的分層都是靠<b>地震波速度的變化</b>推得。軟流圈處地震波速度明顯變慢，表示物質較軟。</p>
+  </div></details>
+</div>
+
+<div class="q" data-ans="D" id="q8">
+  <div class="src"><span class="tag">會考</span>113 年第 10 題｜6-1 中洋脊</div>
+  <p class="stem">圖(八)為中洋脊附近的剖面示意圖，並標示中洋脊旁的 X 處與離中洋脊較遠的 Y 處、Z 處海洋地殼。根據上述，下列何者最可能為 X 處、Y 處、Z 處的海洋地殼年齡關係？</p>
+  <figure class="qfig"><svg viewBox="0 0 420 150" role="img" aria-label="中洋脊剖面重繪">
+    <path d="M20 60 L170 60 L190 36 L210 60 L400 60 L400 82 L20 82 Z" style="fill:var(--gray);stroke:var(--ink)"/>
+    <rect x="20" y="82" width="380" height="44" style="fill:#e7a96b;opacity:.65;stroke:var(--ink)"/>
+    <text x="40" y="110" font-size="13" style="fill:#1c2630">軟流圈</text>
+    <text x="174" y="26" font-size="13">中洋脊</text>
+    <g font-size="14" font-weight="700"><text x="226" y="54">X</text><text x="296" y="54">Y</text><text x="366" y="54">Z</text></g>
+    <path d="M232 64 V76 M302 64 V76 M372 64 V76" class="thin"/>
+  </svg><figcaption>依原題圖(八)重繪</figcaption></figure>
+  <figure class="qfig"><svg viewBox="0 0 440 110" role="img" aria-label="四個選項的年齡示意圖：A為X與Z高Y低，B為Y高，C為遞減，D為遞增">
+    <g font-size="12">
+      <g transform="translate(10,0)"><text x="0" y="12" font-weight="700">(A)</text><path d="M14 20 V86 H96" class="thin" marker-start="url(#arw)"/><text x="0" y="30" font-size="10" class="mut">老</text><text x="0" y="86" font-size="10" class="mut">輕</text><circle cx="30" cy="48" r="3" style="fill:var(--ink)"/><circle cx="56" cy="76" r="3" style="fill:var(--ink)"/><circle cx="82" cy="48" r="3" style="fill:var(--ink)"/><text x="26" y="102" font-size="11">X Y Z</text></g>
+      <g transform="translate(118,0)"><text x="0" y="12" font-weight="700">(B)</text><path d="M14 20 V86 H96" class="thin" marker-start="url(#arw)"/><circle cx="30" cy="80" r="3" style="fill:var(--ink)"/><circle cx="56" cy="50" r="3" style="fill:var(--ink)"/><circle cx="82" cy="80" r="3" style="fill:var(--ink)"/><text x="26" y="102" font-size="11">X Y Z</text></g>
+      <g transform="translate(226,0)"><text x="0" y="12" font-weight="700">(C)</text><path d="M14 20 V86 H96" class="thin" marker-start="url(#arw)"/><circle cx="30" cy="38" r="3" style="fill:var(--ink)"/><circle cx="56" cy="58" r="3" style="fill:var(--ink)"/><circle cx="82" cy="78" r="3" style="fill:var(--ink)"/><text x="26" y="102" font-size="11">X Y Z</text></g>
+      <g transform="translate(334,0)"><text x="0" y="12" font-weight="700">(D)</text><path d="M14 20 V86 H96" class="thin" marker-start="url(#arw)"/><circle cx="30" cy="78" r="3" style="fill:var(--ink)"/><circle cx="56" cy="58" r="3" style="fill:var(--ink)"/><circle cx="82" cy="38" r="3" style="fill:var(--ink)"/><text x="26" y="102" font-size="11">X Y Z</text></g>
+    </g>
+  </svg><figcaption>選項為年齡示意圖（縱軸越上越老），依原題重繪</figcaption></figure>
+  <div class="opts"><button class="opt" data-k="A"><span class="k">(A)</span>X 與 Z 一樣老，Y 最年輕</button><button class="opt" data-k="B"><span class="k">(B)</span>Y 最老，X 與 Z 較年輕</button><button class="opt" data-k="C"><span class="k">(C)</span>X 最老，Y 次之，Z 最年輕</button><button class="opt" data-k="D"><span class="k">(D)</span>X 最年輕，Y 次之，Z 最老</button></div>
+  <p class="verdict"></p>
+  <details><summary>看答案與詳解</summary><div class="sol">
+    <p><span class="ans">D</span>中洋脊是張裂型交界，岩漿在脊上冷凝成<b>新</b>的海洋地殼，再被往兩側推開。所以離中洋脊越遠越老：X＜Y＜Z（年齡）。</p>
+    <p class="tip">記法：中洋脊像「輸送帶出口」，剛出廠的最新，越往外越舊；兩側年齡左右對稱。</p>
+  </div></details>
+</div>
+
+<div class="q" data-ans="B" id="q9">
+  <div class="src"><span class="tag">會考</span>114 年第 15 題｜6-1 板塊</div>
+  <p class="stem">目前認為地球表層是由數個大小與形狀不同的板塊所組成，圖(七)為現今的板塊分布示意圖，並標出其中幾個板塊的名稱（歐亞、北美洲、太平洋、菲律賓海等板塊）。根據上述資訊，下列說明何者最合理？</p>
+  <div class="opts"><button class="opt" data-k="A"><span class="k">(A)</span>這些板塊的交界與各個大陸的海陸交界都吻合</button><button class="opt" data-k="B"><span class="k">(B)</span>這些板塊會移動而使陸地與海底的地形也隨著改變</button><button class="opt" data-k="C"><span class="k">(C)</span>這些板塊的交界上，皆形成了高聳巨大的陸地山脈</button><button class="opt" data-k="D"><span class="k">(D)</span>這些板塊皆位於軟流圈之上，且交界均為中洋脊的位置</button></div>
+  <p class="verdict"></p>
+  <details><summary>看答案與詳解</summary><div class="sol">
+    <p><span class="ans">B</span>板塊運動會造山、張裂出新海洋、形成海溝，陸地和海底地形都會改變。</p>
+    <p>(A) 很多板塊同時包含大陸和海洋（例如北美洲板塊包含大西洋西半部），交界不在海岸線；(C) 中洋脊、海溝也是交界，不一定是陸地山脈；(D) 板塊確實在軟流圈上，但交界還有聚合型與錯動型，不全是中洋脊。</p>
+    <p class="tip">遇到「皆」「都」「均」這種全稱字眼，先找一個反例，通常就能刪掉。</p>
+  </div></details>
+</div>
+</section>
+
+<!-- ===================== 6-2 ===================== -->
+<section class="ch" id="s62">
+<h2><span class="no">6-2</span>板塊運動與內營力：褶皺、斷層、地震、火山</h2>
+<figure>
+<svg viewBox="0 0 720 276" role="img" aria-label="褶皺與三種斷層示意">
+  <g font-size="13">
+    <!-- 背斜 -->
+    <g transform="translate(0,20)">
+      <text x="0" y="0" font-size="15" font-weight="700" class="acc">背斜</text>
+      <path d="M0 80 Q60 20 120 80 L120 100 Q60 40 0 100 Z" style="fill:var(--sand);stroke:var(--ink)"/>
+      <path d="M0 100 Q60 40 120 100 L120 120 Q60 60 0 120 Z" style="fill:var(--gray);stroke:var(--ink)"/>
+      <path d="M0 120 Q60 60 120 120 L120 140 Q60 80 0 140 Z" style="fill:var(--shale);stroke:var(--ink)"/>
+      <path d="M-2 160 L28 160" class="ln" marker-end="url(#arw)"/><path d="M122 160 L92 160" class="ln" marker-end="url(#arw)"/>
+      <text x="0" y="186">向上拱起 ∩</text><text x="0" y="204" class="mut">受水平擠壓</text>
+    </g>
+    <!-- 向斜 -->
+    <g transform="translate(140,20)">
+      <text x="0" y="0" font-size="15" font-weight="700" class="acc">向斜</text>
+      <path d="M0 40 Q60 100 120 40 L120 60 Q60 120 0 60 Z" style="fill:var(--sand);stroke:var(--ink)"/>
+      <path d="M0 60 Q60 120 120 60 L120 80 Q60 140 0 80 Z" style="fill:var(--gray);stroke:var(--ink)"/>
+      <path d="M0 80 Q60 140 120 80 L120 100 Q60 160 0 100 Z" style="fill:var(--shale);stroke:var(--ink)"/>
+      <path d="M-2 160 L28 160" class="ln" marker-end="url(#arw)"/><path d="M122 160 L92 160" class="ln" marker-end="url(#arw)"/>
+      <text x="0" y="186">向下凹陷 ∪</text><text x="0" y="204" class="mut">受水平擠壓</text>
+    </g>
+    <!-- 正斷層 -->
+    <g transform="translate(290,20)">
+      <text x="0" y="0" font-size="15" font-weight="700" class="mag">正斷層</text>
+      <path d="M0 30 H50 L70 150 H0 Z" style="fill:var(--soft);stroke:var(--ink)"/>
+      <path d="M0 60 H55 M0 90 H60" class="thin"/>
+      <path d="M53.7 52 H130 V150 H70 Z" style="fill:var(--gray);stroke:var(--ink)"/>
+      <path d="M58.7 82 H130 M63.7 112 H130" class="thin"/>
+      <path d="M100 66 L100 96" style="stroke:var(--magma);stroke-width:2.4" marker-end="url(#arwM)"/>
+      <path d="M40 166 L6 166" class="ln" marker-end="url(#arw)"/><path d="M90 166 L124 166" class="ln" marker-end="url(#arw)"/>
+      <text x="0" y="190">張力（拉開）</text><text x="0" y="208" class="mag">上盤相對下移</text>
+    </g>
+    <!-- 逆斷層 -->
+    <g transform="translate(450,20)">
+      <text x="0" y="0" font-size="15" font-weight="700" class="mag">逆斷層</text>
+      <path d="M0 50 H53.3 L70 150 H0 Z" style="fill:var(--soft);stroke:var(--ink)"/>
+      <path d="M0 80 H58.3 M0 110 H63.3" class="thin"/>
+      <path d="M50 30 H130 V150 H70 Z" style="fill:var(--gray);stroke:var(--ink)"/>
+      <path d="M55 60 H130 M60 90 H130" class="thin"/>
+      <path d="M100 100 L100 70" style="stroke:var(--magma);stroke-width:2.4" marker-end="url(#arwM)"/>
+      <path d="M6 166 L40 166" class="ln" marker-end="url(#arw)"/><path d="M124 166 L90 166" class="ln" marker-end="url(#arw)"/>
+      <text x="0" y="190">擠壓力（推擠）</text><text x="0" y="208" class="mag">上盤相對上移</text>
+    </g>
+    <!-- 平移斷層 -->
+    <g transform="translate(610,20)">
+      <text x="0" y="0" font-size="15" font-weight="700" class="mag">平移斷層</text>
+      <rect x="0" y="30" width="100" height="60" style="fill:var(--soft);stroke:var(--ink)"/>
+      <rect x="0" y="90" width="100" height="60" style="fill:var(--gray);stroke:var(--ink)"/>
+      <path d="M30 30 V90 M60 90 V150" style="stroke:var(--water);stroke-width:3"/>
+      <path d="M80 60 L50 60" class="ln" marker-end="url(#arw)"/><path d="M20 120 L50 120" class="ln" marker-end="url(#arw)"/>
+      <text x="0" y="190">俯視圖</text><text x="0" y="208" class="mag">兩側水平錯開</text>
+    </g>
+  </g>
+  <text x="290" y="248" font-size="13" class="mut">斷層面上方那一塊叫上盤（圖中右側灰色），下方叫下盤。</text><text x="290" y="266" font-size="13" class="mut">臺灣受擠壓，以逆斷層為主（921 地震的車籠埔斷層）。</text>
+</svg>
+<figcaption>圖 7　褶皺與斷層：先看「力的方向」，再判斷上盤往上還是往下。</figcaption>
+</figure>
+
+<figure>
+<svg viewBox="0 0 770 260" role="img" aria-label="震源、震央與震度分布，規模與震度比較">
+  <g font-size="13">
+    <rect x="0" y="40" width="300" height="160" style="fill:var(--soft);stroke:var(--ink)"/>
+    <path d="M0 40 H300" class="ln" style="stroke-width:2.4"/>
+    <path d="M160 46 L130 196" class="thin" style="stroke-dasharray:6 4"/>
+    <text x="134" y="190" font-size="11" class="mut">斷層面</text>
+    <path d="M150 40 L150 140" class="dash"/>
+    <text x="146" y="138" font-size="20" class="mag" font-weight="900">★</text>
+    <text x="166" y="140" font-weight="700" class="mag">震源</text>
+    <circle cx="150" cy="40" r="5" style="fill:var(--accent)"/>
+    <text x="114" y="30" font-weight="700" class="acc">震央（震源正上方地表）</text>
+    <text x="40" y="96">震源深度</text><path d="M110 46 V128" class="ln" marker-start="url(#arw)" marker-end="url(#arw)"/>
+    <text x="0" y="222" class="mut">震央一定在震源「正上方」，所以震央在斷層</text>
+    <text x="0" y="240" class="mut">往地下傾斜的那一側（114 會考第 33 題）。</text>
+  </g>
+  <g transform="translate(320,10)" font-size="13">
+    <ellipse cx="112" cy="120" rx="108" ry="92" style="fill:#f4f0e2;stroke:var(--ink)"/>
+    <ellipse cx="110" cy="118" rx="80" ry="68" style="fill:#d9dee3;stroke:var(--ink)"/>
+    <ellipse cx="108" cy="116" rx="52" ry="44" style="fill:#a7b0b9;stroke:var(--ink)"/>
+    <ellipse cx="106" cy="114" rx="26" ry="21" style="fill:#5b6570;stroke:var(--ink)"/>
+    <text x="92" y="119" font-size="12" style="fill:#fff" font-weight="700">5弱</text>
+    <text x="140" y="104" font-size="12" style="fill:#1c2630">4</text><text x="172" y="90" font-size="12" style="fill:#1c2630">3</text><text x="200" y="72" font-size="12" style="fill:#1c2630">2</text>
+    <text x="238" y="34" font-weight="700">規模 M（例 6.1）</text>
+    <text x="238" y="52">一次地震只有一個</text><text x="238" y="70">代表釋放的能量</text><text x="238" y="88" class="mag">每增加 1，能量約 32 倍</text>
+    <text x="238" y="126" font-weight="700">震度（地震強度）</text>
+    <text x="238" y="144">各地搖晃程度，地點不同</text><text x="238" y="162">就不同，離震央越近越大</text><text x="238" y="180" class="mag">臺灣分 0～7 級，5、6 級</text><text x="238" y="198" class="mag">再分強、弱，共 10 級</text>
+  </g>
+</svg>
+<figcaption>圖 8　震源與震央；規模與震度：「規模看能量，震度看搖晃」。</figcaption>
+</figure>
+
+<ul class="keys">
+  <li><b>地震</b>：岩層受力累積能量，超過承受度斷裂錯動（斷層）而釋放能量。</li>
+  <li><b>火山</b>：岩漿沿裂隙上升噴出；臺灣北部大屯火山群、龜山島、澎湖（熔岩形成的玄武岩方山）。</li>
+  <li>全球的<b>火山帶、地震帶</b>大多沿板塊交界分布，環太平洋地區最多。</li>
+  <li><b>實驗 6-1</b>：用黏土受擠壓 → 出現彎曲（褶皺）；施力過大或材料較脆 → 斷裂（斷層）。</li>
+</ul>
+<div class="trap"><b>易錯</b>：新聞說「某地震度 5 弱、規模 6.1」，規模是全國同一個數字，震度每個測站不同。題目問「搖晃程度、災害大小」→ 看震度；問「能量」→ 看規模。</div>
+
+<div class="q" data-ans="B" id="q10">
+  <div class="src"><span class="tag">會考</span>112 年第 2 題｜6-2 褶皺</div>
+  <p class="stem">在太魯閣地區常見到岩層或岩石受力而彎曲成美麗圖案，如圖(一)所示（照片：岩層彎曲成波浪狀）。這種彎曲的現象稱為下列何者？</p>
+  <div class="opts"><button class="opt" data-k="A"><span class="k">(A)</span>斷層</button><button class="opt" data-k="B"><span class="k">(B)</span>褶皺</button><button class="opt" data-k="C"><span class="k">(C)</span>順向坡</button><button class="opt" data-k="D"><span class="k">(D)</span>逆向坡</button></div>
+  <p class="verdict"></p>
+  <details><summary>看答案與詳解</summary><div class="sol">
+    <p><span class="ans">B</span>岩層受擠壓「彎曲」而沒有斷開 → 褶皺。斷層要有「斷裂並錯動」；順向坡、逆向坡是指坡面和岩層傾斜方向的關係。</p>
+  </div></details>
+</div>
+
+<div class="q" data-ans="D" id="q11">
+  <div class="src"><span class="tag">會考</span>114 年第 33 題｜6-2 斷層與震央</div>
+  <p class="stem">如圖(十八)，地質鑽探是以鑽頭從地表垂直向下挖掘，取得岩石樣本進行分析，如果有斷層通過某處的地下，便可藉由地質鑽探了解斷層的特性。某次地震後，斷層破裂至地表，其震央與地表上斷層的位置如圖(十九)，甲、乙為斷層附近兩處可供地質鑽探使用的土地，若想進行鑽探並鑽至斷層面，下列選擇方式何者最能達到目的？</p>
+  <figure class="qfig"><svg viewBox="0 0 320 190" role="img" aria-label="114會考第33題圖十九重繪：斷層線南北向，甲在西側，乙與震央在東側">
+    <rect x="10" y="10" width="290" height="160" style="fill:var(--surface);stroke:var(--ink)"/>
+    <path d="M120 10 C112 40 128 60 118 90 C110 120 126 140 118 170" class="ln" style="stroke-width:2.6"/>
+    <text x="70" y="62" font-size="15" font-weight="700">甲</text><circle cx="94" cy="58" r="3" style="fill:var(--ink)"/>
+    <text x="150" y="104" font-size="15" font-weight="700">乙</text><circle cx="140" cy="100" r="3" style="fill:var(--ink)"/>
+    <text x="232" y="42" font-size="14" font-weight="700" class="mag">震央</text><text x="260" y="64" font-size="20" class="mag">★</text>
+    <path d="M280 150 V110" class="ln" marker-end="url(#arw)"/><text x="286" y="122" font-size="12">N</text>
+    <text x="92" y="186" font-size="12">斷層（地表破裂線）</text>
+  </svg><figcaption>依原題圖(十九)重繪（俯視圖）</figcaption></figure>
+  <div class="opts"><button class="opt" data-k="A"><span class="k">(A)</span>若斷層為正斷層選甲處，若斷層為逆斷層則選乙處</button><button class="opt" data-k="B"><span class="k">(B)</span>若斷層為逆斷層選甲處，若斷層為正斷層則選乙處</button><button class="opt" data-k="C"><span class="k">(C)</span>無論是正斷層或逆斷層，皆選擇與震央不同側的甲處</button><button class="opt" data-k="D"><span class="k">(D)</span>無論是正斷層或逆斷層，皆選擇與震央相同側的乙處</button></div>
+  <p class="verdict"></p>
+  <details><summary>看答案與詳解</summary><div class="sol">
+    <p><span class="ans">D</span>震源在斷層面上，震央在震源正上方。震央在斷層線東側 → 斷層面從地表往<b>東</b>斜斜地伸到地下。從乙（東側）垂直往下鑽，一定會碰到斜下來的斷層面；從甲（西側）往下鑽，斷層面是往反方向斜，永遠鑽不到。</p>
+    <figure class="qfig" style="margin:8px 0"><svg viewBox="0 0 320 150" role="img" aria-label="剖面解說：斷層面往震央側傾斜">
+      <path d="M10 30 H310" class="ln" style="stroke-width:2"/>
+      <path d="M120 30 L250 140" class="ln" style="stroke:var(--magma);stroke-width:2.6"/>
+      <text x="236" y="122" font-size="18" class="mag">★</text><text x="200" y="146" font-size="11" class="mag">震源</text>
+      <path d="M244 30 V110" class="dash"/><circle cx="244" cy="30" r="4" style="fill:var(--accent)"/><text x="230" y="22" font-size="12" class="acc">震央</text>
+      <path d="M150 30 V68" style="stroke:var(--accent);stroke-width:3"/><text x="140" y="22" font-size="13" font-weight="700">乙</text><circle cx="150" cy="56" r="4" style="fill:var(--good)"/>
+      <path d="M80 30 V140" style="stroke:var(--muted);stroke-width:3;stroke-dasharray:4 3"/><text x="70" y="22" font-size="13" font-weight="700">甲</text>
+      <text x="14" y="146" font-size="11" class="mut">甲往下鑽，永遠碰不到斷層面</text>
+    </svg></figure>
+    <p class="tip">正斷層、逆斷層差在上盤往哪動，但斷層面都是斜的。只要用「震央→震源→斷層面」連起來，就知道斷層面往哪邊傾斜。</p>
+  </div></details>
+</div>
+
+<div class="q" data-ans="C" id="q12">
+  <div class="src"><span class="tag">會考</span>113 年第 35 題｜6-2 規模與震度</div>
+  <p class="stem">圖(二十)為某小島發生一次規模為 M、震央震度為 5 弱的震度分布圖，甲、乙、丙為測站位置。表(十)為小方整理這些測站在不同次地震得到的資訊，其中只有一次是圖(二十)地震的資訊。根據上述資訊，M 的值或範圍應為下列何者？</p>
+  <figure class="qfig"><svg viewBox="0 0 400 200" role="img" aria-label="113會考第35題震度分布重繪：甲在4級區，乙在3級區，丙在2級區">
+    <path d="M18 60 C30 20 120 18 180 30 C240 16 300 24 300 70 C312 120 290 170 230 176 C170 186 90 186 40 168 C10 150 8 100 18 60Z" style="fill:var(--surface);stroke:var(--ink)"/>
+    <path d="M40 70 C60 40 140 38 190 46 C240 40 274 56 270 90 C272 130 250 158 200 160 C150 166 90 166 64 150 C38 136 30 100 40 70Z" style="fill:#dfe3e7;stroke:var(--ink)"/>
+    <path d="M78 80 C96 58 150 56 186 64 C220 64 240 80 236 104 C234 128 210 140 180 140 C140 144 100 140 86 124 C72 110 68 94 78 80Z" style="fill:#b3bbc3;stroke:var(--ink)"/>
+    <path d="M104 86 C120 70 156 70 176 80 C194 90 196 108 184 118 C168 130 130 130 112 120 C98 110 96 96 104 86Z" style="fill:#7e8892;stroke:var(--ink)"/>
+    <path d="M128 92 C138 84 158 86 164 96 C168 106 156 112 144 112 C132 112 122 102 128 92Z" style="fill:#47505a;stroke:var(--ink)"/>
+    <circle cx="146" cy="100" r="3" style="fill:#fff"/><text x="134" y="94" font-size="11" style="fill:#fff" font-weight="700">震央</text>
+    <circle cx="114" cy="96" r="3" style="fill:#1c2630"/><text x="106" y="90" font-size="13" font-weight="700" style="fill:#1c2630">甲</text>
+    <circle cx="214" cy="112" r="3" style="fill:#1c2630"/><text x="208" y="106" font-size="13" font-weight="700" style="fill:#1c2630">乙</text>
+    <circle cx="64" cy="140" r="3" style="fill:#1c2630"/><text x="56" y="134" font-size="13" font-weight="700" style="fill:#1c2630">丙</text>
+    <g font-size="11.5" transform="translate(318,24)">
+      <rect x="0" y="0" width="14" height="14" style="fill:#47505a;stroke:var(--ink)"/><text x="20" y="12">5弱</text>
+      <rect x="0" y="20" width="14" height="14" style="fill:#7e8892;stroke:var(--ink)"/><text x="20" y="32">4級</text>
+      <rect x="0" y="40" width="14" height="14" style="fill:#b3bbc3;stroke:var(--ink)"/><text x="20" y="52">3級</text>
+      <rect x="0" y="60" width="14" height="14" style="fill:#dfe3e7;stroke:var(--ink)"/><text x="20" y="72">2級</text>
+      <rect x="0" y="80" width="14" height="14" style="fill:var(--surface);stroke:var(--ink)"/><text x="20" y="92">1級</text>
+      <text x="0" y="114" class="mut">震度</text>
+    </g>
+  </svg><figcaption>依原題圖(二十)重繪（0 級的斜線外圈省略）</figcaption></figure>
+  <div class="tbl"><table>
+    <tr><th rowspan="2">地震</th><th colspan="3">表(十)　地震強度／地震規模</th></tr>
+    <tr><th>甲測站</th><th>乙測站</th><th>丙測站</th></tr>
+    <tr><td>一</td><td>5 弱／5.2</td><td>……</td><td>……</td></tr>
+    <tr><td>二</td><td>……</td><td>2 級／5.2</td><td>……</td></tr>
+    <tr><td>三</td><td>……</td><td>……</td><td>2 級／6.1</td></tr>
+  </table></div>
+  <div class="opts"><button class="opt" data-k="A"><span class="k">(A)</span>M＝5.2</button><button class="opt" data-k="B"><span class="k">(B)</span>5.2＜M＜6.1</button><button class="opt" data-k="C"><span class="k">(C)</span>M＝6.1</button><button class="opt" data-k="D"><span class="k">(D)</span>M＞6.1</button></div>
+  <p class="verdict"></p>
+  <details><summary>看答案與詳解</summary><div class="sol">
+    <p><span class="ans">C</span>從圖讀出這次地震：甲在 4 級區、乙在 3 級區、丙在 2 級區。逐列比對：</p>
+    <ul class="keys"><li>地震一：甲 5 弱 ✗（圖中甲是 4 級）</li><li>地震二：乙 2 級 ✗（圖中乙是 3 級）</li><li>地震三：丙 2 級 ✓ → 就是這次地震，規模 6.1</li></ul>
+    <p class="tip">技巧：用「震度」當指紋比對是哪一次地震，再讀「規模」。一次地震只有一個規模，所以答案是一個值，不會是範圍。</p>
+  </div></details>
+</div>
+
+<div class="q" data-ans="A" id="q13">
+  <div class="src"><span class="tag">會考</span>112 年第 49 題｜6-2 地震強度</div>
+  <p class="stem">（閱讀題組）土壤液化是地震時可能伴隨出現的災害……圖(三十一)為某種分析土壤液化潛勢的方式，透過地層組成、地下水位高度的資料，加上模擬地震參數得到當地可能的搖晃程度後，評估出土壤液化潛勢。<br>根據本文，圖(三十一)中模擬地震參數所得到的結果，與下列何種資料所呈現的特性最直接相關？</p>
+  <div class="opts"><button class="opt" data-k="A"><span class="k">(A)</span>地震強度</button><button class="opt" data-k="B"><span class="k">(B)</span>地震規模</button><button class="opt" data-k="C"><span class="k">(C)</span>地震的位置</button><button class="opt" data-k="D"><span class="k">(D)</span>斷層的類型</button></div>
+  <p class="verdict"></p>
+  <details><summary>看答案與詳解</summary><div class="sol">
+    <p><span class="ans">A</span>模擬參數得到的是「<b>當地可能的搖晃程度</b>」，描述某地搖晃程度的就是地震強度（震度）。規模是整個地震釋放的能量，不是某地的搖晃。</p>
+    <p class="tip">長篇題組先圈出關鍵句，題目幾乎都在考你能不能把「搖晃程度」對應到「震度」。</p>
+  </div></details>
+</div>
+</section>
+
+<!-- ===================== 6-3 ===================== -->
+<section class="ch" id="s63">
+<h2><span class="no">6-3</span>岩層裡的祕密：地層先後與化石</h2>
+<figure>
+<svg viewBox="0 0 700 270" role="img" aria-label="地層判讀：疊置定律與截切定律">
+  <g transform="translate(10,20)">
+    <rect x="0" y="0" width="330" height="44" fill="url(#pSand)" class="thin"/>
+    <rect x="0" y="44" width="330" height="44" fill="url(#pShale)" class="thin"/>
+    <rect x="0" y="88" width="330" height="44" fill="url(#pDash)" class="thin"/>
+    <rect x="0" y="132" width="330" height="48" fill="url(#pBrick)" class="thin"/>
+    <path d="M200 180 C196 150 214 130 206 100 C200 80 214 64 210 44 L232 44 C236 66 222 82 228 102 C234 130 220 152 226 180 Z" style="fill:var(--dike);stroke:var(--ink)"/>
+    <rect x="0" y="0" width="330" height="180" class="ln"/>
+    <g font-size="13" font-weight="700">
+      <text x="340" y="28">④ 砂岩（最上、最新）</text><text x="340" y="70">③ 頁岩</text><text x="340" y="114">② 粉砂岩</text><text x="340" y="160">① 石灰岩（最下、最老）</text>
+    </g>
+    <text x="236" y="196" font-size="13" class="mag" font-weight="700">岩脈：切穿①②③，沒切到④</text>
+    <text x="0" y="222" font-size="14" font-weight="700">形成先後：① → ② → ③ → 岩脈 → ④</text>
+  </g>
+  <g transform="translate(520,30)" font-size="13">
+    <text x="0" y="0" font-size="15" font-weight="700" class="acc">三條判讀規則</text>
+    <text x="0" y="26" font-weight="700">疊置定律</text><text x="0" y="44">未倒轉時，下老上新</text>
+    <text x="0" y="74" font-weight="700">截切定律</text><text x="0" y="92">切穿別人的較年輕</text>
+    <text x="0" y="122" font-weight="700">原始水平</text><text x="0" y="140">沉積時接近水平；</text><text x="0" y="158">傾斜、彎曲是後來變動</text>
+  </g>
+</svg>
+<figcaption>圖 9　地層判讀：先排上下（疊置），再插入切穿者（截切）。</figcaption>
+</figure>
+
+<div class="tbl"><table>
+<tr><th>化石</th><th>告訴我們什麼</th><th>例子</th></tr>
+<tr><td><b>標準化石</b></td><td>地層的<b>年代</b>（生存時間短、分布廣）</td><td>三葉蟲 → 古生代；恐龍、菊石 → 中生代</td></tr>
+<tr><td><b>指相化石</b></td><td>當時的<b>環境</b>（生存環境很特定）</td><td>珊瑚 → 溫暖、清澈的淺海</td></tr>
+</table></div>
+<ul class="keys">
+  <li>化石大多保存在<b>沉積岩</b>中；高山上找到海洋生物化石 → 該地曾是海底，後來被抬升。</li>
+  <li>有年代數字的題目：比某層「上面」就比它年輕，比某層「下面」就比它老；被岩脈切穿 → 比岩脈老。</li>
+</ul>
+<div class="trap"><b>易錯</b>：岩脈「沒切到」上面那層，只能說上面那層<b>可能</b>比岩脈新，不能反推岩脈比上層老多少（111 會考第 40 題的 (C) 就是陷阱）。</div>
+
+<div class="q" data-ans="C" id="q14">
+  <div class="src"><span class="tag">會考</span>114 年第 16 題｜6-3 地層與年代</div>
+  <p class="stem">圖(八)是某地的地層剖面示意圖。已知該地由火山灰堆積形成的岩層約在 8 百萬年前形成，岩脈約在 6 百萬年前形成，且該地的地層並未經過上下翻轉。根據圖中資訊，下列關於各地層形成時間之推論，何者<b>最不合理</b>？</p>
+  <figure class="qfig"><svg viewBox="0 0 360 210" role="img" aria-label="114會考第16題地層剖面重繪：由下而上為石灰岩、火山灰形成的岩層、頁岩、砂岩，岩脈從底部穿過頁岩">
+    <defs><clipPath id="dome"><path d="M30 176 L30 70 Q30 26 120 24 Q210 26 210 70 L210 176 Z"/></clipPath></defs>
+    <g clip-path="url(#dome)">
+      <rect x="20" y="20" width="200" height="40" fill="url(#pSand)"/>
+      <rect x="20" y="60" width="200" height="52" fill="url(#pShale)"/>
+      <path d="M20 112 L220 106 L220 140 L20 146Z" style="fill:var(--gray)"/>
+      <path d="M20 146 L220 140 L220 180 L20 180Z" fill="url(#pBrick)"/>
+      <path d="M20 60 H220" class="thin"/><path d="M20 112 L220 106 M20 146 L220 140" class="thin"/>
+      <path d="M84 180 C80 150 96 130 92 104 C88 84 100 70 98 50 L110 46 C112 70 104 86 108 106 C112 132 98 152 100 180Z" style="fill:var(--dike);stroke:var(--ink)"/>
+    </g>
+    <path d="M30 176 L30 70 Q30 26 120 24 Q210 26 210 70 L210 176 Z" class="ln"/>
+    <g font-size="12.5"><text x="104" y="14">砂岩</text><path d="M118 18 L118 34" class="thin"/>
+    <text x="226" y="70">頁岩</text><path d="M222 66 L200 76" class="thin"/>
+    <text x="226" y="120">火山灰形成</text><text x="226" y="136">的岩層（8 百萬年前）</text><path d="M222 124 L200 124" class="thin"/>
+    <text x="226" y="172">石灰岩</text><path d="M222 168 L200 162" class="thin"/>
+    <text x="40" y="200">岩脈（6 百萬年前）</text><path d="M70 188 L92 172" class="thin"/></g>
+  </svg><figcaption>依原題圖(八)重繪</figcaption></figure>
+  <div class="opts"><button class="opt" data-k="A"><span class="k">(A)</span>砂岩形成的時間，比頁岩形成的時間晚</button><button class="opt" data-k="B"><span class="k">(B)</span>岩脈形成的時間，比石灰岩形成的時間晚</button><button class="opt" data-k="C"><span class="k">(C)</span>石灰岩形成的時間，可能在 7 百萬年前</button><button class="opt" data-k="D"><span class="k">(D)</span>頁岩形成的時間，可能介於 6～8 百萬年前之間</button></div>
+  <p class="verdict"></p>
+  <details><summary>看答案與詳解</summary><div class="sol">
+    <p><span class="ans">C</span>石灰岩在火山灰層<b>下方</b>，依疊置定律比 8 百萬年還老，不可能是 7 百萬年前形成。</p>
+    <p>(A) 砂岩在頁岩上方，較晚 ✓；(B) 岩脈切穿石灰岩，較晚 ✓；(D) 頁岩在火山灰層上方（比 8 百萬年新），又被 6 百萬年前的岩脈切穿（比 6 百萬年老），所以介於 6～8 百萬年 ✓。</p>
+    <p class="tip">技巧：在圖上直接標「比 8 老」「比 8 新」「比 6 老」，每個選項就變成比大小。注意題目問的是「最不合理」。</p>
+  </div></details>
+</div>
+
+<div class="q" data-ans="D" id="q15">
+  <div class="src"><span class="tag">會考</span>111 年第 40 題｜6-3 地層與岩脈</div>
+  <p class="stem">圖(二十一)為某地的地質剖面圖，已知此地地層未倒轉，且乙岩層的沉積年代為距今 15,000 年～10,000 年前之間，下列有關其他各岩層的沉積年代或形成年代，何者最合理？</p>
+  <figure class="qfig"><svg viewBox="0 0 360 190" role="img" aria-label="111會考第40題剖面重繪：甲在上、乙在中、丙在下，火成岩脈由下方侵入丙並伸入乙，未到達甲">
+    <rect x="40" y="20" width="260" height="50" fill="url(#pSand)"/>
+    <rect x="40" y="70" width="260" height="50" fill="url(#pDash)"/>
+    <rect x="40" y="120" width="260" height="50" fill="url(#pPebble)"/>
+    <path d="M40 170 C70 150 110 150 140 136 C120 118 102 104 100 92 C116 100 136 114 150 124 C152 108 154 90 160 78 C168 92 166 112 168 128 C196 140 240 154 300 170 Z" style="fill:var(--dike);stroke:var(--ink)"/>
+    <rect x="40" y="20" width="260" height="150" class="ln"/><path d="M40 70 H300 M40 120 H300" class="thin"/>
+    <g font-size="14" font-weight="700"><text x="18" y="50">甲</text><text x="18" y="100">乙</text><text x="18" y="150">丙</text></g>
+    <text x="180" y="164" font-size="12" style="fill:#fff" font-weight="700">火成岩脈</text>
+    <text x="40" y="186" font-size="11.5" class="mut">乙：距今 15,000～10,000 年前沉積</text>
+  </svg><figcaption>依原題圖(二十一)重繪</figcaption></figure>
+  <div class="opts"><button class="opt" data-k="A"><span class="k">(A)</span>甲岩層的沉積年代距今至少 15,000 年</button><button class="opt" data-k="B"><span class="k">(B)</span>丙岩層的沉積年代距今不到 10,000 年</button><button class="opt" data-k="C"><span class="k">(C)</span>火成岩脈的形成時間距今至少 10,000 年</button><button class="opt" data-k="D"><span class="k">(D)</span>火成岩脈的形成時間距今不到 15,000 年</button></div>
+  <p class="verdict"></p>
+  <details><summary>看答案與詳解</summary><div class="sol">
+    <p><span class="ans">D</span>岩脈切入乙層 → 比乙層（開始沉積於 15,000 年前）年輕 → 距今不到 15,000 年。</p>
+    <p>(A) 甲在乙上方，比 10,000 年還新，不會「至少 15,000 年」；(B) 丙在乙下方，比 15,000 年還老；(C) 岩脈沒切到甲，但這不代表它一定比 10,000 年老，它也可能在甲沉積之後才侵入、只是沒衝到甲層，所以「至少 10,000 年」不能確定。</p>
+    <p class="tip">「最合理」題：選「一定成立」的那個。能確定的只有「切穿者比被切者新」。</p>
+  </div></details>
+</div>
+</section>
+
+<!-- ===================== 速記 ===================== -->
+<section class="ch" id="cheat">
+<h2>考前速記 12 條</h2>
+<ol class="cheat">
+  <li>淡水只占約 3%，其中最多的是<b>冰川</b>；人類方便用的不到 1%。</li>
+  <li>地下水面＝飽水層的<b>頂面</b>；超抽 → 地層下陷、海水入侵。</li>
+  <li>風化在原地；侵蝕帶走；搬運越遠顆粒越<b>小、圓</b>；流速變慢就沉積。</li>
+  <li>上游 V 形谷、中游曲流、下游三角洲；山腳沖積扇。</li>
+  <li>層理、化石 → <b>沉積岩</b>；岩漿冷凝 → 火成岩；高溫高壓 → 變質岩。</li>
+  <li>碎屑 → 沉積岩靠<b>壓密、膠結</b>。方解石遇稀鹽酸冒泡。</li>
+  <li>岩石圈＝地殼＋地函頂部；軟流圈可流動；分層證據是<b>地震波</b>。</li>
+  <li>張裂（中洋脊，越遠越老）、聚合（海溝、造山、臺灣）、錯動（轉形斷層）。</li>
+  <li>張力 → 正斷層（上盤下移）；擠壓 → 逆斷層（上盤上移）、褶皺。</li>
+  <li>震央在震源正上方；斷層面往震央那側傾斜。</li>
+  <li>規模＝能量，一次地震一個；震度＝各地搖晃，0～7 級共 10 級。</li>
+  <li>地層：下老上新；切穿者較新；題目問「最不合理／最合理」要看清楚。</li>
+</ol>
+</section>
+
+<footer>
+  <p>真題來源：國中教育會考 111～114 年自然科試題本與參考答案（國立臺灣師範大學心理與教育測驗研究發展中心，<a href="https://cap.rcpet.edu.tw/examination.html">歷屆試題</a>）；國中基測 94 年第一次、97 年第一次、97 年第二次自然科試題與答案。題目文字照原題，圖形依原題重繪，供教學練習使用。</p>
+  <p>範圍依據：高師大附中 115-1 國中第 2 次段考範圍公告（國三地科 CH5～6）與 115-1 教科書版本表（九年級自然：翰林）。</p>
+  <p>重點圖 PNG（高解析度，可直接下載）：<a href="png/01_水的分布.png">水的分布</a>、<a href="png/02_地下水剖面.png">地下水剖面</a>、<a href="png/03_外營力與河流.png">外營力與河流</a>、<a href="png/04_岩石循環.png">岩石循環</a>、<a href="png/05_地球內部構造.png">地球內部構造</a>、<a href="png/06_板塊交界.png">板塊交界</a>、<a href="png/07_褶皺與斷層.png">褶皺與斷層</a>、<a href="png/08_震源震央_規模震度.png">震源震央_規模震度</a>、<a href="png/09_地層判讀.png">地層判讀</a>。</p>
+  <p>Claude 版｜屬於 <a href="../">claude-sims 互動教材總庫</a>。另見 <a href="../kh-exam-index/">高雄六校國三上第二次段考考古題索引</a>。</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var total = document.querySelectorAll('.q').length, done = 0, right = 0;
+  var score = document.getElementById('score');
+  function upd(){ score.innerHTML = '真題 <b>' + done + '</b> / ' + total + ' 已作答・答對 <b>' + right + '</b>'; }
+  document.querySelectorAll('.q').forEach(function(q){
+    var ans = q.getAttribute('data-ans'), answered = false;
+    var v = q.querySelector('.verdict'), det = q.querySelector('details');
+    q.querySelectorAll('.opt').forEach(function(b){
+      b.addEventListener('click', function(){
+        var k = b.getAttribute('data-k');
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('wrong'); });
+        if(k === ans){
+          b.classList.add('right'); v.textContent = '答對了！看看詳解確認觀念。'; v.className = 'verdict ok';
+          if(!answered){ right++; }
+          det.open = true;
+        } else {
+          b.classList.add('wrong'); v.textContent = '再想想，可以先看題幹的關鍵字。'; v.className = 'verdict no';
+        }
+        if(!answered){ answered = true; done++; }
+        upd();
+      });
+    });
+  });
+  upd();
+})();
+</script>
+</body>
+</html>
