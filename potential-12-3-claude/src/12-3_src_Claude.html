@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12-3 電位能與電位：例題詳解（Claude 版）</title>
+<meta name="description" content="高二物理 12-3 電位能、電位與電位差：8 個例題與 9 個類題的詳解與互動模擬（Claude 版）。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+<style>/*KATEX_CSS*/</style>
+<style>
+/* VOICE: 冷靜、清楚的物理講義口吻，給高二科學班自學與課堂講解
+   IDEA: 一張張「解題圖版」：題圖在旁，詳解像摺頁一樣在題目下方展開
+   PICTURE: 開頭是 ±Q 的電位地形圖，學生可拖曳試驗電荷讀電位
+   COLOUR and TYPE: 白底／夜色；正電荷洋紅、負電荷普魯士藍、位能紫、動能赭；Literata＋思源宋體標題，思源黑體內文
+   LAYOUT: 標題列＋地形圖；題號索引列；每題為一塊圖版，文字與題圖並排，窄螢幕堆疊 */
+:root{--bg:#ffffff;--paper:#f4f5f8;--ink:#10131a;--mute:#5a6070;--line:#d7dae1;--grid:#e9ebf0;--pos:#c1121f;--neg:#0b4f8a;--u:#6a3d9a;--k:#a35d00;--hl:#fff3c4;--ok:#1c7c4a;color-scheme:light}
+:root[data-theme=dark]{--bg:#0f1217;--paper:#171b22;--ink:#e7e9ef;--mute:#9ca4b3;--line:#2c323d;--grid:#1e232c;--pos:#ff6b75;--neg:#6cb3ff;--u:#c6a8ff;--k:#f1b54e;--hl:#3b3418;--ok:#5fd394;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1217;--paper:#171b22;--ink:#e7e9ef;--mute:#9ca4b3;--line:#2c323d;--grid:#1e232c;--pos:#ff6b75;--neg:#6cb3ff;--u:#c6a8ff;--k:#f1b54e;--hl:#3b3418;--ok:#5fd394;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{font-family:"Literata","Noto Serif TC",serif;font-weight:600;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(22px,2.6vw,28px)}
+h3{font-size:18px;margin:22px 0 6px}
+p{margin:.5em 0}
+.top{padding:clamp(24px,4vw,48px) 0 20px;border-bottom:1px solid var(--line)}
+.crumbs{font-size:14px;color:var(--mute);margin:0 0 10px}.crumbs a{color:inherit}.badge{display:inline-block;font-size:13px;font-weight:700;border:1.5px solid var(--ink);border-radius:999px;padding:1px 10px;margin-right:8px;color:var(--ink)}
+.top .lead{color:var(--mute);margin:10px 0 18px;max-width:46em}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.hero .fig{min-height:360px;border-radius:14px;background:var(--paper);overflow:hidden;touch-action:none}
+.keys{background:var(--paper);border-radius:14px;padding:16px 20px;font-size:16px}
+.keys h3{margin:0 0 8px}
+.keys ul{margin:0;padding-left:1.1em}
+.keys li{margin:6px 0}
+.cap{font-size:14px;color:var(--mute);margin-top:6px}
+.idx{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.idx .wrap{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.idx a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+.idx a:hover,.idx a:focus-visible{border-color:var(--ink)}
+.idx .sp{flex:1 0 8px}
+@media(min-width:900px){.idx{position:sticky;top:0}}
+.ex{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.ex.sub{padding:22px 0 8px;border-bottom:0;margin-left:clamp(0px,3vw,28px)}
+.ex.sub+.ex.sub{border-top:1px dashed var(--line)}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--bg);background:var(--ink);border-radius:6px;padding:2px 10px;margin-right:10px;vertical-align:middle}
+.sub .tag{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.ex-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 0;margin-bottom:12px}
+.src{font-size:14px;color:var(--mute);margin-left:auto}
+.q{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start}
+.q.nofig{grid-template-columns:minmax(0,1fr)}
+.qfig{margin:0;background:var(--paper);border-radius:12px;padding:12px}
+.qfig svg{display:block;width:100%;height:auto}
+.opts{display:flex;flex-wrap:wrap;gap:4px 22px;margin:.4em 0;padding:0;list-style:none}
+.opts.col{flex-direction:column}
+.part{margin:.6em 0}
+button,.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--k);outline-offset:2px}
+button.reveal{margin-top:14px;font-weight:700}
+button.reveal[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+button.sm{min-height:38px;padding:4px 14px;font-size:15px}
+button.on{background:var(--ink);color:var(--bg)}
+.sol{margin-top:14px;background:var(--paper);border-radius:14px;padding:6px clamp(14px,2.4vw,26px) 18px}
+.ans{font-weight:700;font-size:18px;margin:14px 0 4px;padding:10px 14px;border-radius:10px;background:var(--hl)}
+.sol h3{font-size:17px;color:var(--ink)}
+.sol h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pos);margin-right:8px;vertical-align:middle}
+.note{color:var(--mute);font-size:15.5px}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--pos);font-weight:700}
+.chk{list-style:none;padding:0;margin:.3em 0}
+.chk li{margin:.55em 0;padding-left:2.4em;text-indent:-2.4em}
+.katex{font-size:1.08em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.6em 0}
+.sim{margin:16px 0 4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.sim .fig{position:relative;height:340px}
+.fig{position:relative}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}
+.ctl label{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.ctl input[type=range]{width:min(220px,46vw);accent-color:var(--ink);height:28px}
+.out{font-size:15px;margin-top:8px;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.6}
+.out b{font-weight:700}
+.out i,.cap i{font-family:"Literata",serif}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:6px}
+.leg span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;background:currentColor;margin-right:6px;vertical-align:middle}
+.svgd{max-width:520px;margin:10px auto}
+.svgd svg{width:100%;height:auto;display:block}
+svg .ln{stroke:var(--ink);fill:none;stroke-width:1.6}
+svg .th{stroke:var(--ink);fill:none;stroke-width:1}
+svg .dsh{stroke:var(--mute);fill:none;stroke-width:1.2;stroke-dasharray:5 4}
+svg .fi{fill:var(--ink)}
+svg .mu{fill:var(--mute)}
+svg .pf{fill:var(--pos)}svg .nf{fill:var(--neg)}
+svg .ps{stroke:var(--pos);fill:none;stroke-width:2}svg .ns{stroke:var(--neg);fill:none;stroke-width:2}
+svg .kf{fill:var(--k)}svg .ks{stroke:var(--k);fill:none;stroke-width:2.2}
+svg .uf{fill:var(--u)}svg .us{stroke:var(--u);fill:none;stroke-width:2.2}
+svg .pap{fill:var(--paper)}svg .bgf{fill:var(--bg)}
+svg .met{fill:var(--line)}
+svg text{fill:var(--ink);font-size:14px;font-family:"Noto Sans TC",sans-serif}
+svg text.v{font-family:"Literata",serif;font-style:italic}
+svg text.s{font-size:12px}
+svg text.w{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:central;font-size:13px}
+.foot{padding:28px 0 48px;color:var(--mute);font-size:14px}
+.err{position:absolute;inset:auto 0 0 0;color:var(--pos);font-size:14px;padding:6px}
+@media(max-width:760px){.hero,.q{grid-template-columns:minmax(0,1fr)}.hero .fig{min-height:300px}.sim .fig{height:300px}.src{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{.idx,button,.sim{display:none!important}.sol[hidden]{display:block!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <p class="crumbs"><span class="badge">Claude 版</span><a href="https://addielu-phy.github.io/claude-sims/">claude-sims</a> › 第 12 章 靜電學 › §12-3</p>
+  <h1>12-3 電位能、電位與電位差</h1>
+  <p class="lead">第 12 章 靜電學的 8 個例題與 9 個類題。先自己算，再按「顯示詳解」：詳解附示意圖、力圖與可以操作的模擬。</p>
+  <div class="hero">
+   <div class="fig" id="heroFig"><canvas aria-label="正負電荷的電位地形圖，可拖曳試驗電荷"></canvas></div>
+   <div class="keys">
+    <h3>本節公式速查</h3>
+    <ul>
+     <li>兩點電荷電位能 \(U=\dfrac{kQq}{r}\)（取 \(U_\infty=0\)）</li>
+     <li>電位 \(V=\dfrac{U}{q}\)；點電荷 \(V=\dfrac{kQ}{r}\)；多電荷 \(V=\sum\dfrac{kQ_i}{r_i}\)（純量相加）</li>
+     <li>外力緩慢移動電荷：\(W_{\text{外}}=\Delta U=q\,\Delta V\)；電力作功 \(W_{\text{電}}=-\Delta U\)</li>
+     <li>均勻電場 \(\Delta V=Ed\)；電荷順著電力線走，電位下降</li>
+     <li>導體球（殼）：\(r\ge R\)，\(V=\dfrac{kQ}{r}\)；\(r\le R\)，\(V=\dfrac{kQ}{R}\)，\(E=0\)</li>
+    </ul>
+    <p class="cap">左圖：紅色為正電位、藍色為負電位，細線是等位線，灰線是電力線。拖曳白點 <i>q</i> 讀出該處電位。</p>
+    <p class="out" id="heroOut"></p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="idx" aria-label="例題索引">
+ <div class="wrap">
+  <a href="#ex1">例題 1</a><a href="#ex2">例題 2</a><a href="#ex3">例題 3</a><a href="#ex4">例題 4</a><a href="#ex5">例題 5</a><a href="#ex6">例題 6</a><a href="#ex7">例題 7</a><a href="#ex8">例題 8</a>
+  <span class="sp"></span>
+  <button class="sm" id="openAll">全部展開</button><button class="sm" id="closeAll">全部收合</button>
+ </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ===================== 例題 1 ===================== -->
+<section class="ex" id="ex1">
+ <div class="ex-h"><span class="tag">例題 1</span><h2>移動電荷，外力作功多少</h2></div>
+ <div class="q">
+  <div>
+   <p>如圖所示之固定電荷 \(Q\)，其電量為 \(-2\times10^{-6}\) 庫侖，今欲將電量為 \(4.0\times10^{-3}\) 庫侖之電荷 \(q\)，在電場中移動：</p>
+   <p class="part">(1) 將電荷 \(q\) 由 A 點推至 C 點需作功若干焦耳？</p>
+   <ul class="opts"><li>(A) 9.6</li><li>(B) −9.6</li><li>(C) 4.8</li><li>(D) −4.8</li><li>(E) 0</li></ul>
+   <p class="part">(2) 由 A 點經 C 點達 B 點作功若干焦耳？</p>
+   <ul class="opts"><li>(A) 9.6</li><li>(B) −9.6</li><li>(C) 4.8</li><li>(D) −4.8</li><li>(E) 0</li></ul>
+  </div>
+  <figure class="qfig"><svg viewBox="0 0 320 170" role="img" aria-label="Q 與 A、B 相距 5 m，與 C 相距 15 m">
+   <line class="ln" x1="34" y1="85" x2="300" y2="85"/>
+   <polyline class="ln" points="34,85 79,40 226,85 79,130 34,85"/>
+   <circle class="nf" cx="34" cy="85" r="7"/>
+   <text x="12" y="90" class="v">Q</text>
+   <text x="74" y="32">A</text><text x="74" y="150">B</text><text x="222" y="74">C</text>
+   <text x="38" y="58" class="s">5 m</text><text x="38" y="121" class="s">5 m</text><text x="120" y="80" class="s">15 m</text>
+  </svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol1">顯示詳解</button>
+ <div class="sol" id="sol1" hidden>
+  <p class="ans">答案：(1) (A)　(2) (E)</p>
+  <h3>觀念</h3>
+  <p>靜電力是保守力。外力「緩慢、等速」地移動電荷時，動能不變，外力作的功全部變成電位能的增加：</p>
+  \[W_{\text{外}}=\Delta U=q\,(V_{\text{末}}-V_{\text{初}})\]
+  <p>功只由起點與終點的電位決定，和走哪一條路徑無關。</p>
+  <h3>(1) A → C</h3>
+  <p>點電荷的電位 \(V=\dfrac{kQ}{r}\)：</p>
+  \[V_A=\frac{(9.0\times10^{9})(-2\times10^{-6})}{5}=-3.6\times10^{3}\ \mathrm{V},\qquad V_C=\frac{(9.0\times10^{9})(-2\times10^{-6})}{15}=-1.2\times10^{3}\ \mathrm{V}\]
+  \[W_{A\to C}=q\,(V_C-V_A)=(4.0\times10^{-3})\big[(-1.2\times10^{3})-(-3.6\times10^{3})\big]=9.6\ \mathrm{J}\]
+  <p>物理意義：\(Q\) 為負、\(q\) 為正，彼此吸引。把 \(q\) 從 5 m 拉到 15 m，外力要對抗吸引力，所以作正功。</p>
+  <h3>(2) A → C → B</h3>
+  <p>A、B 與 \(Q\) 的距離都是 5 m，在同一條等位線上，\(V_B=V_A\)：</p>
+  \[W_{A\to C\to B}=q\,(V_B-V_A)=0\]
+  <p>分段看：\(W_{A\to C}=+9.6\ \mathrm{J}\)，\(W_{C\to B}=-9.6\ \mathrm{J}\)，合計為零。</p>
+  <div class="sim" data-sim="ex1">
+   <div class="fig" style="height:380px"><canvas></canvas></div>
+   <div class="ctl"><button class="sm" data-p="AC">A → C</button><button class="sm" data-p="ACB">A → C → B</button><button class="sm" data-p="AB">A 沿等位線 → B</button></div>
+   <div class="leg"><span style="color:var(--pos)">庫侖力 <i>F</i><sub>e</sub>（指向 Q）</span><span style="color:var(--ink)">外力 <i>F</i><sub>外</sub>（等大反向）</span><span style="color:var(--mute)">虛線：等位線</span></div>
+   <div class="out"></div>
+  </div>
+  <p class="note">模擬中 \(q\) 等速移動，外力時時與庫侖力等大反向。下方曲線是外力累計作的功：走哪條路，最後只看終點的電位。</p>
+ </div>
+
+ <section class="ex sub" id="ex1s">
+  <div class="ex-h"><span class="tag">例題 1・類題</span><span class="src">112 分科</span></div>
+  <div class="q nofig"><div>
+   <p>空間中有相距 \(2d\) 的兩靜止點電荷，已知將此兩點電荷緩慢移近至相距 \(d\) 靜止，需作功 \(W\)。若再將兩點電荷緩慢移近至相距 \(\dfrac{d}{5}\) 靜止，則需再作多少功？</p>
+   <ul class="opts"><li>(A) \(10W\)</li><li>(B) \(8W\)</li><li>(C) \(5W\)</li><li>(D) \(4W\)</li><li>(E) \(W\)</li></ul>
+  </div></div>
+  <button class="reveal" aria-expanded="false" aria-controls="sol1s">顯示詳解</button>
+  <div class="sol" id="sol1s" hidden>
+   <p class="ans">答案：(B)</p>
+   <h3>觀念</h3>
+   <p>緩慢移動，外力作功等於系統電位能的增加；兩點電荷系統 \(U(r)=\dfrac{kq_1q_2}{r}\)，與 \(\dfrac1r\) 成正比。</p>
+   \[W=U(d)-U(2d)=kq_1q_2\left(\frac1d-\frac1{2d}\right)=\frac{kq_1q_2}{2d}\]
+   \[W'=U\!\left(\tfrac d5\right)-U(d)=kq_1q_2\left(\frac5d-\frac1d\right)=\frac{4kq_1q_2}{d}=8W\]
+   <p>重點是比較 \(\dfrac1r\) 的變化量：\(\dfrac1d-\dfrac1{2d}=\dfrac1{2d}\)，\(\dfrac5d-\dfrac1d=\dfrac4d\)，正好 8 倍。若兩電荷為異性，\(W\) 為負值，但比值仍是 8。</p>
+   <div class="sim" data-sim="ex1s">
+    <div class="fig" style="height:320px"><canvas></canvas></div>
+    <div class="ctl"><label><span>兩電荷距離 <i>r</i></span><input type="range" min="0.2" max="2" step="0.01" value="1"></label></div>
+    <div class="out"></div>
+   </div>
+  </div>
+ </section>
+</section>
+
+<!-- ===================== 例題 2 ===================== -->
+<section class="ex" id="ex2">
+ <div class="ex-h"><span class="tag">例題 2</span><h2>同性電荷互斥，位能化為動能</h2></div>
+ <div class="q">
+  <div>
+   <p>一點電荷 \(+Q\)，質量為 \(m\)，與一固定點電荷 \(+Q\) 相距 \(r\)，則此點電荷由靜止行至相距 \(8r\) 時，此點電荷之速率為</p>
+   <ul class="opts"><li>(A) \(Q\sqrt{\dfrac{k}{mr}}\)</li><li>(B) \(\dfrac{Q}{2}\sqrt{\dfrac{k}{mr}}\)</li><li>(C) \(\dfrac{Q}{2}\sqrt{\dfrac{7k}{mr}}\)</li><li>(D) \(\dfrac{Q}{7}\sqrt{\dfrac{k}{mr}}\)</li><li>(E) \(Q\sqrt{\dfrac{7k}{mr}}\)</li></ul>
+  </div>
+  <figure class="qfig"><svg viewBox="0 0 320 110" role="img" aria-label="固定的 +Q 與可動的 +Q 相距 r，移到 8r">
+   <line class="th" x1="30" y1="80" x2="300" y2="80"/>
+   <path class="th" d="M18,92 l8,-8 M24,92 l8,-8 M30,92 l8,-8 M36,92 l8,-8"/>
+   <circle class="pf" cx="34" cy="62" r="11"/><text class="w" x="34" y="62">+</text>
+   <text x="6" y="108" class="s">固定</text>
+   <circle class="pf" cx="72" cy="62" r="11" opacity=".45"/><text class="w" x="72" y="62">+</text>
+   <circle class="pf" cx="282" cy="62" r="11"/><text class="w" x="282" y="62">+</text>
+   <text x="44" y="34" class="v">r</text><text x="160" y="34" class="v">8r</text>
+   <path class="dsh" d="M34,42 V48 M72,42 V48 M282,42 V48"/>
+   <line class="th" x1="34" y1="45" x2="72" y2="45"/><line class="th" x1="34" y1="22" x2="282" y2="22"/>
+   <path class="dsh" d="M34,18 V26 M282,18 V26"/>
+   <text x="58" y="94" class="s">由靜止釋放</text><text x="230" y="104" class="s">速率 v = ?</text>
+  </svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol2">顯示詳解</button>
+ <div class="sol" id="sol2" hidden>
+  <p class="ans">答案：(C)</p>
+  <h3>觀念</h3>
+  <p>只有庫侖力（保守力）作功，力學能守恆。排斥力使兩電荷遠離，減少的電位能變成動能。</p>
+  <p>注意：庫侖力 \(F=\dfrac{kQ^2}{x^2}\) 隨距離變小，加速度不固定，不能用等加速度公式，要用能量。</p>
+  <h3>計算</h3>
+  \[\frac{kQ^2}{r}+0=\frac{kQ^2}{8r}+\frac12mv^2\]
+  \[\frac12mv^2=\frac{7kQ^2}{8r}\quad\Rightarrow\quad v=\sqrt{\frac{7kQ^2}{4mr}}=\frac{Q}{2}\sqrt{\frac{7k}{mr}}\]
+  <p class="note">補充：若跑到無窮遠，\(v_\infty=Q\sqrt{\dfrac{2k}{mr}}\)；到 \(8r\) 時速率已是 \(v_\infty\) 的 \(\sqrt{7/8}\approx94\%\)。</p>
+  <div class="sim" data-sim="ex2">
+   <div class="fig" style="height:360px"><canvas></canvas></div>
+   <div class="ctl"><button class="sm" data-a="go">釋放</button><button class="sm" data-a="reset">重設</button></div>
+   <div class="leg"><span style="color:var(--u)">電位能 <i>U</i></span><span style="color:var(--k)">動能 <i>K</i></span><span style="color:var(--ink)">力學能 <i>E</i></span><span style="color:var(--pos)">庫侖力</span></div>
+   <div class="out"></div>
+  </div>
+ </div>
+
+ <section class="ex sub" id="ex2s">
+  <div class="ex-h"><span class="tag">例題 2・類題</span></div>
+  <div class="q">
+   <div>
+    <p>總電量 \(Q\) 均勻分佈於一半徑為 \(R\) 的固定圓環上，今將一帶有 \(q\) 電量的質點 A，以 \(V\) 的速率由環心 O 點垂直環面向 E 射出，\(Q\) 與 \(q\) 電性相反，質點 A 沿 OE 軸運動時，最遠可達 P 點，\(\overline{OP}=\sqrt3R\)，則：</p>
+    <p class="part">(a) 質點 A 從 O 向 E 射出時，速率要若干才可以達到無窮遠處？</p>
+    <p class="part">(b) 今將質點 A 改為一質量相同，但電量為 \(-q\) 的另一質點 B，當 B 從 O 處由靜止狀態逐漸加速向 E 運動時，達到 P 點時的速率為若干？</p>
+   </div>
+   <figure class="qfig"><svg viewBox="0 0 320 150" role="img" aria-label="帶電圓環，質點由環心 O 沿軸射出到 P">
+    <line class="th" x1="10" y1="75" x2="310" y2="75"/>
+    <ellipse class="ln" cx="60" cy="75" rx="16" ry="55"/>
+    <line class="th" x1="60" y1="75" x2="60" y2="128"/><text x="47" y="116" class="v s">R</text>
+    <circle class="fi" cx="60" cy="75" r="3"/><text x="64" y="96">O</text>
+    <line class="ks" x1="84" y1="62" x2="122" y2="62"/><path class="kf" d="M126,62 l-9,-4 v8z"/><text x="98" y="54" class="v">V</text>
+    <circle class="fi" cx="155" cy="75" r="3.5"/><text x="150" y="98">P</text>
+    <path class="th" d="M60,32 H155 M60,28 v8 M155,28 v8"/><text x="94" y="24" class="s">√3 R</text>
+    <text x="280" y="98">E</text>
+   </svg></figure>
+  </div>
+  <button class="reveal" aria-expanded="false" aria-controls="sol2s">顯示詳解</button>
+  <div class="sol" id="sol2s" hidden>
+   <p class="ans">答案：(a) \(\sqrt2\,V\)　(b) \(V\)</p>
+   <p class="note">提醒：本題的 \(V\) 是速率，不是電位。以下直接寫電位能 \(U\)。</p>
+   <h3>環軸上的電位能</h3>
+   <p>軸上距環心 \(x\) 處，環上每一小段電荷到該點的距離都是 \(\sqrt{R^2+x^2}\)；電位是純量，直接相加：</p>
+   \[U(x)=\frac{kQq}{\sqrt{R^2+x^2}}\]
+   <p>質點 A：\(Q\) 與 \(q\) 異號，\(U_A(x)=-\dfrac{k|Qq|}{\sqrt{R^2+x^2}}\)，O 點是位能谷底。</p>
+   \[U_A(O)=-\frac{k|Qq|}{R},\qquad U_A(P)=-\frac{k|Qq|}{\sqrt{R^2+3R^2}}=-\frac{k|Qq|}{2R}\]
+   <p>A 以 \(V\) 射出，到 P 速度為零：</p>
+   \[\frac12mV^2=U_A(P)-U_A(O)=\frac{k|Qq|}{2R}\]
+   <h3>(a) 逃到無窮遠</h3>
+   \[\frac12mv^2\ge 0-U_A(O)=\frac{k|Qq|}{R}=2\cdot\frac12mV^2\quad\Rightarrow\quad v=\sqrt2\,V\]
+   <h3>(b) 改成 −q 的質點 B</h3>
+   <p>B 與 \(Q\) 同號，\(U_B(x)=+\dfrac{k|Qq|}{\sqrt{R^2+x^2}}\)，O 是位能山頂（不穩定平衡，輕推就往外跑）：</p>
+   \[\frac12mv_P^2=U_B(O)-U_B(P)=\frac{k|Qq|}{R}-\frac{k|Qq|}{2R}=\frac{k|Qq|}{2R}=\frac12mV^2\quad\Rightarrow\quad v_P=V\]
+   <p>A 的位能谷與 B 的位能山上下對稱，O→P 的位能差大小相同，所以速率相同。</p>
+   <div class="sim" data-sim="ring">
+    <div class="fig" style="height:420px"><canvas></canvas></div>
+    <div class="ctl">
+     <button class="sm on" data-m="A">質點 A（異性）</button><button class="sm" data-m="B">質點 B（同性）</button>
+     <label><span>A 的射出速率</span><input type="range" min="0" max="1.6" step="0.01" value="1"> <span class="vv">1.00 V</span></label>
+     <button class="sm" data-a="go">發射</button>
+    </div>
+    <div class="leg"><span style="color:var(--u)">位能曲線 <i>U</i>(<i>x</i>)</span><span style="color:var(--ink)">力學能</span><span style="color:var(--k)">動能（兩線之差）</span></div>
+    <div class="out"></div>
+   </div>
+  </div>
+ </section>
+</section>
+
+<!-- ===================== 例題 3 ===================== -->
+<section class="ex" id="ex3">
+ <div class="ex-h"><span class="tag">例題 3</span><h2>穿過帶電金屬球的孔道</h2></div>
+ <div class="q">
+  <div>
+   <p>半徑 3 米的金屬球帶有 \(+0.2\) 庫侖的電荷且作均勻分佈，今取一質量 \(3\times10^{-8}\ \mathrm{kg}\) 且帶有 1 微庫侖負電之小球，由距離球心 4 米處靜止釋放，若金屬球沿小球受力之方向恰有一孔道沿直徑方向穿過，則此小球穿越金屬球兩面之時間為若干？</p>
+  </div>
+  <figure class="qfig"><svg viewBox="0 0 320 205" role="img" aria-label="帶正電金屬球有直徑孔道，負電小球在 4 m 處">
+   <circle class="met" cx="190" cy="90" r="75"/><circle class="ln" cx="190" cy="90" r="75"/>
+   <rect class="pap" x="113" y="84" width="154" height="12"/>
+   <line class="th" x1="115" y1="84" x2="265" y2="84"/><line class="th" x1="115" y1="96" x2="265" y2="96"/>
+   <g class="pf"><circle cx="190" cy="12" r="5"/><circle cx="243" cy="37" r="5"/><circle cx="137" cy="37" r="5"/><circle cx="243" cy="143" r="5"/><circle cx="137" cy="143" r="5"/><circle cx="190" cy="168" r="5"/></g>
+   <circle class="nf" cx="90" cy="90" r="8"/><text class="w" x="90" y="90">−</text>
+   <circle class="fi" cx="190" cy="90" r="2.5"/>
+   <path class="dsh" d="M90,100 V188 M190,92 V188"/><path class="th" d="M90,184 H190"/><text x="128" y="200" class="s">4 m</text>
+   <line class="th" x1="190" y1="90" x2="243" y2="37"/><text x="222" y="72" class="s">3 m</text>
+   <text x="70" y="70" class="s">小球</text>
+  </svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol3">顯示詳解</button>
+ <div class="sol" id="sol3" hidden>
+  <p class="ans">答案：\(6\times10^{-5}\ \mathrm{s}\)</p>
+  <h3>觀念</h3>
+  <p>① 金屬球是導體，靜電平衡時電荷只在表面，內部 \(E=0\)（細孔道不影響這個結論）：小球在孔道內不受電力，<b>等速</b>前進。</p>
+  <p>② 球外的電位如同電荷集中在球心：\(V(r)=\dfrac{kQ}{r}\)（\(r\ge R\)）。小球帶負電，被吸向球，從 4 m 到 3 m 一路加速。</p>
+  <p>所以先用力學能守恆求進入孔道時的速率，再用等速運動求時間。</p>
+  <h3>進入孔道時的速率</h3>
+  \[V(4)=\frac{(9\times10^{9})(0.2)}{4}=4.5\times10^{8}\ \mathrm V,\qquad V(3)=\frac{(9\times10^{9})(0.2)}{3}=6.0\times10^{8}\ \mathrm V\]
+  \[\frac12mv^2=-\Delta U=-q\,\big[V(3)-V(4)\big]=-(-1\times10^{-6})(1.5\times10^{8})=150\ \mathrm J\]
+  \[v=\sqrt{\frac{2(150)}{3\times10^{-8}}}=\sqrt{1\times10^{10}}=1\times10^{5}\ \mathrm{m/s}\]
+  <h3>穿越時間</h3>
+  \[t=\frac{2R}{v}=\frac{6}{1\times10^{5}}=6\times10^{-5}\ \mathrm s\]
+  <p class="note">補充：穿出另一面後小球又被拉回而減速，在 −4 m 與 +4 m 之間來回振盪（不是簡諧運動，因為球外的力與 \(1/r^2\) 成正比，球內為零）。</p>
+  <div class="sim" data-sim="ex3">
+   <div class="fig" style="height:440px"><canvas></canvas></div>
+   <div class="ctl"><button class="sm" data-a="go">釋放小球</button><button class="sm" data-a="reset">重設</button><span class="note">慢動作：1 秒畫面 ≈ 25 μs</span></div>
+   <div class="leg"><span style="color:var(--pos)">電位 <i>V</i>(<i>x</i>)</span><span style="color:var(--neg)">電場 <i>E<sub>x</sub></i>(<i>x</i>)</span><span style="color:var(--k)">小球速率 <i>v</i></span></div>
+   <div class="out"></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 例題 4 ===================== -->
+<section class="ex" id="ex4">
+ <div class="ex-h"><span class="tag">例題 4</span><h2>電荷的「行星運動」</h2></div>
+ <div class="q">
+  <div>
+   <p>點電荷 \(+Q\) 及 \(-Q\)（\(Q>0\)）位在同一平面上，\(+Q\) 的位置固定，\(-Q\) 的質量為 \(m\)，且和 \(+Q\) 的距離為 \(b\)。\(-Q\) 電荷以垂直於兩電荷連線的方向射出。回答下列各問題：</p>
+   <p class="part">(1) 若點電荷 \(-Q\) 以速率 \(v\) 射出，繞 \(+Q\) 作半徑為 \(b\) 的等速圓周運動，如圖 (a) 所示，令 \(k\) 為庫侖定律中的比例常數，求 \(v\) 為何？</p>
+   <p class="part">(2) 若 \(-Q\) 電荷以速率 \(v_0\) 射出，則循一橢圓軌跡運動，如圖 (b) 所示。令 \(-Q\) 距離 \(+Q\) 的最遠點為 A 點，且令 A 點與 \(+Q\) 電荷間的距離為 \(a\)，說明點電荷 \(-Q\) 相對於點電荷 \(+Q\) 的角動量是守恆的理由，並求出此角動量的量值與方向。</p>
+   <p class="part">(3) 承第 (2) 小題，\(v_0=\sqrt{\dfrac{3kQ^2}{2mb}}\)，求 \(-Q\) 在 A 點的速率（以 \(v_0\) 及數字表示）及 \(a\) 的大小（以 \(b\) 及數字表示）。</p>
+  </div>
+  <figure class="qfig"><svg viewBox="0 0 320 200" role="img" aria-label="(a) 圓軌道 (b) 橢圓軌道">
+   <circle class="ln" cx="80" cy="105" r="52" style="stroke:var(--k)"/>
+   <circle class="pf" cx="80" cy="105" r="6"/><text x="90" y="110" class="s">+Q</text>
+   <line class="th" x1="80" y1="105" x2="80" y2="53"/><text x="68" y="84" class="v s">b</text>
+   <circle class="nf" cx="80" cy="53" r="6"/><text x="56" y="42" class="s">−Q</text>
+   <line class="ln" x1="86" y1="53" x2="112" y2="53"/><path class="fi" d="M116,53 l-9,-4 v8z"/><text x="118" y="50" class="v s">v</text>
+   <text x="74" y="186">(a)</text>
+   <ellipse class="ln" cx="232" cy="100" rx="69" ry="80" style="stroke:var(--k)"/>
+   <circle class="pf" cx="232" cy="60" r="6"/><text x="242" y="65" class="s">+Q</text>
+   <line class="th" x1="232" y1="20" x2="232" y2="180"/>
+   <circle class="nf" cx="232" cy="20" r="6"/><text x="206" y="12" class="s">−Q</text>
+   <line class="ln" x1="238" y1="20" x2="262" y2="20"/><path class="fi" d="M266,20 l-9,-4 v8z"/><text x="268" y="17" class="v s">v₀</text>
+   <text x="220" y="44" class="v s">b</text><text x="220" y="124" class="v s">a</text>
+   <circle class="fi" cx="232" cy="180" r="3"/><text x="238" y="194" class="s">A</text>
+   <line class="ln" x1="228" y1="180" x2="208" y2="180"/><path class="fi" d="M204,180 l9,-4 v8z"/>
+   <text x="286" y="186">(b)</text>
+  </svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol4">顯示詳解</button>
+ <div class="sol" id="sol4" hidden>
+  <p class="ans">答案：(1) \(v=\sqrt{\dfrac{kQ^2}{mb}}\)　(2) 庫侖力為連心力，力矩為零；\(L=mv_0b=\sqrt{\dfrac{2abmkQ^2}{a+b}}\)，垂直進入紙面　(3) \(v_A=\dfrac{v_0}{3}\)，\(a=3b\)</p>
+  <div class="svgd"><svg viewBox="0 0 420 170" role="img" aria-label="射出瞬間的力圖">
+   <circle class="pf" cx="110" cy="130" r="9"/><text class="w" x="110" y="130">+</text><text x="124" y="150" class="s">+Q（固定）</text>
+   <line class="dsh" x1="110" y1="130" x2="110" y2="42"/>
+   <circle class="nf" cx="110" cy="34" r="9"/><text class="w" x="110" y="34">−</text>
+   <line class="ps" x1="110" y1="45" x2="110" y2="92"/><path class="pf" d="M110,98 l-5,-11 h10z"/><text x="118" y="80" class="s">庫侖力 F（指向 +Q）</text>
+   <line class="ks" x1="121" y1="34" x2="190" y2="34"/><path class="kf" d="M196,34 l-11,-5 v10z"/><text x="200" y="38" class="v">v</text>
+   <text x="92" y="92" class="v s">r</text>
+   <circle class="ln" cx="320" cy="80" r="20"/><path class="ln" d="M306,66 l28,28 M334,66 l-28,28"/>
+   <text x="320" y="128" class="s" text-anchor="middle">L = r × mv：垂直進入紙面</text>
+  </svg></div>
+  <h3>(1) 圓周運動</h3>
+  <p>庫侖引力提供向心力：</p>
+  \[\frac{kQ^2}{b^2}=\frac{mv^2}{b}\quad\Rightarrow\quad v=\sqrt{\frac{kQ^2}{mb}}\]
+  <h3>(2) 角動量守恆與它的量值、方向</h3>
+  <p>庫侖力沿兩電荷連線（連心力），對 \(+Q\) 的力矩為零，所以 \(-Q\) 對 \(+Q\) 的角動量守恆：</p>
+  \[\vec\tau=\vec r\times\vec F=0\quad(\vec F\parallel\vec r)\qquad\Rightarrow\qquad \vec L=\vec r\times m\vec v=\text{定值}\]
+  <p>射出點 \(\vec v\perp\vec r\)，所以 \(L=mv_0b\)。方向：\(\vec r\)（由 \(+Q\) 指向 \(-Q\)）向上、\(\vec v\) 向右，由右手定則 \(\vec r\times\vec v\) <b>垂直進入紙面</b>（\(-Q\) 順時針繞行）。</p>
+  <p>若要用 \(a\)、\(b\) 表示：射出點與 A 點的速度都和連線垂直，</p>
+  \[\text{角動量守恆：}\ mv_0b=mv_Aa\qquad \text{力學能守恆：}\ \frac12mv_0^2-\frac{kQ^2}{b}=\frac12mv_A^2-\frac{kQ^2}{a}\]
+  <p>把 \(v_A=\dfrac{v_0b}{a}\) 代入能量式：</p>
+  \[\frac12mv_0^2\cdot\frac{(a-b)(a+b)}{a^2}=kQ^2\cdot\frac{a-b}{ab}\quad\Rightarrow\quad v_0^2=\frac{2kQ^2a}{mb(a+b)}\]
+  \[L=mv_0b=\sqrt{\frac{2abmkQ^2}{a+b}}\]
+  <h3>(3) 代入 \(v_0\)</h3>
+  \[\frac{3kQ^2}{2mb}=\frac{2kQ^2a}{mb(a+b)}\quad\Rightarrow\quad 3(a+b)=4a\quad\Rightarrow\quad a=3b\]
+  \[v_A=\frac{v_0b}{a}=\frac{v_0}{3}\]
+  <div class="sim" data-sim="ex4">
+   <div class="fig" style="height:420px"><canvas></canvas></div>
+   <div class="ctl">
+    <label><span>射出速率 <i>v</i><sub>0</sub></span><input type="range" min="0.7" max="1.38" step="0.0001" value="1.2247"> <span class="vv"></span></label>
+    <button class="sm" data-v="1">圓軌道 (1)</button><button class="sm" data-v="1.2247">第 (3) 小題</button><button class="sm" data-a="pause">暫停</button>
+   </div>
+   <div class="leg"><span style="color:var(--k)">速度</span><span style="color:var(--pos)">庫侖力</span><span style="color:var(--u)">每段相同時間掃過的面積</span></div>
+   <div class="out"></div>
+  </div>
+  <p class="note">速率以圓軌道速率 \(v_{\rm c}=\sqrt{kQ^2/mb}\) 為單位。拖動滑桿看：\(L\) 始終不變，相同時間掃過的面積相同；\(v_0=\sqrt{3/2}\,v_{\rm c}\approx1.225\,v_{\rm c}\) 時最遠點恰為 \(3b\)。</p>
+ </div>
+
+ <section class="ex sub" id="ex4s1">
+  <div class="ex-h"><span class="tag">例題 4・類題 1</span></div>
+  <div class="q nofig"><div>
+   <p>在氫原子中，設電子繞原子核作半徑為 \(r\) 的等速率圓周運動，電子電量以 \(-e\) 表示，求：(a) 電子的動能 (b) 系統的位能 (c) 系統的力學能 (d) 電子的游離能？</p>
+  </div></div>
+  <button class="reveal" aria-expanded="false" aria-controls="sol4s1">顯示詳解</button>
+  <div class="sol" id="sol4s1" hidden>
+   <p class="ans">答案：(a) \(\dfrac{ke^2}{2r}\)　(b) \(-\dfrac{ke^2}{r}\)　(c) \(-\dfrac{ke^2}{2r}\)　(d) \(\dfrac{ke^2}{2r}\)</p>
+   <h3>(a) 動能：庫侖力當向心力</h3>
+   \[\frac{ke^2}{r^2}=\frac{mv^2}{r}\quad\Rightarrow\quad E_k=\frac12mv^2=\frac{ke^2}{2r}\]
+   <h3>(b) 位能</h3>
+   \[U=\frac{k(+e)(-e)}{r}=-\frac{ke^2}{r}\]
+   <h3>(c) 力學能</h3>
+   \[E=E_k+U=\frac{ke^2}{2r}-\frac{ke^2}{r}=-\frac{ke^2}{2r}\]
+   <h3>(d) 游離能</h3>
+   <p>把電子移到無窮遠（\(U=0\)）且動能為零，力學能變成 0，至少要給：</p>
+   \[E_{\text{游離}}=0-E=\frac{ke^2}{2r}\]
+   <div class="svgd"><svg viewBox="0 0 420 230" role="img" aria-label="能量關係圖">
+    <line class="th" x1="40" y1="70" x2="400" y2="70"/><text x="6" y="74" class="s">0</text>
+    <line class="ns" x1="90" y1="190" x2="170" y2="190"/><text x="88" y="212" class="s">位能 U = −ke²/r</text>
+    <line class="ln" x1="200" y1="130" x2="280" y2="130"/><text x="196" y="152" class="s">力學能 E = −ke²/2r</text>
+    <line class="ks" x1="240" y1="128" x2="240" y2="80"/><path class="kf" d="M240,74 l-5,10 h10z"/><text x="246" y="106" class="s">游離能 ke²/2r</text>
+    <line class="ks" x1="130" y1="188" x2="130" y2="140"/><path class="kf" d="M130,134 l-5,10 h10z"/><text x="136" y="166" class="s">動能 ke²/2r</text>
+    <path class="dsh" d="M130,130 H200"/>
+    <text x="300" y="186" class="s">E<tspan class="s"> = U/2</tspan></text><text x="300" y="206" class="s">Eₖ = −E = −U/2</text>
+   </svg></div>
+   <p class="note">平方反比的吸引力（庫侖力、萬有引力）作圓周運動時都有 \(E_k=-E=-\dfrac U2\)，和人造衛星的能量關係相同。</p>
+  </div>
+ </section>
+
+ <section class="ex sub" id="ex4s2">
+  <div class="ex-h"><span class="tag">例題 4・類題 2</span><span class="src">多選</span></div>
+  <div class="q">
+   <div>
+    <p>如右圖，質量 \(m\)、帶電量 \(+q\) 之質點，射向一帶電量 \(+Q\) 之固定點電荷而被散射。若 \(q\) 距 \(Q\) 無窮遠時之速率為 \(v\)，最接近時（圖中 P 點）之速率為 \(\dfrac v2\)，則：</p>
+    <ul class="opts col">
+     <li>(A) 此過程力學能守恆</li><li>(B) 此過程動量守恆</li><li>(C) 此過程角動量守恆</li>
+     <li>(D) 二質點最接近之距離為 \(\dfrac{8kQq}{3mv^2}\)</li>
+     <li>(E) 最接近時，\(q\) 質點運動軌跡之曲率半徑為 \(\dfrac{16kQq}{9mv^2}\)</li>
+    </ul>
+   </div>
+   <figure class="qfig"><svg viewBox="0 0 300 165" role="img" aria-label="正電質點被固定正電荷散射">
+    <polyline class="ln" style="stroke:var(--neg)" points="10,106 100,105.6 130,104.8 150,103.5 160,102.2 168,99.7 174,97.1 178.5,93.5 182,88.3 185,82.8 188,75.6 191,67 194.3,55.2 198.2,39.7 201.7,24.8 205,9.5"/>
+    <path class="fi" d="M206,4 l-6,10 l8,1z"/>
+    <circle class="pf" cx="16" cy="106" r="4"/><text x="8" y="128" class="s">+q（無窮遠）</text>
+    <line class="ln" x1="40" y1="96" x2="70" y2="96"/><path class="fi" d="M74,96 l-8,-3.5 v7z"/><text x="50" y="90" class="v s">v</text>
+    <circle class="fi" cx="176.5" cy="95.4" r="3"/><text x="160" y="88" class="s">P</text>
+    <line class="dsh" x1="176.5" y1="95.4" x2="202" y2="126.7"/>
+    <circle class="pf" cx="202" cy="126.7" r="8"/><text class="w" x="202" y="126.7">+</text><text x="214" y="132" class="s">+Q（固定）</text>
+    <text x="214" y="40" class="s">散射方向</text><text x="186" y="104" class="v s">v/2</text>
+   </svg></figure>
+  </div>
+  <button class="reveal" aria-expanded="false" aria-controls="sol4s2">顯示詳解</button>
+  <div class="sol" id="sol4s2" hidden>
+   <p class="ans">答案：(A)(C)(D)(E)</p>
+   <ul class="chk">
+    <li><span class="ok">(A) ✓</span>　只有靜電力（保守力）作功，力學能守恆。</li>
+    <li><span class="no">(B) ✗</span>　\(q\) 一直受到 \(Q\) 的庫侖力（對 \(q\) 而言是外力），動量的大小與方向都在變。\(Q\) 被固定住，固定它的裝置也在施力，所以兩電荷的總動量也不守恆。</li>
+    <li><span class="ok">(C) ✓</span>　庫侖力為連心力，對 \(Q\) 的力矩為零，\(q\) 對 \(Q\) 的角動量守恆。</li>
+    <li><span class="ok">(D) ✓</span>　力學能守恆：</li>
+   </ul>
+   \[\frac12mv^2=\frac12m\left(\frac v2\right)^2+\frac{kQq}{d}\quad\Rightarrow\quad\frac{kQq}{d}=\frac38mv^2\quad\Rightarrow\quad d=\frac{8kQq}{3mv^2}\]
+   <ul class="chk"><li><span class="ok">(E) ✓</span>　在最近點 P，速度與連線 QP 垂直；庫侖力沿 QP（指離 Q），完全垂直於速度，只改變方向，就是向心力。曲率中心在遠離 Q 的一側。</li></ul>
+   \[\frac{kQq}{d^2}=\frac{m(v/2)^2}{\rho}\quad\Rightarrow\quad\rho=\frac{mv^2d^2}{4kQq}=\frac{mv^2}{4kQq}\cdot\frac{64k^2Q^2q^2}{9m^2v^4}=\frac{16kQq}{9mv^2}\]
+   <p class="note">補充：由角動量守恆 \(mvb=m\dfrac v2d\)，瞄準距離 \(b=\dfrac d2=\dfrac{4kQq}{3mv^2}\)。模擬預設就用這個 \(b\)。</p>
+   <div class="sim" data-sim="scat">
+    <div class="fig" style="height:400px"><canvas></canvas></div>
+    <div class="ctl"><label><span>瞄準距離 <i>b</i></span><input type="range" min="0.4" max="3" step="0.0001" value="1.3333"> <span class="vv"></span></label><button class="sm" data-a="go">發射</button><button class="sm" data-a="def">回到題目的 b</button></div>
+    <div class="leg"><span style="color:var(--k)">速度</span><span style="color:var(--pos)">庫侖力</span><span style="color:var(--u)">P 點的曲率圓</span></div>
+    <div class="out"></div>
+   </div>
+   <p class="note">模擬單位：\(k=Q=q=m=v=1\)。理論值 \(d=8/3\approx2.667\)，\(\rho=16/9\approx1.778\)。</p>
+  </div>
+ </section>
+</section>
+
+<!-- ===================== 例題 5 ===================== -->
+<section class="ex" id="ex5">
+ <div class="ex-h"><span class="tag">例題 5</span><h2>電場為零與電位為零</h2><span class="src">多選</span></div>
+ <div class="q nofig"><div>
+  <p>有關電場與電位的觀念，何者正確？</p>
+  <ul class="opts col">
+   <li>(A) 電場為零之處，電位也必為零</li><li>(B) 電位為零之處，電場必為零</li><li>(C) 電位為零之處，電場未必為零</li><li>(D) 電場為零之區域，電位皆相等</li><li>(E) 電場為零之處，電位亦可能為零</li>
+  </ul>
+ </div></div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol5">顯示詳解</button>
+ <div class="sol" id="sol5" hidden>
+  <p class="ans">答案：(C)(D)(E)</p>
+  <h3>觀念</h3>
+  <p>電場描述的是電位「變化得多快」，不是電位本身。沿 \(x\) 方向</p>
+  \[E_x=-\frac{\Delta V}{\Delta x}\qquad(\,V\text{–}x\ \text{圖斜率的負值}\,)\]
+  <p>而且電位的數值還和零位面的選擇有關。所以「\(V=0\)」與「\(E=0\)」之間沒有必然關係。</p>
+  <ul class="chk">
+   <li><span class="no">(A) ✗</span>　反例：相距 \(2d\) 的兩個等量正電荷，連線中點兩電場抵消 \(E=0\)，但 \(V=\dfrac{kQ}{d}+\dfrac{kQ}{d}=\dfrac{2kQ}{d}\neq0\)。</li>
+   <li><span class="no">(B) ✗</span>　反例：等量異性電荷連線中點，\(V=\dfrac{kQ}{d}-\dfrac{kQ}{d}=0\)，但兩電場同向相加，\(E\neq0\)。</li>
+   <li><span class="ok">(C) ✓</span>　同 (B) 的例子。</li>
+   <li><span class="ok">(D) ✓</span>　某區域內處處 \(E=0\)，區域內任兩點的電位差 \(\Delta V=-\int\vec E\cdot d\vec r=0\)，電位處處相等，例如靜電平衡時導體內部。</li>
+   <li><span class="ok">(E) ✓</span>　可能。例如離所有電荷無窮遠處，或接地導體的內部，都是 \(E=0\) 且 \(V=0\)。</li>
+  </ul>
+  <div class="sim" data-sim="ex5">
+   <div class="fig" style="height:430px"><canvas></canvas></div>
+   <div class="ctl">
+    <button class="sm on" data-m="pp">兩等量正電荷</button><button class="sm" data-m="pn">等量異性電荷</button><button class="sm" data-m="ball">帶電導體球</button>
+    <label><span>位置 <i>x</i></span><input type="range" min="-3" max="3" step="0.01" value="0"></label>
+   </div>
+   <div class="leg"><span style="color:var(--pos)">電位 <i>V</i>(<i>x</i>)</span><span style="color:var(--neg)">電場 <i>E<sub>x</sub></i>(<i>x</i>)</span></div>
+   <div class="out"></div>
+  </div>
+  <p class="note">拖動位置看：\(E_x\) 曲線就是 \(V\) 曲線斜率的負值。兩等量正電荷的中點 \(E=0\) 而 \(V\) 最低卻不為零；異性電荷的中點 \(V=0\) 而 \(E\) 很大；導體球內 \(E=0\)，\(V\) 是一段水平線。</p>
+ </div>
+</section>
+
+<!-- ===================== 例題 6 ===================== -->
+<section class="ex" id="ex6">
+ <div class="ex-h"><span class="tag">例題 6</span><h2>把電荷送進同心球的中心</h2></div>
+ <div class="q">
+  <div>
+   <p>兩同心之金屬球，小球半徑為 \(a\)，電量為 \(+Q\)，大球半徑為 \(b\)，電量為 \(-Q\)，今將一小電荷 \(+q\) 自無窮遠處移至球心，則需抵抗電力作功若干？</p>
+  </div>
+  <figure class="qfig"><svg viewBox="0 0 320 170" role="img" aria-label="同心金屬球，小球 +Q 半徑 a，大球殼 −Q 半徑 b">
+   <circle class="ln" cx="120" cy="85" r="72" style="stroke:var(--neg);stroke-width:3"/>
+   <circle class="met" cx="120" cy="85" r="30"/><circle class="ln" cx="120" cy="85" r="30" style="stroke:var(--pos);stroke-width:3"/>
+   <line class="th" x1="120" y1="85" x2="146" y2="70"/><text x="130" y="68" class="v s">a</text>
+   <line class="th" x1="120" y1="85" x2="171" y2="136"/><text x="152" y="124" class="v s">b</text>
+   <circle class="fi" cx="120" cy="85" r="2.5"/>
+   <text x="100" y="104" class="s" style="fill:var(--pos)">+Q</text><text x="40" y="24" class="s" style="fill:var(--neg)">−Q</text>
+   <circle class="pf" cx="292" cy="85" r="6"/><text x="314" y="110" class="s" text-anchor="end">+q（∞）</text>
+   <line class="th" x1="282" y1="85" x2="206" y2="85"/><path class="fi" d="M200,85 l9,-4 v8z"/>
+  </svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol6">顯示詳解</button>
+ <div class="sol" id="sol6" hidden>
+  <p class="ans">答案：\(kQq\left(\dfrac1a-\dfrac1b\right)\)</p>
+  <h3>觀念</h3>
+  <p>外力緩慢移動：\(W=q\,[V(0)-V(\infty)]=qV(0)\)。電位用「逐殼相加」：均勻帶電球殼（或導體球）在殼外看成點電荷 \(\dfrac{kQ}{r}\)，在殼內處處等於殼面的值 \(\dfrac{kQ}{R}\)。（假設球上有小孔讓電荷進入。）</p>
+  <h3>計算</h3>
+  \[V(0)=\underbrace{\frac{kQ}{a}}_{\text{小球}}+\underbrace{\frac{k(-Q)}{b}}_{\text{大球殼}}=kQ\left(\frac1a-\frac1b\right)\]
+  \[W=qV(0)=kQq\left(\frac1a-\frac1b\right)\]
+  <h3>分段看哪裡需要作功</h3>
+  <p>\(r>b\)：總電量為零，\(E=0\)，不必作功。\(a&lt;r&lt;b\)：只有 \(+Q\) 的向外電場，把 \(+q\) 往內推要作功，正好是 \(kQq\left(\dfrac1a-\dfrac1b\right)\)。\(r&lt;a\)：導體內 \(E=0\)，不必作功。</p>
+  <div class="sim" data-sim="ex6">
+   <div class="fig" style="height:360px"><canvas></canvas></div>
+   <div class="ctl"><label><span>試驗電荷位置 <i>r</i></span><input type="range" min="0" max="4" step="0.01" value="3.5"></label></div>
+   <div class="leg"><span style="color:var(--pos)">電位 <i>V</i>(<i>r</i>)</span><span style="color:var(--neg)">電場 <i>E</i>(<i>r</i>)</span></div>
+   <div class="out"></div>
+  </div>
+ </div>
+
+ <section class="ex sub" id="ex6s1">
+  <div class="ex-h"><span class="tag">例題 6・類題 1</span></div>
+  <div class="q">
+   <div>
+    <p>如圖所示，兩個半徑分別為 \(r_1\) 和 \(r_2\)（\(r_1&lt;r_2\)）之同心金屬薄球殼，各帶正電荷 \(q_1\) 與 \(q_2\)。\(r_A\)、\(r_B\) 及 \(r_C\) 分別為 A、B 及 C 三點與球心之距離。若以無窮遠處定義為電位零點，則 A、B 及 C 三點之電位分別為何？</p>
+   </div>
+   <figure class="qfig"><svg viewBox="0 0 260 170" role="img" aria-label="同心薄球殼，A 在外，B 在兩殼之間，C 在內">
+    <circle class="ln" cx="120" cy="95" r="68"/><circle class="ln" cx="120" cy="95" r="34"/>
+    <line class="th" x1="120" y1="95" x2="188" y2="95"/><text x="174" y="88" class="v s">r₂</text>
+    <line class="th" x1="120" y1="95" x2="144" y2="119"/><text x="132" y="136" class="v s">r₁</text>
+    <circle class="fi" cx="104" cy="16" r="3"/><text x="86" y="20" class="s">A</text>
+    <circle class="fi" cx="110" cy="44" r="3"/><text x="92" y="48" class="s">B</text>
+    <circle class="fi" cx="116" cy="86" r="3"/><text x="98" y="90" class="s">C</text>
+   </svg></figure>
+  </div>
+  <button class="reveal" aria-expanded="false" aria-controls="sol6s1">顯示詳解</button>
+  <div class="sol" id="sol6s1" hidden>
+   <p class="ans">答案：\(V_A=\dfrac{k(q_1+q_2)}{r_A}\)，\(V_B=\dfrac{kq_1}{r_B}+\dfrac{kq_2}{r_2}\)，\(V_C=\dfrac{kq_1}{r_1}+\dfrac{kq_2}{r_2}\)</p>
+   <h3>規則：逐殼相加</h3>
+   <p>點在某殼之外，該殼貢獻 \(\dfrac{kq}{r}\)（用點到球心的距離）；點在某殼之內，該殼貢獻固定值 \(\dfrac{kq}{R}\)（用殼的半徑）。</p>
+   \[V_A=\frac{kq_1}{r_A}+\frac{kq_2}{r_A}=\frac{k(q_1+q_2)}{r_A}\qquad(\text{A 在兩殼外})\]
+   \[V_B=\frac{kq_1}{r_B}+\frac{kq_2}{r_2}\qquad(\text{B 在內殼外、外殼內})\]
+   \[V_C=\frac{kq_1}{r_1}+\frac{kq_2}{r_2}\qquad(\text{C 在兩殼內})\]
+   <div class="sim" data-sim="ex6s1">
+    <div class="fig" style="height:340px"><canvas></canvas></div>
+    <div class="ctl"><label><span>位置 <i>r</i></span><input type="range" min="0" max="3.2" step="0.01" value="2.8"></label></div>
+    <div class="out"></div>
+   </div>
+   <p class="note">圖中取 \(r_1=1\)、\(r_2=2\)、\(q_2=1.5\,q_1\)。殼內的電位曲線是水平線（\(E=0\)）。</p>
+  </div>
+ </section>
+
+ <section class="ex sub" id="ex6s2">
+  <div class="ex-h"><span class="tag">例題 6・類題 2</span></div>
+  <div class="q">
+   <div>
+    <p>如圖有一空心球殼，其內有一小金屬球，半徑 \(r\) 帶 \(+Q\) 之電量，其外是一金屬球殼，兩者同心，內半徑 \(3r\)，外半徑 \(6r\)，帶 \(-2Q\) 之電量，有一點電荷 \(+q\) 自無限遠處自由釋放，求其最接近球心之距離若干？</p>
+   </div>
+   <figure class="qfig"><svg viewBox="0 0 320 190" role="img" aria-label="厚金屬球殼內有帶電小球，殼有開口">
+    <path class="met" d="M 196.2 77.5 A 84 84 0 1 0 196.2 112.5 L 155.1 103.7 A 42 42 0 1 1 155.1 86.3 Z"/>
+    <path class="ln" d="M 196.2 77.5 A 84 84 0 1 0 196.2 112.5 L 155.1 103.7 A 42 42 0 1 1 155.1 86.3 Z"/>
+    <circle class="pf" cx="114" cy="95" r="14"/><text class="w" x="114" y="95">+Q</text>
+    <line class="th" x1="114" y1="95" x2="84" y2="125"/><text x="76" y="140" class="v s">3r</text>
+    <line class="th" x1="114" y1="95" x2="114" y2="11"/><text x="118" y="34" class="v s">6r</text>
+    <text x="34" y="30" class="s">−2Q</text>
+    <circle class="pf" cx="296" cy="95" r="5"/><text x="276" y="120" class="s">+q（∞）</text>
+    <line class="th" x1="288" y1="95" x2="240" y2="95"/><path class="fi" d="M234,95 l9,-4 v8z"/>
+   </svg></figure>
+  </div>
+  <button class="reveal" aria-expanded="false" aria-controls="sol6s2">顯示詳解</button>
+  <div class="sol" id="sol6s2" hidden>
+   <p class="ans">答案：\(2r\)</p>
+   <h3>先找電荷分布</h3>
+   <p>金屬殼靜電平衡、殼體內 \(E=0\)：殼的內壁感應 \(-Q\)，外壁剩下 \(-2Q-(-Q)=-Q\)。</p>
+   <h3>電位（\(x\) 為到球心的距離）</h3>
+   \[x\ge6r:\quad V=\frac{k(Q-Q-Q)}{x}=-\frac{kQ}{x}\]
+   \[3r\le x\le6r:\quad V=-\frac{kQ}{6r}\]
+   \[r\le x\le3r:\quad V=\frac{kQ}{x}+\frac{k(-Q)}{3r}+\frac{k(-Q)}{6r}=\frac{kQ}{x}-\frac{kQ}{2r}\]
+   <h3>力學能守恆</h3>
+   <p>由無窮遠靜止釋放，力學能為零：\(\dfrac12mv^2+qV(x)=0\)。最接近球心時 \(v=0\)，即 \(V(x)=0\)：</p>
+   \[\frac{kQ}{x}-\frac{kQ}{2r}=0\quad\Rightarrow\quad x=2r\]
+   <p>過程：殼外受淨電荷 \(-Q\) 吸引而加速；穿過殼的開口時 \(E=0\)，等速；進入空腔後被 \(+Q\) 排斥而減速，在 \(x=2r\) 停下再折返。</p>
+   <div class="sim" data-sim="ex6s2">
+    <div class="fig" style="height:380px"><canvas></canvas></div>
+    <div class="ctl"><button class="sm" data-a="go">釋放 +q</button><button class="sm" data-a="reset">重設</button></div>
+    <div class="leg"><span style="color:var(--u)">電位能 <i>U</i> = <i>qV</i></span><span style="color:var(--ink)">力學能 = 0</span><span style="color:var(--k)">動能</span></div>
+    <div class="out"></div>
+   </div>
+  </div>
+ </section>
+</section>
+
+<!-- ===================== 例題 7 ===================== -->
+<section class="ex" id="ex7">
+ <div class="ex-h"><span class="tag">例題 7</span><h2>電子束的偏向</h2></div>
+ <div class="q">
+  <div>
+   <p>如圖示，電子經電位差 \(V_1\) 加速後射入相距 \(d\) 之一對平行金屬板中，若兩板連接有電位差 \(V_2\) 的偏向電源，兩金屬板長度為 \(L_1\)，最後打在離平行板 \(L_2\) 之光屏上 P 點，欲使電子打到屏上的偏向位移增為兩倍，則應使下列何量加倍？</p>
+   <ul class="opts"><li>(A) \(V_1\)</li><li>(B) \(V_2\)</li><li>(C) \(d\)</li><li>(D) \(L_1\)</li><li>(E) \(L_2\)</li></ul>
+  </div>
+  <figure class="qfig"><svg viewBox="0 0 320 170" role="img" aria-label="電子加速後通過偏向板打到光屏">
+   <line class="ln" x1="30" y1="30" x2="30" y2="120"/><line class="ln" x1="62" y1="30" x2="62" y2="58"/><line class="ln" x1="62" y1="70" x2="62" y2="120"/>
+   <path class="th" d="M30,120 V150 H42 M50,150 H62 V120 M42,142 V158 M50,146 V154"/><text x="40" y="170" class="v s">V₁</text>
+   <line class="ln" x1="110" y1="44" x2="180" y2="44"/><line class="ln" x1="110" y1="84" x2="180" y2="84"/>
+   <path class="th" d="M110,28 V36 M180,28 V36 M110,32 H180 M180,28 V36 M290,28 V36 M180,32 H290"/>
+   <text x="136" y="24" class="v s">L₁</text><text x="226" y="24" class="v s">L₂</text>
+   <line class="ln" x1="290" y1="30" x2="290" y2="150" style="stroke-width:3"/>
+   <path class="dsh" d="M62,64 H290"/>
+   <path class="ln" style="stroke:var(--neg)" d="M62,64 H110 Q145,64 180,74 L290,104"/>
+   <circle class="fi" cx="290" cy="64" r="3"/><text x="296" y="68" class="s">O</text>
+   <circle class="fi" cx="290" cy="104" r="3"/><text x="296" y="108" class="s">P</text>
+   <text x="190" y="60" class="v s">d</text><path class="th" d="M186,44 v40"/>
+  </svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol7">顯示詳解</button>
+ <div class="sol" id="sol7" hidden>
+  <p class="ans">答案：(B)</p>
+  <h3>加速區：電位能變動能</h3>
+  \[eV_1=\frac12mv_0^2\quad\Rightarrow\quad v_0^2=\frac{2eV_1}{m}\]
+  <h3>偏向板之間：定力，類似水平拋射</h3>
+  <p>板間是均勻電場 \(E=\dfrac{V_2}{d}\)，電子受定力 \(F=eE\)（重力可略），水平等速、垂直等加速：</p>
+  <div class="svgd"><svg viewBox="0 0 500 120" role="img" aria-label="板間電子受力圖">
+   <line class="ln" x1="40" y1="20" x2="300" y2="20"/><text x="306" y="24" class="s">−</text>
+   <line class="ln" x1="40" y1="100" x2="300" y2="100"/><text x="306" y="104" class="s">+</text>
+   <path class="dsh" d="M40,60 H300"/>
+   <path class="ns" d="M40,60 Q170,60 300,90"/>
+   <circle class="nf" cx="150" cy="65" r="7"/><text class="w" x="150" y="65">−</text>
+   <line class="ks" x1="158" y1="65" x2="210" y2="65"/><path class="kf" d="M216,65 l-10,-4.5 v9z"/><text x="218" y="62" class="v s">v₀</text>
+   <line class="ps" x1="150" y1="73" x2="150" y2="88"/><path class="pf" d="M150,94 l-4.5,-9 h9z"/><text x="156" y="92" class="s">F = eV₂/d</text>
+   <text x="330" y="56" class="s">E 由 + 板指向 − 板</text><text x="330" y="76" class="s">電子受力指向 + 板</text>
+  </svg></div>
+  \[a=\frac{eV_2}{md},\qquad t_1=\frac{L_1}{v_0}\]
+  \[y_1=\frac12at_1^2=\frac{eV_2L_1^2}{2mdv_0^2}=\frac{V_2L_1^2}{4dV_1},\qquad \tan\theta=\frac{at_1}{v_0}=\frac{V_2L_1}{2dV_1}\]
+  <h3>出板後：直線前進</h3>
+  \[Y=y_1+L_2\tan\theta=\frac{V_2L_1}{2dV_1}\left(\frac{L_1}{2}+L_2\right)\]
+  <p>\(Y\propto V_2\)：只有 \(V_2\) 加倍會讓 \(Y\) 恰為兩倍。\(V_1\) 或 \(d\) 加倍，\(Y\) 減半；\(L_1\) 或 \(L_2\) 加倍，\(Y\) 變大但不是剛好兩倍。</p>
+  <p class="note">兩個好用的結論：出射直線往回延長，恰好通過板的中點（距入口 \(L_1/2\)）；\(Y\) 與電子的 \(e\)、\(m\) 無關，同一電壓加速的任何帶電粒子走同一條路徑。</p>
+  <div class="sim" data-sim="ex7">
+   <div class="fig" style="height:330px"><canvas></canvas></div>
+   <div class="ctl">
+    <label><span><i>V</i><sub>1</sub></span><input type="range" data-k="V1" min="200" max="2000" step="10" value="500"></label>
+    <label><span><i>V</i><sub>2</sub></span><input type="range" data-k="V2" min="0" max="200" step="1" value="60"></label>
+    <label><span><i>d</i></span><input type="range" data-k="d" min="1" max="4" step="0.05" value="2"></label>
+    <label><span><i>L</i><sub>1</sub></span><input type="range" data-k="L1" min="2" max="8" step="0.1" value="4"></label>
+    <label><span><i>L</i><sub>2</sub></span><input type="range" data-k="L2" min="4" max="20" step="0.1" value="12"></label>
+   </div>
+   <div class="ctl"><span class="note">一鍵加倍：</span><button class="sm" data-x="V1">×2 <i>V</i><sub>1</sub></button><button class="sm" data-x="V2">×2 <i>V</i><sub>2</sub></button><button class="sm" data-x="d">×2 <i>d</i></button><button class="sm" data-x="L1">×2 <i>L</i><sub>1</sub></button><button class="sm" data-x="L2">×2 <i>L</i><sub>2</sub></button><button class="sm" data-x="base">回到基準</button></div>
+   <div class="out"></div>
+  </div>
+ </div>
+
+ <section class="ex sub" id="ex7s">
+  <div class="ex-h"><span class="tag">例題 7・類題</span></div>
+  <div class="q nofig"><div>
+   <p>將運動中之質子平行射入帶電金屬平板間，剛穿出電場時，其偏離原射線之距離為 \(d_p\)，若改用同能量之 α 粒子，則偏離之距離變為 \(d_\alpha\)。則 \(d_p/d_\alpha\) 等於</p>
+   <ul class="opts"><li>(A) 1/4</li><li>(B) 1/2</li><li>(C) 1</li><li>(D) 2</li><li>(E) 4</li></ul>
+  </div></div>
+  <button class="reveal" aria-expanded="false" aria-controls="sol7s">顯示詳解</button>
+  <div class="sol" id="sol7s" hidden>
+   <p class="ans">答案：(B)</p>
+   \[y=\frac12\cdot\frac{qE}{m}\left(\frac{L}{v_0}\right)^2=\frac{qEL^2}{2mv_0^2}=\frac{qEL^2}{4E_k}\]
+   <p>同動能 \(E_k\)：\(y\propto q\)。質子帶 \(e\)、α 粒子帶 \(2e\)：</p>
+   \[\frac{d_p}{d_\alpha}=\frac{e}{2e}=\frac12\]
+   <p class="note">比較另外兩種常見條件：同速率時 \(y\propto\dfrac qm\)，\(\dfrac{d_p}{d_\alpha}=\dfrac{e/m}{2e/4m}=2\)；同電位差加速時 \(E_k=qV\)，\(y=\dfrac{EL^2}{4V}\) 與 \(q\)、\(m\) 無關，比值為 1。</p>
+   <div class="sim" data-sim="ex7s">
+    <div class="fig" style="height:280px"><canvas></canvas></div>
+    <div class="ctl"><button class="sm on" data-m="K">同動能</button><button class="sm" data-m="v">同速率</button><button class="sm" data-m="V">同電位差加速</button></div>
+    <div class="leg"><span style="color:var(--pos)">質子 p</span><span style="color:var(--u)">α 粒子</span></div>
+    <div class="out"></div>
+   </div>
+  </div>
+ </section>
+</section>
+
+<!-- ===================== 例題 8 ===================== -->
+<section class="ex" id="ex8">
+ <div class="ex-h"><span class="tag">例題 8</span><h2>導線相連，電荷重新分布</h2></div>
+ <div class="q">
+  <div>
+   <p>二金屬圓球，小球半徑 \(r\) 帶電 \(-q\)，大球半徑 \(2r\) 帶電 \(Q\)，設二球相距甚遠而以一長導線連接之。若導線上之電荷可略去，則於電荷分布穩定時小球上之電荷變為</p>
+   <ul class="opts"><li>(A) \(Q-q\)</li><li>(B) \((Q-q)/3\)</li><li>(C) \(2(Q-q)/2\)</li><li>(D) \((Q-q)/2\)</li></ul>
+  </div>
+  <figure class="qfig"><svg viewBox="0 0 320 130" role="img" aria-label="小球與大球以長導線相連">
+   <circle class="met" cx="50" cy="70" r="22"/><circle class="ln" cx="50" cy="70" r="22"/>
+   <circle class="met" cx="250" cy="62" r="44"/><circle class="ln" cx="250" cy="62" r="44"/>
+   <path class="ln" d="M72,70 C110,40 140,100 175,62 S195,58 206,62"/>
+   <text x="38" y="112" class="s">−q</text><text x="244" y="122" class="s">Q</text>
+   <line class="th" x1="50" y1="70" x2="66" y2="54"/><text x="56" y="50" class="v s">r</text>
+   <line class="th" x1="250" y1="62" x2="281" y2="31"/><text x="268" y="30" class="v s">2r</text>
+   <text x="118" y="36" class="s">導線</text>
+  </svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol8">顯示詳解</button>
+ <div class="sol" id="sol8" hidden>
+  <p class="ans">答案：(B)</p>
+  <h3>觀念</h3>
+  <p>導線相連後兩球成為同一個導體，靜電平衡時<b>電位相等</b>。兩球相距甚遠，各自的電位只由自己的電荷決定，\(V=\dfrac{kQ}{R}\)。再加上<b>電荷守恆</b>。</p>
+  <h3>計算</h3>
+  \[Q_1'+Q_2'=Q+(-q)=Q-q\]
+  \[\frac{kQ_1'}{r}=\frac{kQ_2'}{2r}\quad\Rightarrow\quad Q_2'=2Q_1'\]
+  \[Q_1'=\frac{Q-q}{3},\qquad Q_2'=\frac{2(Q-q)}{3}\]
+  <p>電量和半徑成正比；最後兩球的電位都是 \(V'=\dfrac{k(Q-q)}{3r}\)。</p>
+  <p class="note">選項 (C) 講義印作 \(2(Q-q)/2\)，若原意是 \(2(Q-q)/3\)，那是<b>大球</b>最後的電量。</p>
+  <div class="sim" data-sim="ex8">
+   <div class="fig" style="height:330px"><canvas></canvas></div>
+   <div class="ctl"><label><span>大球電量 <i>Q</i> =</span><input type="range" min="1" max="10" step="1" value="4"> <span class="vv"></span></label><button class="sm" data-a="go">接上導線</button><button class="sm" data-a="reset">重設</button></div>
+   <div class="out"></div>
+  </div>
+  <p class="note">模擬中電量以 \(q\) 為單位，電位以 \(kq/r\) 為單位。正電荷由高電位流向低電位（實際移動的是電子，方向相反），直到兩球電位相等。</p>
+ </div>
+
+ <section class="ex sub" id="ex8s1">
+  <div class="ex-h"><span class="tag">例題 8・類題 1</span></div>
+  <div class="q nofig"><div>
+   <p>兩個帶同性電之金屬球，其電位分別為 \(V\)、\(5V\)，將其接觸後二者的電位皆變為 \(4V\)，求此二金屬球的半徑比為若干？</p>
+  </div></div>
+  <button class="reveal" aria-expanded="false" aria-controls="sol8s1">顯示詳解</button>
+  <div class="sol" id="sol8s1" hidden>
+   <p class="ans">答案：\(R_1:R_2=1:3\)</p>
+   <p>依講義的模型，把兩球看成各自孤立（電位 \(\dfrac{kQ}{R}\)）、以導線相連。由 \(Q=\dfrac{RV}{k}\) 與電荷守恆：</p>
+   \[V'=\frac{k(Q_1+Q_2)}{R_1+R_2}=\frac{R_1V_1+R_2V_2}{R_1+R_2}\]
+   \[4V=\frac{R_1V+R_2(5V)}{R_1+R_2}\quad\Rightarrow\quad 4R_1+4R_2=R_1+5R_2\quad\Rightarrow\quad R_2=3R_1\]
+   <p>最後電位是「以半徑為權重的加權平均」，像槓桿的支點：\(4V\) 離 \(5V\) 較近，所以 \(5V\) 那顆球比較大。</p>
+   <div class="sim" data-sim="lever">
+    <div class="fig" style="height:220px"><canvas></canvas></div>
+    <div class="ctl"><label><span>半徑比 <i>R</i><sub>2</sub>/<i>R</i><sub>1</sub></span><input type="range" min="0.2" max="6" step="0.05" value="3"></label></div>
+    <div class="out"></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="ex sub" id="ex8s2">
+  <div class="ex-h"><span class="tag">例題 8・類題 2</span><span class="src">多選</span></div>
+  <div class="q">
+   <div>
+    <p>如圖所示，兩空心金屬圓球殼，半徑分別為 \(r_1\) 及 \(r_2\)（\(r_1&lt;r_2\)），電量分別為 \(Q_1\) 及 \(Q_2\)（正電）且 \(\overline{OB}=r_1\)，\(\overline{OD}=r_2\)（\(r_A&lt;r_1&lt;r_C&lt;r_2&lt;r_E\)），以 \(V_A\) 表 A 點電位，其餘類推，下列敘述哪些正確？</p>
+    <ul class="opts col">
+     <li>(A) \(V_A=V_B\)</li>
+     <li>(B) \(V_C=\dfrac{k(Q_1+Q_2)}{r_C}\)</li>
+     <li>(C) B、D 兩點電位差 \(V_{BD}=kQ_1\left(\dfrac1{r_1}-\dfrac1{r_2}\right)\)</li>
+     <li>(D) 若以導線連接 B、D 後，則兩空心金屬圓球殼為等位體</li>
+     <li>(E) 承 (D)，連接後內球電量為 \(\dfrac{(Q_1+Q_2)\,r_1}{r_1+r_2}\)</li>
+    </ul>
+   </div>
+   <figure class="qfig"><svg viewBox="0 0 280 170" role="img" aria-label="同心球殼與 O、A、B、C、D、E 各點">
+    <circle class="ln" cx="100" cy="88" r="70"/><circle class="ln" cx="100" cy="88" r="36"/>
+    <path class="dsh" d="M100,88 H260"/>
+    <g class="fi"><circle cx="100" cy="88" r="2.5"/><circle cx="118" cy="88" r="2.5"/><circle cx="136" cy="88" r="2.5"/><circle cx="153" cy="88" r="2.5"/><circle cx="170" cy="88" r="2.5"/><circle cx="200" cy="88" r="2.5"/></g>
+    <text x="95" y="106" class="s">O</text><text x="113" y="106" class="s">A</text><text x="131" y="106" class="s">B</text><text x="148" y="80" class="s">C</text><text x="165" y="106" class="s">D</text><text x="196" y="106" class="s">E</text>
+    <text x="104" y="46" class="s">+Q₁</text><text x="150" y="20" class="s">+Q₂</text>
+   </svg></figure>
+  </div>
+  <button class="reveal" aria-expanded="false" aria-controls="sol8s2">顯示詳解</button>
+  <div class="sol" id="sol8s2" hidden>
+   <p class="ans">答案：(A)(C)(D)</p>
+   <ul class="chk">
+    <li><span class="ok">(A) ✓</span>　A 在內殼裡面，殼內電位處處相等，等於殼面 B 點的值：\(V_A=V_B=\dfrac{kQ_1}{r_1}+\dfrac{kQ_2}{r_2}\)。</li>
+    <li><span class="no">(B) ✗</span>　C 在兩殼之間，外殼的貢獻是定值 \(\dfrac{kQ_2}{r_2}\)：\(V_C=\dfrac{kQ_1}{r_C}+\dfrac{kQ_2}{r_2}\)。</li>
+    <li><span class="ok">(C) ✓</span>　\(V_D=\dfrac{k(Q_1+Q_2)}{r_2}\)，所以 \(V_{BD}=V_B-V_D=\dfrac{kQ_1}{r_1}-\dfrac{kQ_1}{r_2}=kQ_1\left(\dfrac1{r_1}-\dfrac1{r_2}\right)\)。</li>
+    <li><span class="ok">(D) ✓</span>　導線相連後兩殼成為同一個導體，靜電平衡時是等位體。</li>
+    <li><span class="no">(E) ✗</span>　兩殼之間的電場只由內殼電荷產生，\(E=\dfrac{kQ_{\text{內}}}{r^2}\)。等位體要求 B、D 無電位差，兩殼之間就必須 \(E=0\)，所以 \(Q_{\text{內}}=0\)：電荷全部跑到外殼。\(\dfrac{(Q_1+Q_2)r_1}{r_1+r_2}\) 是「兩球相距甚遠」才適用的分配公式。</li>
+   </ul>
+   <div class="sim" data-sim="ex8s2">
+    <div class="fig" style="height:340px"><canvas></canvas></div>
+    <div class="ctl"><button class="sm on" data-m="0">連接前</button><button class="sm" data-m="1">以導線連接 B、D 後</button></div>
+    <div class="out"></div>
+   </div>
+   <p class="note">圖中取 \(r_1=1\)、\(r_2=2\)、\(Q_2=1.5\,Q_1\)。連接後兩殼之間的電位變成水平線，內殼電量歸零。</p>
+  </div>
+ </section>
+</section>
+
+<p class="foot">Claude 版｜屬於 <a href="https://addielu-phy.github.io/claude-sims/">claude-sims 互動物理模擬總庫</a>。題目取自高雄中學物理講義第 12 章靜電學 §12-3 的例題與類題，圖依原題重繪；答案均已逐題驗算，檢查紀錄見 <a href="https://github.com/addielu-phy/claude-sims/tree/main/potential-12-3-claude">GitHub</a>。模擬採簡化單位，數值以文字標示。MIT License。</p>
+</main>
+<script src="12-3_sims_Claude.js"></script>
+</body>
+</html>
