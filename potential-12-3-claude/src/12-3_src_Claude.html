@@ -105,6 +105,7 @@ svg text.s{font-size:12px}
 svg text.w{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:central;font-size:13px}
 .foot{padding:28px 0 48px;color:var(--mute);font-size:14px}
 .err{position:absolute;inset:auto 0 0 0;color:var(--pos);font-size:14px;padding:6px}
+@media(max-width:600px){.katex-display .katex{font-size:1em}}
 @media(max-width:760px){.hero,.q{grid-template-columns:minmax(0,1fr)}.hero .fig{min-height:300px}.sim .fig{height:300px}.src{margin-left:0;width:100%}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 @media print{.idx,button,.sim{display:none!important}.sol[hidden]{display:block!important}}
@@ -173,8 +174,8 @@ svg text.w{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:centra
   <p>功只由起點與終點的電位決定，和走哪一條路徑無關。</p>
   <h3>(1) A → C</h3>
   <p>點電荷的電位 \(V=\dfrac{kQ}{r}\)：</p>
-  \[V_A=\frac{(9.0\times10^{9})(-2\times10^{-6})}{5}=-3.6\times10^{3}\ \mathrm{V},\qquad V_C=\frac{(9.0\times10^{9})(-2\times10^{-6})}{15}=-1.2\times10^{3}\ \mathrm{V}\]
-  \[W_{A\to C}=q\,(V_C-V_A)=(4.0\times10^{-3})\big[(-1.2\times10^{3})-(-3.6\times10^{3})\big]=9.6\ \mathrm{J}\]
+  \[\begin{aligned}V_A&=\frac{(9.0\times10^{9})(-2\times10^{-6})}{5}\\&=-3.6\times10^{3}\ \mathrm{V}\\ V_C&=\frac{(9.0\times10^{9})(-2\times10^{-6})}{15}\\&=-1.2\times10^{3}\ \mathrm{V}\end{aligned}\]
+  \[\begin{aligned}V_C-V_A&=(-1.2+3.6)\times10^{3}\\&=2.4\times10^{3}\ \mathrm V\\ W_{A\to C}&=q\,(V_C-V_A)\\&=(4.0\times10^{-3})(2.4\times10^{3})=9.6\ \mathrm{J}\end{aligned}\]
   <p>物理意義：\(Q\) 為負、\(q\) 為正，彼此吸引。把 \(q\) 從 5 m 拉到 15 m，外力要對抗吸引力，所以作正功。</p>
   <h3>(2) A → C → B</h3>
   <p>A、B 與 \(Q\) 的距離都是 5 m，在同一條等位線上，\(V_B=V_A\)：</p>
@@ -200,8 +201,8 @@ svg text.w{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:centra
    <p class="ans">答案：(B)</p>
    <h3>觀念</h3>
    <p>緩慢移動，外力作功等於系統電位能的增加；兩點電荷系統 \(U(r)=\dfrac{kq_1q_2}{r}\)，與 \(\dfrac1r\) 成正比。</p>
-   \[W=U(d)-U(2d)=kq_1q_2\left(\frac1d-\frac1{2d}\right)=\frac{kq_1q_2}{2d}\]
-   \[W'=U\!\left(\tfrac d5\right)-U(d)=kq_1q_2\left(\frac5d-\frac1d\right)=\frac{4kq_1q_2}{d}=8W\]
+   \[\begin{aligned}W&=U(d)-U(2d)\\&=kq_1q_2\left(\frac1d-\frac1{2d}\right)=\frac{kq_1q_2}{2d}\end{aligned}\]
+   \[\begin{aligned}W'&=U\!\left(\tfrac d5\right)-U(d)\\&=kq_1q_2\left(\frac5d-\frac1d\right)=\frac{4kq_1q_2}{d}=8W\end{aligned}\]
    <p>重點是比較 \(\dfrac1r\) 的變化量：\(\dfrac1d-\dfrac1{2d}=\dfrac1{2d}\)，\(\dfrac5d-\dfrac1d=\dfrac4d\)，正好 8 倍。若兩電荷為異性，\(W\) 為負值，但比值仍是 8。</p>
    <div class="sim" data-sim="ex1s">
     <div class="fig" style="height:320px"><canvas></canvas></div>
@@ -242,7 +243,7 @@ svg text.w{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:centra
   <p>注意：庫侖力 \(F=\dfrac{kQ^2}{x^2}\) 隨距離變小，加速度不固定，不能用等加速度公式，要用能量。</p>
   <h3>計算</h3>
   \[\frac{kQ^2}{r}+0=\frac{kQ^2}{8r}+\frac12mv^2\]
-  \[\frac12mv^2=\frac{7kQ^2}{8r}\quad\Rightarrow\quad v=\sqrt{\frac{7kQ^2}{4mr}}=\frac{Q}{2}\sqrt{\frac{7k}{mr}}\]
+  \[\begin{aligned}&\frac12mv^2=\frac{7kQ^2}{8r}\\ \Rightarrow\ &v=\sqrt{\frac{7kQ^2}{4mr}}=\frac{Q}{2}\sqrt{\frac{7k}{mr}}\end{aligned}\]
   <p class="note">補充：若跑到無窮遠，\(v_\infty=Q\sqrt{\dfrac{2k}{mr}}\)；到 \(8r\) 時速率已是 \(v_\infty\) 的 \(\sqrt{7/8}\approx94\%\)。</p>
   <div class="sim" data-sim="ex2">
    <div class="fig" style="height:360px"><canvas></canvas></div>
@@ -279,14 +280,14 @@ svg text.w{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:centra
    <p>軸上距環心 \(x\) 處，環上每一小段電荷到該點的距離都是 \(\sqrt{R^2+x^2}\)；電位是純量，直接相加：</p>
    \[U(x)=\frac{kQq}{\sqrt{R^2+x^2}}\]
    <p>質點 A：\(Q\) 與 \(q\) 異號，\(U_A(x)=-\dfrac{k|Qq|}{\sqrt{R^2+x^2}}\)，O 點是位能谷底。</p>
-   \[U_A(O)=-\frac{k|Qq|}{R},\qquad U_A(P)=-\frac{k|Qq|}{\sqrt{R^2+3R^2}}=-\frac{k|Qq|}{2R}\]
+   \[\begin{aligned}U_A(O)&=-\frac{k|Qq|}{R}\\ U_A(P)&=-\frac{k|Qq|}{\sqrt{R^2+3R^2}}=-\frac{k|Qq|}{2R}\end{aligned}\]
    <p>A 以 \(V\) 射出，到 P 速度為零：</p>
    \[\frac12mV^2=U_A(P)-U_A(O)=\frac{k|Qq|}{2R}\]
    <h3>(a) 逃到無窮遠</h3>
-   \[\frac12mv^2\ge 0-U_A(O)=\frac{k|Qq|}{R}=2\cdot\frac12mV^2\quad\Rightarrow\quad v=\sqrt2\,V\]
+   \[\begin{aligned}\frac12mv^2&\ge 0-U_A(O)=\frac{k|Qq|}{R}=2\cdot\frac12mV^2\\ \Rightarrow\ v&=\sqrt2\,V\end{aligned}\]
    <h3>(b) 改成 −q 的質點 B</h3>
    <p>B 與 \(Q\) 同號，\(U_B(x)=+\dfrac{k|Qq|}{\sqrt{R^2+x^2}}\)，O 是位能山頂（不穩定平衡，輕推就往外跑）：</p>
-   \[\frac12mv_P^2=U_B(O)-U_B(P)=\frac{k|Qq|}{R}-\frac{k|Qq|}{2R}=\frac{k|Qq|}{2R}=\frac12mV^2\quad\Rightarrow\quad v_P=V\]
+   \[\begin{aligned}\frac12mv_P^2&=U_B(O)-U_B(P)\\&=\frac{k|Qq|}{R}-\frac{k|Qq|}{2R}=\frac{k|Qq|}{2R}\\&=\frac12mV^2\\ \Rightarrow\ v_P&=V\end{aligned}\]
    <p>A 的位能谷與 B 的位能山上下對稱，O→P 的位能差大小相同，所以速率相同。</p>
    <div class="sim" data-sim="ring">
     <div class="fig" style="height:420px"><canvas></canvas></div>
@@ -329,9 +330,9 @@ svg text.w{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:centra
   <p>② 球外的電位如同電荷集中在球心：\(V(r)=\dfrac{kQ}{r}\)（\(r\ge R\)）。小球帶負電，被吸向球，從 4 m 到 3 m 一路加速。</p>
   <p>所以先用力學能守恆求進入孔道時的速率，再用等速運動求時間。</p>
   <h3>進入孔道時的速率</h3>
-  \[V(4)=\frac{(9\times10^{9})(0.2)}{4}=4.5\times10^{8}\ \mathrm V,\qquad V(3)=\frac{(9\times10^{9})(0.2)}{3}=6.0\times10^{8}\ \mathrm V\]
-  \[\frac12mv^2=-\Delta U=-q\,\big[V(3)-V(4)\big]=-(-1\times10^{-6})(1.5\times10^{8})=150\ \mathrm J\]
-  \[v=\sqrt{\frac{2(150)}{3\times10^{-8}}}=\sqrt{1\times10^{10}}=1\times10^{5}\ \mathrm{m/s}\]
+  \[\begin{aligned}V(4)&=\frac{(9\times10^{9})(0.2)}{4}=4.5\times10^{8}\ \mathrm V\\ V(3)&=\frac{(9\times10^{9})(0.2)}{3}=6.0\times10^{8}\ \mathrm V\end{aligned}\]
+  \[\begin{aligned}\frac12mv^2&=-\Delta U=-q\,\big[V(3)-V(4)\big]\\&=-(-1\times10^{-6})(1.5\times10^{8})=150\ \mathrm J\end{aligned}\]
+  \[\begin{aligned}v&=\sqrt{\frac{2(150)}{3\times10^{-8}}}=\sqrt{1\times10^{10}}\\&=1\times10^{5}\ \mathrm{m/s}\end{aligned}\]
   <h3>穿越時間</h3>
   \[t=\frac{2R}{v}=\frac{6}{1\times10^{5}}=6\times10^{-5}\ \mathrm s\]
   <p class="note">補充：穿出另一面後小球又被拉回而減速，在 −4 m 與 +4 m 之間來回振盪（不是簡諧運動，因為球外的力與 \(1/r^2\) 成正比，球內為零）。</p>
@@ -390,15 +391,15 @@ svg text.w{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:centra
   \[\frac{kQ^2}{b^2}=\frac{mv^2}{b}\quad\Rightarrow\quad v=\sqrt{\frac{kQ^2}{mb}}\]
   <h3>(2) 角動量守恆與它的量值、方向</h3>
   <p>庫侖力沿兩電荷連線（連心力），對 \(+Q\) 的力矩為零，所以 \(-Q\) 對 \(+Q\) 的角動量守恆：</p>
-  \[\vec\tau=\vec r\times\vec F=0\quad(\vec F\parallel\vec r)\qquad\Rightarrow\qquad \vec L=\vec r\times m\vec v=\text{定值}\]
+  \[\begin{aligned}&\vec\tau=\vec r\times\vec F=0\quad(\vec F\parallel\vec r)\\ \Rightarrow\ &\vec L=\vec r\times m\vec v=\text{定值}\end{aligned}\]
   <p>射出點 \(\vec v\perp\vec r\)，所以 \(L=mv_0b\)。方向：\(\vec r\)（由 \(+Q\) 指向 \(-Q\)）向上、\(\vec v\) 向右，由右手定則 \(\vec r\times\vec v\) <b>垂直進入紙面</b>（\(-Q\) 順時針繞行）。</p>
-  <p>若要用 \(a\)、\(b\) 表示：射出點與 A 點的速度都和連線垂直，</p>
-  \[\text{角動量守恆：}\ mv_0b=mv_Aa\qquad \text{力學能守恆：}\ \frac12mv_0^2-\frac{kQ^2}{b}=\frac12mv_A^2-\frac{kQ^2}{a}\]
+  <p>若要用 \(a\)、\(b\) 表示：射出點與 A 點的速度都和連線垂直，由角動量守恆（第一式）與力學能守恆（第二式）：</p>
+  \[\begin{aligned}mv_0b&=mv_Aa\\ \frac12mv_0^2-\frac{kQ^2}{b}&=\frac12mv_A^2-\frac{kQ^2}{a}\end{aligned}\]
   <p>把 \(v_A=\dfrac{v_0b}{a}\) 代入能量式：</p>
-  \[\frac12mv_0^2\cdot\frac{(a-b)(a+b)}{a^2}=kQ^2\cdot\frac{a-b}{ab}\quad\Rightarrow\quad v_0^2=\frac{2kQ^2a}{mb(a+b)}\]
+  \[\begin{aligned}&\frac12mv_0^2\cdot\frac{(a-b)(a+b)}{a^2}=kQ^2\cdot\frac{a-b}{ab}\\ \Rightarrow\ &v_0^2=\frac{2kQ^2a}{mb(a+b)}\end{aligned}\]
   \[L=mv_0b=\sqrt{\frac{2abmkQ^2}{a+b}}\]
   <h3>(3) 代入 \(v_0\)</h3>
-  \[\frac{3kQ^2}{2mb}=\frac{2kQ^2a}{mb(a+b)}\quad\Rightarrow\quad 3(a+b)=4a\quad\Rightarrow\quad a=3b\]
+  \[\begin{aligned}&\frac{3kQ^2}{2mb}=\frac{2kQ^2a}{mb(a+b)}\\ \Rightarrow\ &3(a+b)=4a\quad\Rightarrow\quad a=3b\end{aligned}\]
   \[v_A=\frac{v_0b}{a}=\frac{v_0}{3}\]
   <div class="sim" data-sim="ex4">
    <div class="fig" style="height:420px"><canvas></canvas></div>
@@ -473,9 +474,9 @@ svg text.w{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:centra
     <li><span class="ok">(C) ✓</span>　庫侖力為連心力，對 \(Q\) 的力矩為零，\(q\) 對 \(Q\) 的角動量守恆。</li>
     <li><span class="ok">(D) ✓</span>　力學能守恆：</li>
    </ul>
-   \[\frac12mv^2=\frac12m\left(\frac v2\right)^2+\frac{kQq}{d}\quad\Rightarrow\quad\frac{kQq}{d}=\frac38mv^2\quad\Rightarrow\quad d=\frac{8kQq}{3mv^2}\]
+   \[\begin{aligned}&\frac12mv^2=\frac12m\left(\frac v2\right)^2+\frac{kQq}{d}\\ \Rightarrow\ &\frac{kQq}{d}=\frac38mv^2\quad\Rightarrow\quad d=\frac{8kQq}{3mv^2}\end{aligned}\]
    <ul class="chk"><li><span class="ok">(E) ✓</span>　在最近點 P，速度與連線 QP 垂直；庫侖力沿 QP（指離 Q），完全垂直於速度，只改變方向，就是向心力。曲率中心在遠離 Q 的一側。</li></ul>
-   \[\frac{kQq}{d^2}=\frac{m(v/2)^2}{\rho}\quad\Rightarrow\quad\rho=\frac{mv^2d^2}{4kQq}=\frac{mv^2}{4kQq}\cdot\frac{64k^2Q^2q^2}{9m^2v^4}=\frac{16kQq}{9mv^2}\]
+   \[\begin{aligned}\frac{kQq}{d^2}&=\frac{m(v/2)^2}{\rho}\\ \Rightarrow\ \rho&=\frac{mv^2d^2}{4kQq}\\&=\frac{mv^2}{4kQq}\cdot\frac{64k^2Q^2q^2}{9m^2v^4}=\frac{16kQq}{9mv^2}\end{aligned}\]
    <p class="note">補充：由角動量守恆 \(mvb=m\dfrac v2d\)，瞄準距離 \(b=\dfrac d2=\dfrac{4kQq}{3mv^2}\)。模擬預設就用這個 \(b\)。</p>
    <div class="sim" data-sim="scat">
     <div class="fig" style="height:400px"><canvas></canvas></div>
@@ -580,9 +581,8 @@ svg text.w{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:centra
    <p class="ans">答案：\(V_A=\dfrac{k(q_1+q_2)}{r_A}\)，\(V_B=\dfrac{kq_1}{r_B}+\dfrac{kq_2}{r_2}\)，\(V_C=\dfrac{kq_1}{r_1}+\dfrac{kq_2}{r_2}\)</p>
    <h3>規則：逐殼相加</h3>
    <p>點在某殼之外，該殼貢獻 \(\dfrac{kq}{r}\)（用點到球心的距離）；點在某殼之內，該殼貢獻固定值 \(\dfrac{kq}{R}\)（用殼的半徑）。</p>
-   \[V_A=\frac{kq_1}{r_A}+\frac{kq_2}{r_A}=\frac{k(q_1+q_2)}{r_A}\qquad(\text{A 在兩殼外})\]
-   \[V_B=\frac{kq_1}{r_B}+\frac{kq_2}{r_2}\qquad(\text{B 在內殼外、外殼內})\]
-   \[V_C=\frac{kq_1}{r_1}+\frac{kq_2}{r_2}\qquad(\text{C 在兩殼內})\]
+   <p>A 在兩殼外，B 在內殼外、外殼內，C 在兩殼內：</p>
+   \[\begin{aligned}V_A&=\frac{kq_1}{r_A}+\frac{kq_2}{r_A}=\frac{k(q_1+q_2)}{r_A}\\ V_B&=\frac{kq_1}{r_B}+\frac{kq_2}{r_2}\\ V_C&=\frac{kq_1}{r_1}+\frac{kq_2}{r_2}\end{aligned}\]
    <div class="sim" data-sim="ex6s1">
     <div class="fig" style="height:340px"><canvas></canvas></div>
     <div class="ctl"><label><span>位置 <i>r</i></span><input type="range" min="0" max="3.2" step="0.01" value="2.8"></label></div>
@@ -615,9 +615,12 @@ svg text.w{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:centra
    <h3>先找電荷分布</h3>
    <p>金屬殼靜電平衡、殼體內 \(E=0\)：殼的內壁感應 \(-Q\)，外壁剩下 \(-2Q-(-Q)=-Q\)。</p>
    <h3>電位（\(x\) 為到球心的距離）</h3>
-   \[x\ge6r:\quad V=\frac{k(Q-Q-Q)}{x}=-\frac{kQ}{x}\]
-   \[3r\le x\le6r:\quad V=-\frac{kQ}{6r}\]
-   \[r\le x\le3r:\quad V=\frac{kQ}{x}+\frac{k(-Q)}{3r}+\frac{k(-Q)}{6r}=\frac{kQ}{x}-\frac{kQ}{2r}\]
+   <p>殼外 \(x\ge6r\)：</p>
+   \[V=\frac{k(Q-Q-Q)}{x}=-\frac{kQ}{x}\]
+   <p>殼體內 \(3r\le x\le6r\)：</p>
+   \[V=-\frac{kQ}{6r}\]
+   <p>空腔內 \(r\le x\le3r\)：</p>
+   \[\begin{aligned}V&=\frac{kQ}{x}+\frac{k(-Q)}{3r}+\frac{k(-Q)}{6r}\\&=\frac{kQ}{x}-\frac{kQ}{2r}\end{aligned}\]
    <h3>力學能守恆</h3>
    <p>由無窮遠靜止釋放，力學能為零：\(\dfrac12mv^2+qV(x)=0\)。最接近球心時 \(v=0\)，即 \(V(x)=0\)：</p>
    \[\frac{kQ}{x}-\frac{kQ}{2r}=0\quad\Rightarrow\quad x=2r\]
@@ -672,7 +675,7 @@ svg text.w{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:centra
    <text x="330" y="56" class="s">E 由 + 板指向 − 板</text><text x="330" y="76" class="s">電子受力指向 + 板</text>
   </svg></div>
   \[a=\frac{eV_2}{md},\qquad t_1=\frac{L_1}{v_0}\]
-  \[y_1=\frac12at_1^2=\frac{eV_2L_1^2}{2mdv_0^2}=\frac{V_2L_1^2}{4dV_1},\qquad \tan\theta=\frac{at_1}{v_0}=\frac{V_2L_1}{2dV_1}\]
+  \[\begin{aligned}y_1&=\frac12at_1^2=\frac{eV_2L_1^2}{2mdv_0^2}=\frac{V_2L_1^2}{4dV_1}\\ \tan\theta&=\frac{at_1}{v_0}=\frac{V_2L_1}{2dV_1}\end{aligned}\]
   <h3>出板後：直線前進</h3>
   \[Y=y_1+L_2\tan\theta=\frac{V_2L_1}{2dV_1}\left(\frac{L_1}{2}+L_2\right)\]
   <p>\(Y\propto V_2\)：只有 \(V_2\) 加倍會讓 \(Y\) 恰為兩倍。\(V_1\) 或 \(d\) 加倍，\(Y\) 減半；\(L_1\) 或 \(L_2\) 加倍，\(Y\) 變大但不是剛好兩倍。</p>
@@ -761,7 +764,7 @@ svg text.w{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:centra
    <p class="ans">答案：\(R_1:R_2=1:3\)</p>
    <p>依講義的模型，把兩球看成各自孤立（電位 \(\dfrac{kQ}{R}\)）、以導線相連。由 \(Q=\dfrac{RV}{k}\) 與電荷守恆：</p>
    \[V'=\frac{k(Q_1+Q_2)}{R_1+R_2}=\frac{R_1V_1+R_2V_2}{R_1+R_2}\]
-   \[4V=\frac{R_1V+R_2(5V)}{R_1+R_2}\quad\Rightarrow\quad 4R_1+4R_2=R_1+5R_2\quad\Rightarrow\quad R_2=3R_1\]
+   \[\begin{aligned}4V&=\frac{R_1V+R_2(5V)}{R_1+R_2}\\ \Rightarrow\ 4R_1+4R_2&=R_1+5R_2\\ \Rightarrow\ R_2&=3R_1\end{aligned}\]
    <p>最後電位是「以半徑為權重的加權平均」，像槓桿的支點：\(4V\) 離 \(5V\) 較近，所以 \(5V\) 那顆球比較大。</p>
    <div class="sim" data-sim="lever">
     <div class="fig" style="height:220px"><canvas></canvas></div>
