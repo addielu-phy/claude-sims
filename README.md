@@ -13,6 +13,7 @@
 | [torque-lever](torque-lever/) | 國中 2-5 力矩與槓桿原理：力臂偵測器、米尺槓桿、三種槓桿分類器＋七個情境例題 | <https://addielu-phy.github.io/claude-sims/torque-lever/> |
 | [earth-ch5-6](earth-ch5-6/) | 國三地科 CH5–6（地球的環境、板塊運動與岩層的祕密）：9 張重點圖＋15 題會考／基測真題互動詳解 | <https://addielu-phy.github.io/claude-sims/earth-ch5-6/> |
 | [kh-exam-index](kh-exam-index/) | 高雄六校國三上第二次段考考古題索引（112–114 學年度），標出自然科可用卷 | <https://addielu-phy.github.io/claude-sims/kh-exam-index/> |
+| [ch3-work-energy-handout](ch3-work-energy-handout/) | 國三理化第三章「功與能」自編講義動態版：34 頁版面與原講義相同，113 張圖全部改成動畫（功、動能、位能、力學能守恆、功率、力矩、槓桿、輪軸、滑輪、齒輪、斜面、螺旋） | <https://addielu-phy.github.io/claude-sims/ch3-work-energy-handout/> |
 
 ## 結構
 
