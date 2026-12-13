@@ -18,7 +18,7 @@ const close = (a, b, tol) => Math.abs(a - b) <= tol;
 const { PITCH, D2R } = M;
 
 // ---- 0. 文字與編碼 ----
-ok(!html.includes('�'), '頁面沒有 U+FFFD 替代字元');
+ok(!html.includes('\uFFFD'), '頁面沒有 U+FFFD 替代字元');
 ok(/<meta charset="utf-8">/.test(html), '宣告 UTF-8');
 ok((html.match(/Claude 版/g) || []).length >= 3, '標題、徽章、頁尾都標示 Claude 版');
 
