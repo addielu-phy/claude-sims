@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>光碟彩線模擬（Claude 版）｜盧政良</title>
+<meta name="description" content="光碟彩線模擬（Claude 版）：Team Galileo「光碟彩線」科展作品的三維光柵模擬，可擺放光源與相機看彩線，並比較簡報公式與 20 組顏色數據。由 Claude 製作。">
+<link rel="icon" href="https://addielu-phy.github.io/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a darkroom bench — controls on the left, two "photographs" of the disc (camera view, top view) on the right, then the formula check and the deck's data. */
+:root{
+  --bg:#f1f2f5; --surface:#ffffff; --ink:#15171f; --ink-2:#454a5a; --muted:#7c8193; --line:#dadde6; --grid:#eceef3;
+  --accent:#0f6f86; --accent-soft:#dcf0f4; --scene:#121318; --scene-ink:#a9adbb;
+  --good:#22744a; --good-soft:#e1f2e8; --warn:#9a5a07; --warn-soft:#fbefdc; --deck:#b0471f;
+  --f-display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1015; --surface:#181a22; --ink:#eceef5; --ink-2:#b4b8c8; --muted:#7e8396; --line:#2b2e3b; --grid:#21242e;
+  --accent:#53c2d9; --accent-soft:#12303a; --scene:#08090c; --scene-ink:#8d91a0;
+  --good:#5fc78d; --good-soft:#15291e; --warn:#e6a75a; --warn-soft:#2e2312; --deck:#f08a62; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1015; --surface:#181a22; --ink:#eceef5; --ink-2:#b4b8c8; --muted:#7e8396; --line:#2b2e3b; --grid:#21242e;
+  --accent:#53c2d9; --accent-soft:#12303a; --scene:#08090c; --scene-ink:#8d91a0;
+  --good:#5fc78d; --good-soft:#15291e; --warn:#e6a75a; --warn-soft:#2e2312; --deck:#f08a62; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+img{max-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.3}
+h1{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:.02em}
+h2{font-size:22px}
+h3{font-size:16px;font-family:var(--f-body);font-weight:700}
+p{margin:0}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;font-weight:500;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cbadge{display:inline-block;letter-spacing:.04em;text-transform:none;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)}
+.lede{max-width:70ch;color:var(--ink-2)}
+header{display:flex;flex-direction:column;gap:10px}
+.formula{font-family:var(--f-mono);font-size:13px;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;max-width:100%;overflow-x:auto;white-space:nowrap;align-self:flex-start}
+section{display:flex;flex-direction:column;gap:16px}
+.sec-head{display:flex;flex-direction:column;gap:6px}
+.sec-head p{max-width:74ch;color:var(--ink-2)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
+.bench{display:grid;grid-template-columns:minmax(260px,310px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:880px){.bench{grid-template-columns:minmax(0,1fr)}}
+.controls{display:flex;flex-direction:column;gap:16px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}
+@media (max-width:880px){.controls{position:static}}
+.grp{display:flex;flex-direction:column;gap:10px}
+.grp-title{font-size:12px;letter-spacing:.1em;color:var(--muted);font-weight:500}
+.ctl{display:flex;flex-direction:column;gap:2px}
+.ctl-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ctl label{font-weight:500;font-size:14px}
+.val{font-family:var(--f-mono);font-size:14px;color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+.sub{font-size:12px;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent);height:22px}
+input[type=range]:disabled{opacity:.4}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:4px}
+.seg button{font:500 13px/1.2 var(--f-body);padding:7px 4px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink-2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--ink-2)}
+.check input{margin-top:4px;accent-color:var(--accent)}
+.divider{height:1px;background:var(--line)}
+.out{display:flex;flex-direction:column;gap:16px;min-width:0}
+.views{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+@media (max-width:620px){.views{grid-template-columns:minmax(0,1fr)}}
+.view{background:var(--scene);border-radius:var(--r);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.view canvas{display:block;width:100%;height:auto}
+.view .cap{position:absolute;left:10px;top:8px;font:12px var(--f-mono);color:var(--scene-ink);pointer-events:none}
+.readouts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px 20px}
+.ro{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ro dt{font-size:12px;color:var(--muted)}
+.ro dd{margin:0;font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chipc{width:16px;height:16px;border-radius:4px;display:inline-block;border:1px solid var(--line);flex:none}
+.deck{color:var(--deck)}
+.chart-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:18px;height:10px;border-radius:2px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+@media (max-width:560px){#lamplot text,#phiplot text{font-size:18px}}
+.note{font-size:13px;color:var(--muted);max-width:82ch}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+th{font-size:12px;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:none}
+td .mono,.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.cellc{display:flex;align-items:center;gap:8px}
+.pill{display:inline-block;font-size:11px;padding:2px 7px;border-radius:999px;font-weight:500}
+.pill.ok{background:var(--good-soft);color:var(--good)}
+.pill.no{background:var(--warn-soft);color:var(--warn)}
+.pill.na{background:var(--grid);color:var(--muted)}
+.load{font:500 12px var(--f-body);padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink-2);cursor:pointer}
+.load:hover{border-color:var(--accent);color:var(--accent)}
+.score{display:flex;flex-wrap:wrap;gap:12px}
+.score div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;display:flex;flex-direction:column;gap:2px;min-width:180px}
+.score b{font-family:var(--f-mono);font-size:24px}
+.score span{font-size:12px;color:var(--muted)}
+.findings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+@media (max-width:760px){.findings{grid-template-columns:minmax(0,1fr)}}
+.finding{padding:16px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.finding p{color:var(--ink-2);font-size:14px}
+.next{display:flex;flex-direction:column;gap:10px;margin:0;padding-left:1.2em}
+.next li{color:var(--ink-2);max-width:80ch}
+.next li b{color:var(--ink)}
+.assume{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px;max-width:92ch}
+.credit{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}
+.credit a{color:var(--accent);text-decoration:none}
+.credit a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow"><span>科展作品模擬 · MOC2025 · Team Galileo</span><span class="cbadge">Claude 版</span></div>
+  <h1>光碟彩線模擬</h1>
+  <p class="lede">在暗室裡用點光源照 CD 或 DVD，碟面上會出現一條穿過圓心的彩色直線。這裡用三維的光柵方程式直接算：給定光源和相機的位置，碟面上每一點會把哪些波長送進相機。同時把簡報使用的公式放在旁邊比較，並重算簡報裡的 20 組顏色數據。</p>
+  <div class="formula">(û<sub>S</sub> + û<sub>O</sub>)<sub>∥</sub> = (mλ / d) · r̂　　û<sub>S</sub>、û<sub>O</sub>：碟面上一點指向光源、相機的單位向量；∥：碟面內分量；r̂：該點的徑向</div>
+</header>
+
+<section id="bench">
+  <div class="sec-head">
+    <h2>模擬台</h2>
+    <p>軌道是同心圓，每一小段都像一片直線光柵，週期 d 沿徑向。只有當 û<sub>S</sub>+û<sub>O</sub> 的碟面分量剛好指向徑向時，那一點才會把光繞射進相機，這些點連起來就是彩線；分量的大小決定波長。預設是簡報 p.41 的第一欄：DVD、θ = 60°、φ = 20°。</p>
+  </div>
+  <div class="bench">
+    <div class="panel controls">
+      <div class="grp">
+        <div class="grp-title">碟片與光源</div>
+        <div class="seg" id="disk"><button data-v="CD">CD 1.6 μm</button><button data-v="DVD" aria-pressed="true">DVD 0.74 μm</button><button data-v="BD">BD 0.32 μm</button></div>
+        <div class="seg" id="src"><button data-v="lamp" aria-pressed="true">鎢絲燈</button><button data-v="led">白光 LED</button><button data-v="r650">紅雷射</button><button data-v="g532">綠雷射</button><button data-v="v405">紫雷射</button></div>
+      </div>
+      <div class="divider"></div>
+      <div class="grp">
+        <div class="grp-title">光源位置</div>
+        <div class="ctl"><div class="ctl-top"><label for="sb">仰角 β（θ = 90° − β）</label><span class="val" id="sbv"></span></div><input type="range" id="sb" min="0" max="85" step="0.5" value="30"></div>
+        <div class="ctl"><div class="ctl-top"><label for="sa">方位角</label><span class="val" id="sav"></span></div><input type="range" id="sa" min="-90" max="90" step="1" value="20"></div>
+        <div class="ctl"><div class="ctl-top"><label for="sd">距碟心</label><span class="val" id="sdv"></span></div><input type="range" id="sd" min="150" max="3000" step="10" value="600"></div>
+      </div>
+      <div class="divider"></div>
+      <div class="grp">
+        <div class="grp-title">相機位置</div>
+        <label class="check"><input type="checkbox" id="sym" checked><span>與光源對稱（簡報 p.28 的假設：同仰角，方位角相反，此時 φ ＝ 光源方位角）</span></label>
+        <div class="ctl"><div class="ctl-top"><label for="ob">仰角</label><span class="val" id="obv"></span></div><input type="range" id="ob" min="2" max="85" step="0.5" value="30"></div>
+        <div class="ctl"><div class="ctl-top"><label for="oa">方位角</label><span class="val" id="oav"></span></div><input type="range" id="oa" min="-90" max="90" step="1" value="-20"></div>
+        <div class="ctl"><div class="ctl-top"><label for="od">距碟心</label><span class="val" id="odv"></span></div><input type="range" id="od" min="150" max="3000" step="10" value="600"></div>
+      </div>
+      <div class="divider"></div>
+      <div class="grp">
+        <div class="ctl"><div class="ctl-top"><label for="ss">光源大小（角半徑）</label><span class="val" id="ssv"></span></div><input type="range" id="ss" min="0.1" max="3" step="0.1" value="0.5"></div>
+        <label class="check"><input type="checkbox" id="mw"><span>高階繞射較弱（強度 ∝ 1/m²）；不勾＝各階同強度</span></label>
+      </div>
+    </div>
+
+    <div class="out">
+      <div class="views">
+        <div class="view"><canvas id="cam" width="480" height="320"></canvas><span class="cap">相機看到的</span></div>
+        <div class="view"><canvas id="top" width="320" height="320"></canvas><span class="cap">俯視</span></div>
+      </div>
+      <div class="panel"><dl class="readouts" id="ro" style="margin:0"></dl></div>
+      <div class="panel">
+        <div class="chart-head"><h3>沿著彩線的波長</h3>
+          <div class="legend"><span><i class="sw" style="background:linear-gradient(90deg,#7a3cff,#2f6bff,#21c47a,#f2d33b,#ff4b2f)"></i>可見光（線色＝該波長的顏色）</span><span><i class="sw" style="height:2px;background:var(--muted)"></i>不可見</span></div></div>
+        <svg id="lamplot" viewBox="0 0 680 260" role="img" aria-label="沿彩線位置的各階波長"></svg>
+        <p class="note">橫軸是沿彩線的位置，正值為靠近光源與相機的一側。光源和相機只在有限距離時，兩側的角度不同，同一階的波長也就不同，這就是簡報 p.44 看到「碟片兩側顏色不一樣」的原因。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formula">
+  <div class="sec-head">
+    <h2>兩個公式</h2>
+    <p>簡報用的是 λ<sub>M</sub> = d cosβ / (M cosα)，其中 sinα = sinθ sinφ。依簡報自己的對稱幾何（光源與相機同仰角、方位角相反），光柵方程式給出的是 λ<sub>m</sub> = 2d sinθ cosφ / m ＝ (2d/m)·√(cos²α − sin²β)。兩者有兩個差別：少了因子 2（入射段和出射段都貢獻程差），以及對 φ 的依賴方向相反。</p>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <div class="chart-head"><h3 id="phititle">波長隨 φ 的變化</h3>
+        <div class="legend"><span><i class="sw" style="height:3px;background:var(--accent)"></i>光柵方程式</span><span><i class="sw" style="height:0;border-top:3px dashed var(--deck)"></i>簡報公式</span><span><i class="sw" style="background:var(--grid)"></i>可見光 380–780 nm</span></div></div>
+      <svg id="phiplot" viewBox="0 0 560 300" role="img" aria-label="兩個公式的波長對 φ"></svg>
+      <p class="note">碟片與 θ 跟著模擬台的設定。φ = 0 時（光源就在相機旁邊），簡報公式的每一條線剛好落在光柵方程式的偶數階上，奇數階則完全沒算到。</p>
+    </div>
+    <div class="panel">
+      <h3>一支雷射筆就能分辨</h3>
+      <p class="note" style="margin-top:6px">把雷射筆放在眼睛旁邊照 DVD（φ = 0），慢慢改變仰角。光束原路反射回來的仰角滿足 mλ = 2d cosβ；簡報公式預測的是 Mλ = d cosβ。</p>
+      <div class="table-wrap" style="margin-top:10px"><table id="littrow"></table></div>
+      <p class="note" style="margin-top:8px">標示「僅光柵方程式」的角度是決定性的測試：在那裡看到回射光點，就表示簡報公式少算了。CD 的其他雷射角度可在模擬台把光源換成雷射、方位角設 0 後自行找。</p>
+    </div>
+  </div>
+</section>
+
+<section id="data">
+  <div class="sec-head">
+    <h2>和簡報的 20 組數據對照</h2>
+    <p>每列依簡報標示的 θ、φ 與碟片，以鎢絲燈光譜（2800 K）、各階同強度，分別用兩個公式算出波長與顏色，和簡報回報的顏色比較。色相差在 45° 內算相符；飽和度太低（近乎白色）的兩列不計。點「載入」把該條件放到模擬台。</p>
+  </div>
+  <div class="score" id="score"></div>
+  <div class="table-wrap"><table id="tbl"></table></div>
+  <p class="note">p.35 三欄沒有標角度，這裡依簡報列出的理論波長反推為 β = 10°、20°、30°。p.34 的 RGB (32, 31, 163) 與 p.39 第一欄完全相同，照片本身是洋紅色，應是複製時沒改到。</p>
+</section>
+
+<section id="findings">
+  <div class="sec-head"><h2>模擬看出的事</h2></div>
+  <div class="findings">
+    <div class="finding"><h3>簡報公式不是光柵方程式的結果</h3><p>在簡報自己定義的對稱幾何下，正確結果是 λ = 2d sinθ cosφ / m。簡報公式少了因子 2，而且 φ 變大時預測波長變長，光柵方程式則是變短。p.15 的推導把 α 當成常數求相鄰軌道的程差，得到 d/cosα；實際上每一段路徑隨軌道位置的變化率是 d·cosα。</p></div>
+    <div class="finding"><h3>φ ≈ 0 時漏掉一半的階</h3><p>光源在相機旁邊時，簡報的第 M 階剛好等於正確的第 2M 階，所以只算到偶數階。DVD β = 25° 的照片是洋紅色：光柵方程式給 671 nm（紅）＋447 nm（藍），簡報只給 671 nm。CD β = 25° 也漏掉了 580 nm 和 414 nm。</p></div>
+    <div class="finding"><h3>現有數據分辨不出哪個公式對</h3><p>以色相相符計，簡報公式 8/18、光柵方程式（對稱擺放）7/18，兩者都不到一半。最可能的原因是相機實際並沒有放在和光源對稱的位置，而相機位置沒有記錄；在不知道 û<sub>O</sub> 的情況下，任何公式都無法檢驗。</p></div>
+    <div class="finding"><h3>「平分夾角」只在同仰角時成立</h3><p>彩線的方向是 û<sub>S</sub> 與 û<sub>O</sub> 在碟面上投影的向量和。光源與相機仰角相同時，它剛好是方位角的角平分線；仰角不同時就會偏向仰角低（投影較長）的一方。模擬台取消「對稱」後可以看到。</p></div>
+    <div class="finding"><h3>兩側顏色不同是近場效應</h3><p>簡報 p.44 觀察到 β 越大、兩側色差越大，這和模擬一致：DVD 二階、光源相機都在 60 cm、半徑 40 mm 處，β = 10° 時兩側只差 3 nm，30° 差 25 nm，45° 差 49 nm。距離拉遠，兩側就會趨於一致。</p></div>
+    <div class="finding"><h3>從照片 RGB 反推波長很脆弱</h3><p>(1, 254, 0)、(0, 2, 241) 這類近乎純色的值是感光元件飽和的跡象；相機自動白平衡會改變色相；同一條線上不同位置顏色不同，取哪個像素會影響結論。鎢絲燈在 450 nm 以下很弱，藍紫色的階數即使存在也很暗。</p></div>
+    <div class="finding"><h3>參數圖含有不可能的區域</h3><p>p.20、22 的 α–β 圖畫到 α + β > 90°，但由 sinα = sinθ sinφ ≤ sinθ 可知 α ≤ 90° − β，右上角那塊在幾何上不存在。另外 p.43 綠色那欄的「Corresponding wavelength 640–710」應是複製錯誤。</p></div>
+    <div class="finding"><h3>哪些地方做得好</h3><p>用球座標描述光源和相機、推出 sinθ sinφ = sinα、以及注意到兩側色差並歸因於角度差，方向都對。只要把出射端也寫成向量、套用三維光柵方程式，就能從同一套座標得到正確結果。</p></div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="sec-head"><h2>建議的下一步</h2></div>
+  <ul class="next">
+    <li><b>做雷射回射測試。</b>DVD＋650 nm 紅光雷射，雷射放在眼睛旁邊，光柵方程式預測回射仰角為 63.9°（m = 1）與 28.6°（m = 2），簡報公式只預測 28.6°。上方表格列了其他雷射和 CD 的角度。</li>
+    <li><b>每張照片都記錄相機的仰角、方位角與距離。</b>沒有 û<sub>O</sub>，波長就沒有唯一的理論值。最簡單是把相機固定在腳架上，只移動光源。</li>
+    <li><b>改測「哪裡亮」而不是「什麼顏色」。</b>用單色光源（雷射或單色 LED）時，模擬預測彩線只會在特定角度出現，或只亮其中一段；量角度或位置比判讀 RGB 可靠得多。</li>
+    <li><b>若要用顏色，固定白平衡並拍 RAW</b>，避免飽和；或用手機光譜儀直接量線上某點的光譜，對照模擬中該點的各階波長。</li>
+    <li><b>把近場效應定量。</b>固定 β，改變光源與相機距離，測兩側色差隨距離的變化，和模擬台的「沿著彩線的波長」圖比較。</li>
+  </ul>
+</section>
+
+<section>
+  <div class="sec-head"><h2>模型假設</h2></div>
+  <div class="assume">
+    <p>光柵：每一小段軌道視為直線反射光柵，週期 CD 1.6 μm、DVD 0.74 μm、BD 0.32 μm，資料區半徑 23–58 mm。忽略軌道曲率與坑的二維排列（坑沿軌道方向沒有固定週期，只造成散射背景）。</p>
+    <p>條件：(û<sub>S</sub>+û<sub>O</sub>) 的切向分量為 0、徑向分量 = mλ/d。線寬由光源角大小決定（高斯分佈）。另外畫出鏡面反射（m = 0）的白色亮點。</p>
+    <p>強度：預設各階同強度；實際各階效率取決於坑深與寬度，這裡只提供 1/m² 的粗略選項。光譜：鎢絲燈為 2800 K 黑體，白光 LED 為藍光晶片＋螢光粉，雷射譜寬 3 nm。顏色以 CIE 1931 配色函數換算 sRGB，亮度以畫面最亮點為準（類似相機自動曝光）。</p>
+  </div>
+</section>
+
+<footer class="credit">
+  <span>盧政良 · 科展作品模擬｜光碟彩線（<strong>Claude 版</strong> · 由 Claude 製作 · 2026-10-21）</span>
+  <span><a href="../">Claude 版總目錄</a>　·　<a href="https://addielu-phy.github.io/works.html">全部作品</a></span>
+</footer>
+</div>
+
+<script>
+// MODEL-START
+const PITCH={CD:1600,DVD:740,BD:320};
+const RIN=23,ROUT=58;
+const D2R=Math.PI/180;
+function g(x,mu,s1,s2){const s=x<mu?s1:s2;const z=(x-mu)/s;return Math.exp(-0.5*z*z);}
+function planck(l,T){const m=l*1e-9;return 1/(Math.pow(m,5)*(Math.exp(1.4388e-2/(m*T))-1));}
+const SRCF={lamp:l=>planck(l,2800)/planck(560,2800),led:l=>g(l,450,9.5,11)+0.55*g(l,555,45,68),
+  r650:l=>g(l,650,1.27,1.27),g532:l=>g(l,532,1.27,1.27),v405:l=>g(l,405,1.27,1.27)};
+function cmf(l){return[1.056*g(l,599.8,37.9,31.0)+0.362*g(l,442.0,16.0,26.7)-0.065*g(l,501.1,20.4,26.2),
+  0.821*g(l,568.8,46.9,40.5)+0.286*g(l,530.9,16.3,31.1),1.217*g(l,437.0,11.8,36.0)+0.681*g(l,459.0,26.0,13.8)];}
+const LUTSTEP=0.25,L0=360,L1=830,NL=Math.round((L1-L0)/LUTSTEP)+1;
+const LUT={};
+function buildLut(src){if(LUT[src])return LUT[src];const X=new Float32Array(NL),Y=new Float32Array(NL),Z=new Float32Array(NL);let tot=[0,0,0];
+  for(let i=0;i<NL;i++){const l=L0+i*LUTSTEP;const s=SRCF[src](l);const c=cmf(l);X[i]=s*c[0];Y[i]=s*c[1];Z[i]=s*c[2];tot[0]+=X[i];tot[1]+=Y[i];tot[2]+=Z[i];}
+  return LUT[src]={X,Y,Z,tot};}
+function sph(D,el,az){const e=el*D2R,a=az*D2R;return[D*Math.cos(e)*Math.cos(a),D*Math.cos(e)*Math.sin(a),D*Math.sin(e)];}
+// sum of unit vectors from P=(x,y,0) toward S and O
+function vsum(x,y,S,O){const sx=S[0]-x,sy=S[1]-y,sz=S[2],ox=O[0]-x,oy=O[1]-y,oz=O[2];
+  const ns=Math.hypot(sx,sy,sz),no=Math.hypot(ox,oy,oz);return[sx/ns+ox/no,sy/ns+oy/no,sz/ns+oz/no];}
+// XYZ of light diffracted into camera from a point with radial component vr, for pitch d
+function orderXYZ(vr,d,lut,mw,out){out[0]=out[1]=out[2]=0;const a=Math.abs(vr)*d;if(a<L0)return out;
+  const m0=Math.max(1,Math.ceil(a/L1)),m1=Math.floor(a/L0);
+  for(let m=m0;m<=m1;m++){const l=a/m;const f=(l-L0)/LUTSTEP;const i=Math.floor(f);if(i<0||i>=NL-1)continue;const t=f-i;const w=mw?1/(m*m):1;
+    out[0]+=w*(lut.X[i]*(1-t)+lut.X[i+1]*t);out[1]+=w*(lut.Y[i]*(1-t)+lut.Y[i+1]*t);out[2]+=w*(lut.Z[i]*(1-t)+lut.Z[i+1]*t);}
+  return out;}
+function visibleOrders(vr,d){const a=Math.abs(vr)*d;const r=[];for(let m=1;m<=40;m++){const l=a/m;if(l<380)break;if(l<=780)r.push([m,l]);}return r;}
+// find the line point at radius r on side (+1 toward v_par far-field direction, -1 opposite)
+function linePoint(r,S,O,side){const v0=vsum(0,0,S,O);if(Math.hypot(v0[0],v0[1])<1e-6)return null;
+  const base=Math.atan2(v0[1],v0[0])+(side>0?0:Math.PI);
+  const ft=psi=>{const x=r*Math.cos(psi),y=r*Math.sin(psi);const v=vsum(x,y,S,O);return -v[0]*Math.sin(psi)+v[1]*Math.cos(psi);};
+  let a=base-0.8,b=base+0.8,fa=ft(a),fb=ft(b);if(fa*fb>0)return null;
+  for(let k=0;k<50;k++){const c=(a+b)/2,fc=ft(c);if(fa*fc<=0){b=c;fb=fc;}else{a=c;fa=fc;}}
+  const psi=(a+b)/2,x=r*Math.cos(psi),y=r*Math.sin(psi);const v=vsum(x,y,S,O);return{psi,x,y,vr:v[0]*Math.cos(psi)+v[1]*Math.sin(psi)};}
+function deckLams(d,th,ph){const al=Math.asin(Math.sin(th*D2R)*Math.sin(ph*D2R));const s=d*Math.sin(th*D2R)/Math.cos(al);const r=[];for(let M=1;M<=40;M++){const l=s/M;if(l<360)break;if(l<=790)r.push([M,l]);}return{al:al/D2R,list:r};}
+function corrLams(d,th,ph){const s=2*d*Math.sin(th*D2R)*Math.cos(ph*D2R);const r=[];for(let m=1;m<=40;m++){const l=s/m;if(l<360)break;if(l<=790)r.push([m,l]);}return r;}
+function xyzOfLines(list,lut){const o=[0,0,0];for(const[,l]of list){const f=(l-L0)/LUTSTEP;const i=Math.floor(f);if(i<0||i>=NL-1)continue;const t=f-i;
+  o[0]+=lut.X[i]*(1-t)+lut.X[i+1]*t;o[1]+=lut.Y[i]*(1-t)+lut.Y[i+1]*t;o[2]+=lut.Z[i]*(1-t)+lut.Z[i+1]*t;}return o;}
+function rgbNorm(X){let r=3.2406*X[0]-1.5372*X[1]-0.4986*X[2],gg=-0.9689*X[0]+1.8758*X[1]+0.0415*X[2],b=0.0557*X[0]-0.2040*X[1]+1.0570*X[2];
+  const mn=Math.min(r,gg,b);if(mn<0){r-=mn;gg-=mn;b-=mn;}const mx=Math.max(r,gg,b);if(!(mx>0))return null;return[r/mx,gg/mx,b/mx];}
+function toLin(X){let r=3.2406*X[0]-1.5372*X[1]-0.4986*X[2],gg=-0.9689*X[0]+1.8758*X[1]+0.0415*X[2],b=0.0557*X[0]-0.2040*X[1]+1.0570*X[2];
+  const mn=Math.min(r,gg,b);if(mn<0){r-=mn;gg-=mn;b-=mn;}return[r,gg,b];}
+function enc(v){v=Math.min(1,Math.max(0,v));return v<=0.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-0.055;}
+function hexOf(rgb){return rgb?"#"+rgb.map(v=>Math.round(255*enc(v)).toString(16).padStart(2,"0")).join(""):"#000000";}
+function hueOf(rgb255){const[r,g2,b]=rgb255.map(v=>v/255);const mx=Math.max(r,g2,b),mn=Math.min(r,g2,b),c=mx-mn;let h=0;
+  if(c>0){if(mx===r)h=((g2-b)/c)%6;else if(mx===g2)h=(b-r)/c+2;else h=(r-g2)/c+4;}h*=60;if(h<0)h+=360;return{h,s:mx>0?c/mx:0};}
+// MODEL-END
+
+const $=id=>document.getElementById(id);
+const st={disk:"DVD",src:"lamp",sb:30,sa:20,sd:600,sym:true,ob:30,oa:-20,od:600,ss:0.5,mw:false};
+function geom(){const S=sph(st.sd,st.sb,st.sa);const O=st.sym?sph(st.sd,st.sb,-st.sa):sph(st.od,st.ob,st.oa);return{S,O};}
+function bruton(l){let r=0,gg=0,b=0;
+  if(l<440){r=-(l-440)/60;b=1;}else if(l<490){gg=(l-440)/50;b=1;}else if(l<510){gg=1;b=-(l-510)/20;}
+  else if(l<580){r=(l-510)/70;gg=1;}else if(l<645){r=1;gg=-(l-645)/65;}else{r=1;}
+  let f=l<420?0.3+0.7*(l-380)/40:l>700?0.3+0.7*(780-l)/80:1;f=Math.max(0,Math.min(1,f));
+  return"rgb("+[r,gg,b].map(v=>Math.round(255*Math.pow(v*f,0.8))).join(",")+")";}
+
+/* ---------- renderers ---------- */
+const BASE={CD:[0.030,0.032,0.038],DVD:[0.034,0.024,0.050],BD:[0.030,0.030,0.034]};
+const HUB=[0.06,0.06,0.065],CLEAR=[0.018,0.018,0.022],TABLE=[0.006,0.006,0.008];
+function shadeBuffers(pts,W,H,pixmm){// pts: Float32Array x,y per pixel (NaN = off-disk), returns ImageData pixels
+  const {S,O}=geom();const d=PITCH[st.disk];const lut=buildLut(st.src);const del=st.ss*D2R;const tmp=[0,0,0];
+  const N=W*H;const XYZ=new Float32Array(N*3);const kind=new Uint8Array(N);let ymax=0;const totY=lut.tot[1]*0.02;
+  for(let p=0;p<N;p++){const x=pts[2*p],y=pts[2*p+1];if(Number.isNaN(x)){kind[p]=0;continue;}
+    const r=Math.hypot(x,y);if(r>ROUT+1){kind[p]=0;continue;}if(r<15){kind[p]=1;continue;}if(r<RIN){kind[p]=2;continue;}kind[p]=3;
+    const v=vsum(x,y,S,O);const c=x/r,s=y/r;const vr=v[0]*c+v[1]*s,vt=-v[0]*s+v[1]*c;const vp=Math.hypot(v[0],v[1]);
+    const pt=0.6*vp*pixmm[p]/r;const w=Math.sqrt(del*del+pt*pt);const wt=Math.exp(-0.5*(vt/w)*(vt/w))*(del/w);
+    let X=0,Y=0,Z=0;if(wt>1e-3){orderXYZ(vr,d,lut,st.mw,tmp);X=wt*tmp[0];Y=wt*tmp[1];Z=wt*tmp[2];}
+    const w0=Math.exp(-0.5*(vp/w)*(vp/w))*(del/w);if(w0>1e-3){X+=w0*lut.tot[0]*0.02;Y+=w0*totY;Z+=w0*lut.tot[2]*0.02;}
+    XYZ[3*p]=X;XYZ[3*p+1]=Y;XYZ[3*p+2]=Z;if(Y>ymax)ymax=Y;}
+  const img=new Uint8ClampedArray(N*4);const k=ymax>0?1/(ymax*0.85):0;const base=BASE[st.disk];
+  for(let p=0;p<N;p++){let bg=kind[p]===0?TABLE:kind[p]===1?CLEAR:kind[p]===2?HUB:base;let r=bg[0],g2=bg[1],b=bg[2];
+    if(kind[p]===3&&k>0){const l=toLin([XYZ[3*p]*k,XYZ[3*p+1]*k,XYZ[3*p+2]*k]);r+=l[0];g2+=l[1];b+=l[2];}
+    img[4*p]=255*enc(r);img[4*p+1]=255*enc(g2);img[4*p+2]=255*enc(b);img[4*p+3]=255;}
+  return img;}
+function renderTop(){const cv=$("top"),W=cv.width,H=cv.height,span=132;const mm=span/W;
+  const pts=new Float32Array(W*H*2),pix=new Float32Array(W*H);
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const p=j*W+i;pts[2*p]=((i+0.5)/W-0.5)*span;pts[2*p+1]=(0.5-(j+0.5)/H)*span;pix[p]=mm;}
+  const img=shadeBuffers(pts,W,H,pix);const ctx=cv.getContext("2d");ctx.putImageData(new ImageData(img,W,H),0,0);
+  // azimuth markers
+  const {S,O}=geom();const cx=W/2,cy=H/2,R=W*0.47;
+  const mark=(P,label,col)=>{const a=Math.atan2(P[1],P[0]);const x=cx+R*Math.cos(a),y=cy-R*Math.sin(a);
+    ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fill();ctx.font="600 12px JetBrains Mono, monospace";ctx.fillText(label,x+(Math.cos(a)<0?-18:8),y+(Math.sin(a)>0?-6:14));};
+  mark(S,"S","#ffcf6b");mark(O,"O","#7fd7ea");}
+function renderCam(){const cv=$("cam"),W=cv.width,H=cv.height;const {O}=geom();
+  const f=[-O[0],-O[1],-O[2]];const nf=Math.hypot(...f);f[0]/=nf;f[1]/=nf;f[2]/=nf;
+  let rt=[f[1],-f[0],0];const nr=Math.hypot(rt[0],rt[1])||1;rt=[rt[0]/nr,rt[1]/nr,0];
+  const up=[rt[1]*f[2]-rt[2]*f[1],rt[2]*f[0]-rt[0]*f[2],rt[0]*f[1]-rt[1]*f[0]];
+  const D=Math.hypot(...O);const tanH=1.08*ROUT/D,asp=W/H;
+  const pts=new Float32Array(W*H*2),pix=new Float32Array(W*H);
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const p=j*W+i;const sx=((2*(i+0.5)/W)-1)*tanH*asp,sy=(1-2*(j+0.5)/H)*tanH;
+    const dx=f[0]+sx*rt[0]+sy*up[0],dy=f[1]+sx*rt[1]+sy*up[1],dz=f[2]+sx*rt[2]+sy*up[2];
+    if(dz>=-1e-6){pts[2*p]=NaN;continue;}const t=-O[2]/dz;pts[2*p]=O[0]+t*dx;pts[2*p+1]=O[1]+t*dy;
+    const dist=t*Math.hypot(dx,dy,dz);pix[p]=(2*tanH*dist/H)/Math.max(0.15,-dz/Math.hypot(dx,dy,dz));}
+  const img=shadeBuffers(pts,W,H,pix);cv.getContext("2d").putImageData(new ImageData(img,W,H),0,0);}
+
+/* ---------- line plot ---------- */
+const LP={w:680,h:260,l:48,r:14,t:12,b:36,x0:-60,x1:60,y0:300,y1:900};
+function drawLamPlot(){const svg=$("lamplot");svg.innerHTML="";const {S,O}=geom();const d=PITCH[st.disk];
+  const X=v=>LP.l+(v-LP.x0)/(LP.x1-LP.x0)*(LP.w-LP.l-LP.r),Y=v=>LP.h-LP.b-(v-LP.y0)/(LP.y1-LP.y0)*(LP.h-LP.t-LP.b);
+  const E=(t,a,p)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;};
+  E("rect",{x:LP.l,y:Y(780),width:LP.w-LP.l-LP.r,height:Y(380)-Y(780),fill:"var(--grid)"});
+  for(let v=300;v<=900;v+=100){E("line",{x1:LP.l,x2:LP.w-LP.r,y1:Y(v),y2:Y(v),stroke:"var(--line)","stroke-width":0.6});E("text",{x:LP.l-6,y:Y(v)+4,"text-anchor":"end"}).textContent=v;}
+  for(let v=-60;v<=60;v+=20){E("text",{x:X(v),y:LP.h-LP.b+16,"text-anchor":"middle"}).textContent=v;}
+  E("text",{x:(LP.l+LP.w-LP.r)/2,y:LP.h-2,"text-anchor":"middle"}).textContent="沿彩線位置 (mm)　＋：靠光源／相機側";
+  E("text",{x:12,y:(LP.t+LP.h-LP.b)/2,"text-anchor":"middle",transform:`rotate(-90 12 ${(LP.t+LP.h-LP.b)/2})`}).textContent="波長 (nm)";
+  E("rect",{x:X(-RIN),y:LP.t,width:X(RIN)-X(-RIN),height:LP.h-LP.t-LP.b,fill:"var(--surface)"});
+  E("text",{x:X(0),y:Y(860),"text-anchor":"middle"}).textContent="中心孔";
+  const pts={1:[],[-1]:[]};
+  for(const side of[1,-1])for(let r=RIN;r<=ROUT;r+=1){const q=linePoint(r,S,O,side);if(q)pts[side].push([side*r,Math.abs(q.vr)]);}
+  if(!pts[1].length&&!pts[-1].length){E("text",{x:X(0),y:Y(600),"text-anchor":"middle",style:"fill:var(--ink-2)"}).textContent="這個擺放沒有彩線（碟面分量為 0）";return;}
+  for(let m=1;m<=24;m++){for(const side of[1,-1]){const arr=pts[side];if(arr.length<2)continue;
+      for(let k=0;k<arr.length-1;k++){const l1=d*arr[k][1]/m,l2=d*arr[k+1][1]/m;if(Math.max(l1,l2)<LP.y0||Math.min(l1,l2)>LP.y1)continue;
+        const lm=(l1+l2)/2;const vis=lm>=380&&lm<=780;
+        E("line",{x1:X(arr[k][0]),x2:X(arr[k+1][0]),y1:Y(Math.min(LP.y1,Math.max(LP.y0,l1))),y2:Y(Math.min(LP.y1,Math.max(LP.y0,l2))),stroke:vis?bruton(lm):"var(--muted)","stroke-width":vis?3:1.2,"stroke-linecap":"round","stroke-opacity":vis?1:0.6});}
+      const last=arr[side>0?arr.length-1:arr.length-1];const lab=d*last[1]/m;if(lab>=LP.y0&&lab<=LP.y1&&side>0)E("text",{x:X(last[0])+4,y:Y(lab)+4}).textContent="m"+m;}}}
+
+/* ---------- readouts ---------- */
+function sw(list){const lut=buildLut(st.src);const c=rgbNorm(xyzOfLines(list,lut));return c?`<i class="chipc" style="background:${hexOf(c)}"></i>`:`<i class="chipc" style="background:#000"></i>`;}
+function fmtList(list){return list.length?list.map(([m,l])=>`${Math.round(l)}<small style="font-weight:400;color:var(--muted)">(${m})</small>`).join(" "):"無可見光";}
+function drawReadouts(){const {S,O}=geom();const d=PITCH[st.disk];const v0=vsum(0,0,S,O);const vp=Math.hypot(v0[0],v0[1]);
+  const az=Math.atan2(v0[1],v0[0])/D2R;const aS=Math.atan2(S[1],S[0])/D2R,aO=Math.atan2(O[1],O[0])/D2R;let bis=(aS+aO)/2;if(Math.abs(aS-aO)>180)bis+=180;
+  const near=linePoint(40,S,O,1),far=linePoint(40,S,O,-1);
+  const nl=near?visibleOrders(near.vr,d):[],fl=far?visibleOrders(far.vr,d):[];
+  const elS=st.sb,th=90-elS;let ph=Math.abs(aS-aO)/2;if(ph>90)ph=180-ph;
+  const dk=deckLams(d,th,ph);const dkv=dk.list.filter(([,l])=>l>=380&&l<=780);
+  const ff=visibleOrders(vp,d);
+  const items=[
+    ["彩線方向（方位角）",`${az.toFixed(1)}°　角平分線 ${(((bis+540)%360)-180).toFixed(1)}°`],
+    ["遠場波長（光柵方程式）",vp>1e-4?sw(ff)+fmtList(ff):"沒有彩線"],
+    ["半徑 40 mm，靠光源側",near?sw(nl)+fmtList(nl):"—"],
+    ["半徑 40 mm，遠側",far?sw(fl)+fmtList(fl):"—"],
+    [`<span class="deck">簡報公式</span>（θ=${th.toFixed(1)}°, φ=${ph.toFixed(1)}°, α=${dk.al.toFixed(1)}°）`,`<span class="deck" style="display:contents">${sw(dkv)}${fmtList(dkv)}</span>`],
+  ];
+  $("ro").innerHTML=items.map(([a,b])=>`<div class="ro"><dt>${a}</dt><dd>${b}</dd></div>`).join("");}
+
+/* ---------- formula comparison ---------- */
+function drawPhi(){const svg=$("phiplot");svg.innerHTML="";const d=PITCH[st.disk];const th=90-st.sb;
+  $("phititle").textContent=`波長隨 φ 的變化（${st.disk}，θ = ${th.toFixed(1)}°）`;
+  const P={w:560,h:300,l:48,r:14,t:12,b:36};const X=v=>P.l+v/80*(P.w-P.l-P.r),Y=v=>P.h-P.b-(v-300)/600*(P.h-P.t-P.b);
+  const E=(t,a)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;};
+  E("rect",{x:P.l,y:Y(780),width:P.w-P.l-P.r,height:Y(380)-Y(780),fill:"var(--grid)"});
+  for(let v=300;v<=900;v+=100){E("text",{x:P.l-6,y:Y(v)+4,"text-anchor":"end"}).textContent=v;}
+  for(let v=0;v<=80;v+=20){E("text",{x:X(v),y:P.h-P.b+16,"text-anchor":"middle"}).textContent=v+"°";E("line",{x1:X(v),x2:X(v),y1:P.t,y2:P.h-P.b,stroke:"var(--line)","stroke-width":0.6});}
+  E("text",{x:(P.l+P.w-P.r)/2,y:P.h-2,"text-anchor":"middle"}).textContent="φ（光源與相機方位角差的一半）";
+  const clip=v=>Math.min(900,Math.max(300,v));
+  const path=(fn,col,dash,w)=>{let dd="",on=false;for(let p=0;p<=80;p+=0.5){const l=fn(p);if(l>=300&&l<=900){dd+=(on?" L":"M")+X(p).toFixed(1)+","+Y(l).toFixed(1);on=true;}else on=false;}
+    if(dd)E("path",{d:dd,fill:"none",stroke:col,"stroke-width":w,"stroke-dasharray":dash||"none"});};
+  for(let m=1;m<=16;m++)path(p=>2*d*Math.sin(th*D2R)*Math.cos(p*D2R)/m,"var(--accent)",null,2.2);
+  for(let M=1;M<=8;M++)path(p=>{const al=Math.asin(Math.sin(th*D2R)*Math.sin(p*D2R));return d*Math.sin(th*D2R)/(M*Math.cos(al));},"var(--deck)","6 4",2);
+  const ph=st.sym?Math.abs(st.sa):null;if(ph!==null&&ph<=80)E("line",{x1:X(ph),x2:X(ph),y1:P.t,y2:P.h-P.b,stroke:"var(--ink)","stroke-width":1.2,"stroke-dasharray":"2 3"});}
+function buildLittrow(){const rows=[];for(const[name,d,lams]of[["DVD",740,[650,532,405]],["CD",1600,[650]]])for(const lam of lams){
+    const c=[];for(let m=1;m<=8;m++){const x=m*lam/(2*d);if(x<=1)c.push([m,Math.acos(x)/D2R]);}
+    for(const[m,b]of c)rows.push(`<tr><td>${name}</td><td class="mono">${lam} nm</td><td class="mono">m = ${m}</td><td class="mono">${b.toFixed(1)}°</td><td>${m%2===0?`<span class="pill ok">兩者都預測（簡報 M = ${m/2}）</span>`:`<span class="pill no">僅光柵方程式</span>`}</td></tr>`);}
+  $("littrow").innerHTML=`<thead><tr><th>碟片</th><th>雷射</th><th>階數</th><th>回射仰角 β</th><th></th></tr></thead><tbody>${rows.join("")}</tbody>`;}
+
+/* ---------- data table ---------- */
+const DATA=[["CD","p.33",65,0,[200,117,115]],["DVD","p.34",65,0,[32,31,163]],["CD","p.35",80,0,[88,152,58]],["CD","p.35",70,0,[105,116,81]],["CD","p.35",60,0,[255,194,193]],
+ ["DVD","p.35",80,0,[88,52,97]],["DVD","p.35",70,0,[130,31,86]],["DVD","p.35",60,0,[244,80,76]],["DVD","p.39",90,20,[32,31,163]],["DVD","p.39",90,40,[128,37,121]],
+ ["DVD","p.39",90,60,[9,178,48]],["DVD","p.40",75,20,[0,2,241]],["DVD","p.40",75,40,[103,2,244]],["DVD","p.40",75,60,[249,255,39]],["DVD","p.41",60,20,[241,74,143]],
+ ["DVD","p.41",60,40,[1,254,0]],["DVD","p.41",60,60,[3,202,221]],["DVD","p.59",45,20,[29,10,179]],["DVD","p.59",45,40,[49,3,255]],["DVD","p.59",45,60,[121,62,109]]];
+function buildTable(){const lut=buildLut("lamp");let sd=0,sc=0,n=0;const rows=[];
+  DATA.forEach(([disk,pg,th,ph,obs],i)=>{const d=PITCH[disk];const dk=deckLams(d,th,ph).list;const ck=corrLams(d,th,ph);
+    const cd=rgbNorm(xyzOfLines(dk,lut)),cc=rgbNorm(xyzOfLines(ck,lut));const ho=hueOf(obs);
+    const h=c=>c?hueOf(c.map(v=>255*enc(v))).h:NaN;const dh=(a,b)=>{const x=Math.abs(a-b)%360;return Math.min(x,360-x);};
+    const valid=ho.s>0.35;const okd=valid&&cd&&dh(ho.h,h(cd))<45,okc=valid&&cc&&dh(ho.h,h(cc))<45;if(valid){n++;sd+=okd;sc+=okc;}
+    const pill=(ok)=>valid?`<span class="pill ${ok?"ok":"no"}">${ok?"相符":"不符"}</span>`:`<span class="pill na">不計</span>`;
+    const lst=l=>l.map(([,x])=>Math.round(x)).join(", ");
+    const obsHex="#"+obs.map(v=>v.toString(16).padStart(2,"0")).join("");
+    rows.push(`<tr><td>${disk}</td><td class="mono">${pg}</td><td class="mono">${th}°</td><td class="mono">${ph===0?"≈0":ph+"°"}</td>
+      <td><div class="cellc"><i class="chipc" style="background:${obsHex}"></i><span class="mono">${obs.join(",")}</span></div></td>
+      <td><div class="cellc"><i class="chipc" style="background:${hexOf(cd)}"></i><span class="mono">${lst(dk)}</span>${pill(okd)}</div></td>
+      <td><div class="cellc"><i class="chipc" style="background:${hexOf(cc)}"></i><span class="mono">${lst(ck)}</span>${pill(okc)}</div></td>
+      <td><button class="load" data-i="${i}">載入</button></td></tr>`);});
+  $("tbl").innerHTML=`<thead><tr><th>碟片</th><th>頁</th><th>θ</th><th>φ</th><th>簡報回報的顏色</th><th>簡報公式：波長 nm 與顏色</th><th>光柵方程式：波長 nm 與顏色</th><th></th></tr></thead><tbody>${rows.join("")}</tbody>`;
+  $("score").innerHTML=`<div><b>${sd} / ${n}</b><span>簡報公式色相相符</span></div><div><b>${sc} / ${n}</b><span>光柵方程式（對稱擺放）色相相符</span></div>`;
+  $("tbl").addEventListener("click",e=>{const b=e.target.closest(".load");if(!b)return;const[disk,,th,ph]=DATA[+b.dataset.i];
+    Object.assign(st,{disk,src:"lamp",sb:90-th<0.5?0.5:90-th,sa:ph===0?0:ph,sym:true});sync();$("bench").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});}
+
+/* ---------- state ---------- */
+let raf=0;
+function sync(){for(const k of["sb","sa","sd","ob","oa","od","ss"])$(k).value=st[k];$("sym").checked=st.sym;$("mw").checked=st.mw;
+  if(st.sym){st.ob=st.sb;st.oa=-st.sa;st.od=st.sd;$("ob").value=st.ob;$("oa").value=st.oa;$("od").value=st.od;}
+  for(const k of["ob","oa","od"])$(k).disabled=st.sym;
+  $("sbv").textContent=st.sb+"°";$("sav").textContent=st.sa+"°";$("sdv").textContent=(st.sd/10).toFixed(0)+" cm";
+  $("obv").textContent=st.ob+"°";$("oav").textContent=st.oa+"°";$("odv").textContent=(st.od/10).toFixed(0)+" cm";$("ssv").textContent=st.ss.toFixed(1)+"°";
+  for(const[id,k]of[["disk","disk"],["src","src"]])$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st[k]));
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{renderCam();renderTop();drawReadouts();drawLamPlot();drawPhi();});}
+for(const k of["sb","sa","sd","ob","oa","od","ss"])$(k).addEventListener("input",e=>{st[k]=+e.target.value;sync();});
+$("sym").addEventListener("change",e=>{st.sym=e.target.checked;sync();});
+$("mw").addEventListener("change",e=>{st.mw=e.target.checked;sync();});
+$("disk").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.disk=b.dataset.v;sync();}});
+$("src").addEventListener("click",e=>{const b=e.target.closest("button");if(b){st.src=b.dataset.v;sync();}});
+buildLittrow();buildTable();sync();
+</script>
+</body>
+</html>
