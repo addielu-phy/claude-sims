@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13-1 電動勢與電流：例題詳解（Claude 製作）</title>
+<meta name="claude:search" content="高中物理講義 13-1 電動勢與電流的四題例題詳解網頁。每題先顯示題目，按鈕展開詳解，含公式、示意圖與可操作的模擬：導線電子漂移、放電管正負電荷計數、I–t 圖面積、氫原子環形電流、α 粒子束電流。像互動講義或解題卡。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+<style>/*KATEX_CSS*/</style>
+<style>
+/* 13-1 電動勢與電流：例題詳解（Claude 製作）。版型沿用 12-3。 */
+:root{--bg:#ffffff;--paper:#f4f5f8;--ink:#10131a;--mute:#5a6070;--line:#d7dae1;--grid:#e9ebf0;--pos:#c1121f;--neg:#0b4f8a;--u:#6a3d9a;--k:#a35d00;--hl:#fff3c4;--ok:#1c7c4a;color-scheme:light}
+:root[data-theme=dark]{--bg:#0f1217;--paper:#171b22;--ink:#e7e9ef;--mute:#9ca4b3;--line:#2c323d;--grid:#1e232c;--pos:#ff6b75;--neg:#6cb3ff;--u:#c6a8ff;--k:#f1b54e;--hl:#3b3418;--ok:#5fd394;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1217;--paper:#171b22;--ink:#e7e9ef;--mute:#9ca4b3;--line:#2c323d;--grid:#1e232c;--pos:#ff6b75;--neg:#6cb3ff;--u:#c6a8ff;--k:#f1b54e;--hl:#3b3418;--ok:#5fd394;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{font-family:"Literata","Noto Serif TC",serif;font-weight:600;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(22px,2.6vw,28px)}
+h3{font-size:18px;margin:22px 0 6px}
+p{margin:.5em 0}
+.top{padding:clamp(24px,4vw,48px) 0 20px;border-bottom:1px solid var(--line)}
+.top .lead{color:var(--mute);margin:10px 0 18px;max-width:46em}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.hero .fig{min-height:360px;border-radius:14px;background:var(--paper);overflow:hidden;touch-action:none}
+.keys{background:var(--paper);border-radius:14px;padding:16px 20px;font-size:16px}
+.keys h3{margin:0 0 8px}
+.keys ul{margin:0;padding-left:1.1em}
+.keys li{margin:6px 0}
+.cap{font-size:14px;color:var(--mute);margin-top:6px}
+.idx{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.idx .wrap{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.idx a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+.idx a:hover,.idx a:focus-visible{border-color:var(--ink)}
+.idx .sp{flex:1 0 8px}
+@media(min-width:900px){.idx{position:sticky;top:0}}
+.ex{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.ex.sub{padding:22px 0 8px;border-bottom:0;margin-left:clamp(0px,3vw,28px)}
+.ex.sub+.ex.sub{border-top:1px dashed var(--line)}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--bg);background:var(--ink);border-radius:6px;padding:2px 10px;margin-right:10px;vertical-align:middle}
+.sub .tag{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.ex-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 0;margin-bottom:12px}
+.src{font-size:14px;color:var(--mute);margin-left:auto}
+.q{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start}
+.q.nofig{grid-template-columns:minmax(0,1fr)}
+.qfig{margin:0;background:var(--paper);border-radius:12px;padding:12px}
+.qfig svg{display:block;width:100%;height:auto}
+.opts{display:flex;flex-wrap:wrap;gap:4px 22px;margin:.4em 0;padding:0;list-style:none}
+.opts.col{flex-direction:column}
+.part{margin:.6em 0}
+button,.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--k);outline-offset:2px}
+button.reveal{margin-top:14px;font-weight:700}
+button.reveal[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+button.sm{min-height:38px;padding:4px 14px;font-size:15px}
+button.on{background:var(--ink);color:var(--bg)}
+.sol{margin-top:14px;background:var(--paper);border-radius:14px;padding:6px clamp(14px,2.4vw,26px) 18px}
+.ans{font-weight:700;font-size:18px;margin:14px 0 4px;padding:10px 14px;border-radius:10px;background:var(--hl)}
+.sol h3{font-size:17px;color:var(--ink)}
+.sol h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pos);margin-right:8px;vertical-align:middle}
+.note{color:var(--mute);font-size:15.5px}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--pos);font-weight:700}
+.chk{list-style:none;padding:0;margin:.3em 0}
+.chk li{margin:.55em 0;padding-left:2.4em;text-indent:-2.4em}
+.katex{font-size:1.08em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.6em 0}
+.sim{margin:16px 0 4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.sim .fig{position:relative;height:340px}
+.fig{position:relative}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}
+.ctl label{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.ctl input[type=range]{width:min(220px,46vw);accent-color:var(--ink);height:28px}
+.out{font-size:15px;margin-top:8px;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.6}
+.out b{font-weight:700}
+.out i,.cap i{font-family:"Literata",serif}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:6px}
+.leg span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;background:currentColor;margin-right:6px;vertical-align:middle}
+.svgd{max-width:520px;margin:10px auto}
+.svgd svg{width:100%;height:auto;display:block}
+svg .ln{stroke:var(--ink);fill:none;stroke-width:1.6}
+svg .th{stroke:var(--ink);fill:none;stroke-width:1}
+svg .dsh{stroke:var(--mute);fill:none;stroke-width:1.2;stroke-dasharray:5 4}
+svg .fi{fill:var(--ink)}
+svg .mu{fill:var(--mute)}
+svg .pf{fill:var(--pos)}svg .nf{fill:var(--neg)}
+svg .ps{stroke:var(--pos);fill:none;stroke-width:2}svg .ns{stroke:var(--neg);fill:none;stroke-width:2}
+svg .kf{fill:var(--k)}svg .ks{stroke:var(--k);fill:none;stroke-width:2.2}
+svg .uf{fill:var(--u)}svg .us{stroke:var(--u);fill:none;stroke-width:2.2}
+svg .pap{fill:var(--paper)}svg .bgf{fill:var(--bg)}
+svg .met{fill:var(--line)}
+svg text{fill:var(--ink);font-size:14px;font-family:"Noto Sans TC",sans-serif}
+svg text.v{font-family:"Literata",serif;font-style:italic}
+svg text.s{font-size:12px}
+svg text.w{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:central;font-size:13px}
+.foot{padding:28px 0 48px;color:var(--mute);font-size:14px}
+.err{position:absolute;inset:auto 0 0 0;color:var(--pos);font-size:14px;padding:6px}
+@media(max-width:760px){.hero,.q{grid-template-columns:minmax(0,1fr)}.hero .fig{min-height:300px}.sim .fig{height:300px}.src{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{.idx,button,.sim{display:none!important}.sol[hidden]{display:block!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <h1>13-1 電動勢與電流</h1>
+  <p class="lead">第 13 章 電流的 4 個例題。先自己算，再按「顯示詳解」：詳解附示意圖、力圖與可以操作的模擬。</p>
+  <div class="hero">
+   <div class="sim" data-sim="hero" id="heroSim" style="margin:0">
+    <div class="fig" style="height:300px"><canvas aria-label="導線中自由電子漂移的動畫，中間的截面會計數通過的電子"></canvas></div>
+    <div class="ctl">
+     <label><span>電子數密度 <i>n</i></span><input type="range" min="0.5" max="2" step="0.05" value="1" data-k="n"></label>
+     <label><span>截面積 <i>A</i></span><input type="range" min="0.4" max="1" step="0.05" value="0.8" data-k="A"></label>
+     <label><span>漂移速度 <i>v</i><sub>d</sub></span><input type="range" min="0.2" max="2" step="0.05" value="1" data-k="v"></label>
+    </div>
+    <div class="out" id="heroOut"></div>
+   </div>
+   <div class="keys">
+    <h3>本節公式速查</h3>
+    <ul>
+     <li>平均電流 \(\bar I=\dfrac{\Delta Q}{\Delta t}\)；瞬時電流 \(I=\displaystyle\lim_{\Delta t\to0}\frac{\Delta Q}{\Delta t}=\frac{dQ}{dt}\)</li>
+     <li>正、負電荷反向運動時，電流都同向：\(\Delta Q=|Q_{(+)}|+|Q_{(-)}|\)</li>
+     <li>電量是 \(I\)–\(t\) 圖下的面積：\(Q=\displaystyle\int I\,dt\)</li>
+     <li>漂移速度：\(I=neAv_d\)；一束粒子 \(I=q\lambda v\)（\(\lambda\)：每單位長度的粒子數）</li>
+     <li>週期運動的電荷：\(I=\dfrac{q}{T}\)</li>
+     <li>電動勢 \(\varepsilon=\dfrac{\Delta U}{Q}=\dfrac{W}{Q}\)，單位 \(\mathrm{V}=\mathrm{J/C}\)</li>
+    </ul>
+    <p class="cap">左圖：藍點是自由電子，邊熱運動邊向左漂移；電流 <i>I</i> 向右。調整 <i>n</i>、<i>A</i>、<i>v</i><sub>d</sub>，看截面計數出的電流是否等於 <i>neAv</i><sub>d</sub>。</p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="idx" aria-label="例題索引">
+ <div class="wrap">
+  <a href="#ex1">例題 1</a><a href="#ex2">例題 2</a><a href="#ex3">例題 3</a><a href="#ex4">例題 4</a>
+  <span class="sp"></span>
+  <button class="sm" id="openAll">全部展開</button><button class="sm" id="closeAll">全部收合</button>
+ </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ===================== 例題 1 ===================== -->
+<section class="ex" id="ex1">
+ <div class="ex-h"><span class="tag">例題 1</span><h2>正負電荷反向流，電流相加</h2><span class="src">講義【例一】</span></div>
+ <div class="q">
+  <div>
+   <p>在一加甚高電壓的氫氣放電管中，若每秒有 \(4\times10^{18}\) 個電子和 \(3.5\times10^{18}\) 個質子交會通過管中某一截面，則管中電流為多少安培？</p>
+  </div>
+  <figure class="qfig"><svg viewBox="0 0 320 150" role="img" aria-label="放電管中電子向右、質子向左通過同一截面">
+   <rect class="pap" x="20" y="40" width="280" height="70" rx="34"/>
+   <rect class="th" x="20" y="40" width="280" height="70" rx="34"/>
+   <line class="ln" x1="36" y1="55" x2="36" y2="95"/><line class="ln" x1="284" y1="55" x2="284" y2="95"/>
+   <text x="12" y="30" class="s">陰極 −</text><text x="308" y="30" class="s" text-anchor="end">陽極 +</text>
+   <line class="dsh" x1="160" y1="32" x2="160" y2="118"/>
+   <text x="160" y="140" class="s" text-anchor="middle">截面</text>
+   <circle class="nf" cx="110" cy="62" r="6"/><line class="ns" x1="120" y1="62" x2="150" y2="62"/><polygon class="nf" points="156,62 147,57 147,67"/>
+   <circle class="nf" cx="200" cy="72" r="6"/><line class="ns" x1="210" y1="72" x2="240" y2="72"/><polygon class="nf" points="246,72 237,67 237,77"/>
+   <circle class="pf" cx="214" cy="92" r="6"/><line class="ps" x1="204" y1="92" x2="174" y2="92"/><polygon class="pf" points="168,92 177,87 177,97"/>
+   <circle class="pf" cx="120" cy="86" r="6"/><line class="ps" x1="110" y1="86" x2="80" y2="86"/><polygon class="pf" points="74,86 83,81 83,91"/>
+  </svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol1">顯示詳解</button>
+ <div class="sol" id="sol1" hidden>
+  <p class="ans">答案：1.2 A</p>
+  <h3>觀念</h3>
+  <p>電流方向規定為正電荷運動的方向。質子（正）向陰極跑，電子（負）向陽極跑；「負電荷往右」和「正電荷往左」對電流的效果相同，都是<strong>向左</strong>的電流。所以兩者通過截面的電量要<strong>相加</strong>，不是相減：</p>
+  \[\Delta Q=|Q_{(+)}|+|Q_{(-)}|\]
+  <div class="svgd"><svg viewBox="0 0 440 130" role="img" aria-label="電子向右移動與質子向左移動，產生的電流都向左">
+   <circle class="nf" cx="30" cy="30" r="9"/><text x="30" y="30" class="w">−</text>
+   <line class="ns" x1="44" y1="30" x2="96" y2="30"/><polygon class="nf" points="104,30 94,24 94,36"/>
+   <text x="116" y="35">電子向右</text>
+   <circle class="pf" cx="96" cy="80" r="9"/><text x="96" y="80" class="w">+</text>
+   <line class="ps" x1="82" y1="80" x2="34" y2="80"/><polygon class="pf" points="26,80 36,74 36,86"/>
+   <text x="116" y="85">質子向左</text>
+   <path class="th" d="M 196 22 Q 214 22 214 55 Q 214 88 196 88"/>
+   <text x="226" y="60">兩者的電流都向左</text>
+   <line class="ln" x1="420" y1="55" x2="368" y2="55"/><polygon class="fi" points="360,55 371,49 371,61"/>
+   <text x="394" y="44" class="v">I</text>
+   <text x="226" y="112" class="s">→ 電量相加：ΔQ = |Q₊| + |Q₋|</text>
+  </svg></div>
+  <h3>計算</h3>
+  \[I=\frac{\Delta Q}{\Delta t}=\frac{(4\times10^{18}+3.5\times10^{18})(1.6\times10^{-19}\ \mathrm{C})}{1\ \mathrm{s}}=\frac{7.5\times10^{18}\times1.6\times10^{-19}}{1}\ \mathrm{A}=1.2\ \mathrm{A}\]
+  <h3>常見陷阱</h3>
+  <p>若把兩者相減，\((4-3.5)\times10^{18}\times1.6\times10^{-19}=0.08\ \mathrm{A}\)，這是錯的：相減只適用於「同一方向」上正負電荷互相抵消（例如截面兩側淨電量的變化），而這裡兩種電荷是反向通過。</p>
+  <div class="sim" data-sim="ex1">
+   <div class="fig" style="height:260px"><canvas></canvas></div>
+   <div class="ctl"><button class="sm" data-a="reset">重新計數</button><button class="sm" data-a="pause">暫停／繼續</button></div>
+   <div class="leg"><span style="color:var(--neg)">電子（每點代表 10<sup>17</sup> 個）</span><span style="color:var(--pos)">質子（每點代表 10<sup>17</sup> 個）</span><span style="color:var(--ink)">電流方向</span></div>
+   <div class="out"></div>
+  </div>
+  <p class="note">模擬中時間以實際的 1 秒顯示；截面左右兩側的計數器分別記錄通過的電子與質子，下方即時計算 \(\Delta Q/\Delta t\)。</p>
+ </div>
+</section>
+
+<!-- ===================== 例題 2 ===================== -->
+<section class="ex" id="ex2">
+ <div class="ex-h"><span class="tag">例題 2</span><h2>電流隨時間變化：電量是圖下面積</h2><span class="src">講義【例二】</span></div>
+ <div class="q nofig"><div>
+  <p>已知一導線中，電流（安培）及時間（秒）關係為 \(I=\dfrac{4+t}{5}\)，則 0 至 5 秒內所流過的總電量為多少庫侖？</p>
+ </div></div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol2">顯示詳解</button>
+ <div class="sol" id="sol2" hidden>
+  <p class="ans">答案：6.5 C</p>
+  <h3>觀念</h3>
+  <p>電流不是定值時，不能直接用 \(Q=It\)。把時間切成很多小段，每一小段 \(\Delta Q=I\,\Delta t\) 就是 \(I\)–\(t\) 圖下一條細長條的面積；全部加起來，總電量就是<strong>圖線下的面積</strong>。</p>
+  <h3>計算</h3>
+  <p>\(t=0\) 時 \(I=0.8\ \mathrm{A}\)，\(t=5\ \mathrm{s}\) 時 \(I=1.8\ \mathrm{A}\)；圖形是一條直線，面積為梯形：</p>
+  \[Q=\frac{(0.8+1.8)\ \mathrm{A}}{2}\times5\ \mathrm{s}=6.5\ \mathrm{C}\]
+  <p>用積分驗算：</p>
+  \[Q=\int_0^5\frac{4+t}{5}\,dt=\frac15\left[4t+\frac{t^2}{2}\right]_0^5=\frac15\left(20+12.5\right)=6.5\ \mathrm{C}\]
+  <h3>物理意義</h3>
+  <p>因為 \(I\) 隨 \(t\) 線性變化，平均電流恰好是頭尾的平均 \(\bar I=1.3\ \mathrm{A}\)，所以 \(Q=\bar I\,\Delta t\)。若 \(I\) 不是線性（例如 \(I\propto t^2\)），頭尾平均就不等於平均電流，只能求面積。</p>
+  <div class="sim" data-sim="ex2">
+   <div class="fig" style="height:320px"><canvas></canvas></div>
+   <div class="ctl"><label><span>時間 <i>t</i>（s）</span><input type="range" min="0" max="5" step="0.01" value="5"></label><button class="sm" data-a="play">從 0 播放</button><label><span>切成幾段</span><input type="range" min="1" max="40" step="1" value="5" data-k="n"></label></div>
+   <div class="leg"><span style="color:var(--k)">I(t) = (4 + t)/5</span><span style="color:var(--neg)">矩形近似（取每段起點的電流）</span></div>
+   <div class="out"></div>
+  </div>
+  <p class="note">拖動「時間」看面積累積；增加「切成幾段」，矩形總面積會逼近梯形面積 6.5 C。</p>
+ </div>
+</section>
+
+<!-- ===================== 例題 3 ===================== -->
+<section class="ex" id="ex3">
+ <div class="ex-h"><span class="tag">例題 3</span><h2>繞核運轉的電子也是電流</h2><span class="src">講義【例三】</span></div>
+ <div class="q nofig"><div>
+  <p>氫原子中，若電子電量為 \(e\)，質量為 \(m\)，軌道半徑 \(r\)，則電子運轉所形成的電流大小？</p>
+ </div></div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol3">顯示詳解</button>
+ <div class="sol" id="sol3" hidden>
+  <p class="ans">答案：\(I=\sqrt{\dfrac{ke^4}{4\pi^2mr^3}}\)</p>
+  <h3>觀念</h3>
+  <p>在軌道上任選一個「截面」（從原子核畫出的一條射線）。電子每繞一圈通過它一次，帶過電量 \(e\)，所以平均電流 \(I=\dfrac{e}{T}\)。要先由力學求出週期 \(T\)：庫侖力提供向心力。</p>
+  <div class="svgd"><svg viewBox="0 0 400 236" role="img" aria-label="電子繞質子作圓周運動，庫侖力指向圓心；電流方向與電子運轉方向相反">
+   <circle class="dsh" cx="200" cy="118" r="85"/>
+   <line class="th" x1="200" y1="118" x2="260.1" y2="57.9"/>
+   <text x="238" y="104" class="v">r</text>
+   <circle class="pf" cx="200" cy="118" r="11"/><text x="200" y="118" class="w">+</text>
+   <line class="ps" x1="255.1" y1="62.9" x2="230.1" y2="87.9"/><polygon class="pf" points="223.1,94.9 236.1,90.9 227.1,81.9"/>
+   <text x="190" y="84" class="s" text-anchor="end">庫侖力</text>
+   <circle class="nf" cx="260.1" cy="57.9" r="8"/><text x="260.1" y="57.9" class="w">−</text>
+   <line class="ks" x1="266.1" y1="63.9" x2="296.1" y2="93.9"/><polygon class="kf" points="303.1,100.9 290.1,96.9 299.1,87.9"/>
+   <text x="306.1" y="97.9" class="v">v</text>
+   <path class="ln" d="M 288.8 159.4 A 98 98 0 0 1 225.4 212.7"/><polygon class="fi" points="217.6,214.7 230.5,216.5 227.9,206.8"/>
+   <text x="300" y="218" class="s">電子運轉方向</text>
+   <path class="ns" d="M 111.2 76.6 A 98 98 0 0 0 115.1 167.0"/><polygon class="nf" points="119.1,173.9 108.8,166.0 117.5,161.0"/>
+   <text x="8" y="182" class="s">電流 <tspan class="v">I</tspan> 方向</text>
+   <text x="8" y="198" class="s">（與電子相反）</text>
+  </svg></div>
+  <h3>計算</h3>
+  \[\frac{ke^2}{r^2}=\frac{mv^2}{r}\ \Rightarrow\ v=\sqrt{\frac{ke^2}{mr}}\]
+  \[T=\frac{2\pi r}{v}=2\pi r\sqrt{\frac{mr}{ke^2}}\]
+  \[I=\frac{e}{T}=\frac{ev}{2\pi r}=\frac{e}{2\pi r}\sqrt{\frac{ke^2}{mr}}=\sqrt{\frac{ke^4}{4\pi^2mr^3}}\]
+  <h3>代入數字感受大小</h3>
+  <p>氫原子基態 \(r=0.529\times10^{-10}\ \mathrm{m}\)：\(v\approx2.19\times10^{6}\ \mathrm{m/s}\)，\(T\approx1.52\times10^{-16}\ \mathrm{s}\)，</p>
+  \[I=\frac{1.60\times10^{-19}\ \mathrm{C}}{1.52\times10^{-16}\ \mathrm{s}}\approx1.05\times10^{-3}\ \mathrm{A}\approx1.05\ \mathrm{mA}\]
+  <p>一個電子就有約 1 mA 的「環形電流」，因為它每秒繞了約 \(6.6\times10^{15}\) 圈。注意 \(I\propto r^{-3/2}\)：軌道越大，電流越小。電流方向與電子運轉方向<strong>相反</strong>。</p>
+  <div class="sim" data-sim="ex3">
+   <div class="fig" style="height:340px"><canvas></canvas></div>
+   <div class="ctl"><label><span>軌道半徑 <i>r</i>（單位 <i>a</i><sub>0</sub> = 0.529 Å）</span><input type="range" min="1" max="9" step="0.01" value="1"></label><button class="sm" data-a="reset">重新計數</button></div>
+   <div class="leg"><span style="color:var(--neg)">電子</span><span style="color:var(--pos)">庫侖力（向心力）</span><span style="color:var(--k)">速度 v</span><span style="color:var(--u)">I–r 曲線</span></div>
+   <div class="out"></div>
+  </div>
+  <p class="note">慢動作：\(r=a_0\) 時畫面上一圈約 1.5 秒，代表實際的 \(1.52\times10^{-16}\) 秒。射線（虛線）是計數用的「截面」，每通過一次記一個 \(e\)。改變 \(r\)，右圖的點沿 \(I\propto r^{-3/2}\) 移動；\(r=4a_0\)、\(9a_0\) 是 \(n=2,3\) 的波耳軌道。</p>
+ </div>
+</section>
+
+<!-- ===================== 例題 4 ===================== -->
+<section class="ex" id="ex4">
+ <div class="ex-h"><span class="tag">例題 4</span><h2>粒子束的電流 \(I=q\lambda v\)</h2><span class="src">講義【例四】</span></div>
+ <div class="q nofig"><div>
+  <p>速率為 \(1.2\times10^{7}\) 米/秒 的 \(\alpha\) 射線，每公尺內有 \(2.5\times10^{7}\) 個 \(\alpha\) 粒子，則此射線構成的電流為多少？（\(\alpha\) 粒子質量為 \(\dfrac{20}{3}\times10^{-27}\ \mathrm{kg}\)）</p>
+ </div></div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol4">顯示詳解</button>
+ <div class="sol" id="sol4" hidden>
+  <p class="ans">答案：\(9.6\times10^{-5}\ \mathrm{A}=96\ \mu\mathrm{A}\)</p>
+  <h3>觀念</h3>
+  <p>在射線上取一個截面。1 秒內能通過它的粒子，就是截面上游長度 \(v\times1\ \mathrm{s}\) 這一段裡的所有粒子——這和推導 \(I=neAv_d\) 時取「長度 \(v_d\Delta t\) 的圓柱」是同一個想法。</p>
+  <div class="svgd"><svg viewBox="0 0 440 140" role="img" aria-label="截面上游長 vΔt 的一段射線內的粒子在 Δt 內全部通過截面">
+   <rect class="pap" x="120" y="40" width="240" height="50" rx="6"/>
+   <line class="th" x1="20" y1="65" x2="420" y2="65"/>
+   <circle class="pf" cx="40" cy="65" r="6"/><circle class="pf" cx="80" cy="65" r="6"/><circle class="pf" cx="140" cy="65" r="6"/><circle class="pf" cx="190" cy="65" r="6"/><circle class="pf" cx="240" cy="65" r="6"/><circle class="pf" cx="290" cy="65" r="6"/><circle class="pf" cx="340" cy="65" r="6"/><circle class="pf" cx="400" cy="65" r="6"/>
+   <line class="ln" x1="360" y1="28" x2="360" y2="102"/><text x="360" y="22" class="s" text-anchor="middle">截面</text>
+   <line class="th" x1="120" y1="112" x2="360" y2="112"/><polygon class="fi" points="120,112 128,108 128,116"/><polygon class="fi" points="360,112 352,108 352,116"/>
+   <text x="240" y="132" text-anchor="middle"><tspan class="v">v</tspan> Δ<tspan class="v">t</tspan>：Δ<tspan class="v">t</tspan> 內全部通過</text>
+   <line class="ks" x1="380" y1="40" x2="420" y2="40"/><polygon class="kf" points="428,40 418,35 418,45"/><text x="398" y="30" class="v">v</text>
+  </svg></div>
+  <h3>計算</h3>
+  <p>每公尺粒子數 \(\lambda=2.5\times10^{7}\ \mathrm{m^{-1}}\)，每個 \(\alpha\) 粒子帶電 \(q=2e=3.2\times10^{-19}\ \mathrm{C}\)：</p>
+  \[N=\lambda v\,\Delta t=(2.5\times10^{7})(1.2\times10^{7})(1)=3.0\times10^{14}\ \text{個／秒}\]
+  \[I=\frac{Nq}{\Delta t}=q\lambda v=(3.2\times10^{-19})(3.0\times10^{14})=9.6\times10^{-5}\ \mathrm{A}=96\ \mu\mathrm{A}\]
+  <h3>常見陷阱</h3>
+  <ul class="chk">
+   <li><span class="no">✗</span>　用 \(q=e\)：\(\alpha\) 粒子是氦原子核，帶 \(+2e\)，用 \(e\) 會得到一半的 48 μA。</li>
+   <li><span class="no">✗</span>　想用質量：題目給的質量是多餘條件。電流只看「每秒通過的電量」，與粒子多重無關。</li>
+  </ul>
+  <div class="sim" data-sim="ex4">
+   <div class="fig" style="height:200px"><canvas></canvas></div>
+   <div class="ctl"><label><span>速率倍數（× 1.2×10<sup>7</sup> m/s）</span><input type="range" min="0.5" max="2" step="0.05" value="1" data-k="v"></label><label><span>線密度倍數（× 2.5×10<sup>7</sup> /m）</span><input type="range" min="0.5" max="2" step="0.05" value="1" data-k="l"></label><button class="sm" data-a="reset">重新計數</button></div>
+   <div class="leg"><span style="color:var(--pos)">α 粒子（每點代表 10<sup>7</sup> 個）</span><span style="color:var(--k)">截面上游長 v·Δt 的區段</span></div>
+   <div class="out"></div>
+  </div>
+  <p class="note">慢動作：畫面上 1 秒代表實際的 \(10^{-7}\) 秒，橫向 1 格代表 1 m。陰影區段長度隨速率改變，區段內的粒子會在下一個 \(\Delta t\) 全部穿過截面。</p>
+ </div>
+</section>
+
+<p class="foot">題目取自講義《chap13 電流電阻與電路》第一節例一～例四（廖寶瑾老師編）；答案均已逐題驗算。網頁與模擬由 Claude 製作，模擬採簡化單位，數值以文字標示。</p>
+</main>
+<script src="sims.js"></script>
+</body>
+</html>
