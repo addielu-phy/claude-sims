@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13-2 電阻與歐姆定律：例題詳解（Claude 製作）</title>
+<meta name="claude:search" content="高中物理講義 13-2 電阻與歐姆定律的六題例題詳解網頁。每題先顯示題目，按鈕展開詳解，含公式、電路圖與可操作的電路模擬：節點電位以顏色顯示、電流以流動點顯示，可切換接線、調整電阻。像互動講義或電路解題卡。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+<style>/*KATEX_CSS*/</style>
+<style>
+/* VOICE: 冷靜、清楚的物理講義口吻，給高二科學班自學與課堂講解
+   IDEA: 一張張「解題圖版」：題圖在旁，詳解像摺頁一樣在題目下方展開
+   PICTURE: 開頭是 ±Q 的電位地形圖，學生可拖曳試驗電荷讀電位
+   COLOUR and TYPE: 白底／夜色；正電荷洋紅、負電荷普魯士藍、位能紫、動能赭；Literata＋思源宋體標題，思源黑體內文
+   LAYOUT: 標題列＋地形圖；題號索引列；每題為一塊圖版，文字與題圖並排，窄螢幕堆疊 */
+:root{--bg:#ffffff;--paper:#f4f5f8;--ink:#10131a;--mute:#5a6070;--line:#d7dae1;--grid:#e9ebf0;--pos:#c1121f;--neg:#0b4f8a;--u:#6a3d9a;--k:#a35d00;--hl:#fff3c4;--ok:#1c7c4a;color-scheme:light}
+:root[data-theme=dark]{--bg:#0f1217;--paper:#171b22;--ink:#e7e9ef;--mute:#9ca4b3;--line:#2c323d;--grid:#1e232c;--pos:#ff6b75;--neg:#6cb3ff;--u:#c6a8ff;--k:#f1b54e;--hl:#3b3418;--ok:#5fd394;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1217;--paper:#171b22;--ink:#e7e9ef;--mute:#9ca4b3;--line:#2c323d;--grid:#1e232c;--pos:#ff6b75;--neg:#6cb3ff;--u:#c6a8ff;--k:#f1b54e;--hl:#3b3418;--ok:#5fd394;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{font-family:"Literata","Noto Serif TC",serif;font-weight:600;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(22px,2.6vw,28px)}
+h3{font-size:18px;margin:22px 0 6px}
+p{margin:.5em 0}
+.top{padding:clamp(24px,4vw,48px) 0 20px;border-bottom:1px solid var(--line)}
+.top .lead{color:var(--mute);margin:10px 0 18px;max-width:46em}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.hero .fig{min-height:360px;border-radius:14px;background:var(--paper);overflow:hidden;touch-action:none}
+.keys{background:var(--paper);border-radius:14px;padding:16px 20px;font-size:16px}
+.keys h3{margin:0 0 8px}
+.keys ul{margin:0;padding-left:1.1em}
+.keys li{margin:6px 0}
+.cap{font-size:14px;color:var(--mute);margin-top:6px}
+.idx{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.idx .wrap{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.idx a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+.idx a:hover,.idx a:focus-visible{border-color:var(--ink)}
+.idx .sp{flex:1 0 8px}
+@media(min-width:900px){.idx{position:sticky;top:0}}
+.ex{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.ex.sub{padding:22px 0 8px;border-bottom:0;margin-left:clamp(0px,3vw,28px)}
+.ex.sub+.ex.sub{border-top:1px dashed var(--line)}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--bg);background:var(--ink);border-radius:6px;padding:2px 10px;margin-right:10px;vertical-align:middle}
+.sub .tag{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.ex-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 0;margin-bottom:12px}
+.src{font-size:14px;color:var(--mute);margin-left:auto}
+.q{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start}
+.q.nofig{grid-template-columns:minmax(0,1fr)}
+.qfig{margin:0;background:var(--paper);border-radius:12px;padding:12px}
+.qfig svg{display:block;width:100%;height:auto}
+.opts{display:flex;flex-wrap:wrap;gap:4px 22px;margin:.4em 0;padding:0;list-style:none}
+.opts.col{flex-direction:column}
+.part{margin:.6em 0}
+button,.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--k);outline-offset:2px}
+button.reveal{margin-top:14px;font-weight:700}
+button.reveal[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+button.sm{min-height:38px;padding:4px 14px;font-size:15px}
+button.on{background:var(--ink);color:var(--bg)}
+.sol{margin-top:14px;background:var(--paper);border-radius:14px;padding:6px clamp(14px,2.4vw,26px) 18px}
+.ans{font-weight:700;font-size:18px;margin:14px 0 4px;padding:10px 14px;border-radius:10px;background:var(--hl)}
+.sol h3{font-size:17px;color:var(--ink)}
+.sol h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pos);margin-right:8px;vertical-align:middle}
+.note{color:var(--mute);font-size:15.5px}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--pos);font-weight:700}
+.chk{list-style:none;padding:0;margin:.3em 0}
+.chk li{margin:.55em 0;padding-left:2.4em;text-indent:-2.4em}
+.katex{font-size:1.08em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.6em 0}
+.sim{margin:16px 0 4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.sim .fig{position:relative;height:340px}
+.fig{position:relative}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}
+.ctl label{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.ctl input[type=range]{width:min(220px,46vw);accent-color:var(--ink);height:28px}
+.out{font-size:15px;margin-top:8px;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.6}
+.out b{font-weight:700}
+.out i,.cap i{font-family:"Literata",serif}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:6px}
+.leg span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;background:currentColor;margin-right:6px;vertical-align:middle}
+.svgd{max-width:520px;margin:10px auto}
+.svgd svg{width:100%;height:auto;display:block}
+svg .ln{stroke:var(--ink);fill:none;stroke-width:1.6}
+svg .th{stroke:var(--ink);fill:none;stroke-width:1}
+svg .dsh{stroke:var(--mute);fill:none;stroke-width:1.2;stroke-dasharray:5 4}
+svg .fi{fill:var(--ink)}
+svg .mu{fill:var(--mute)}
+svg .pf{fill:var(--pos)}svg .nf{fill:var(--neg)}
+svg .ps{stroke:var(--pos);fill:none;stroke-width:2}svg .ns{stroke:var(--neg);fill:none;stroke-width:2}
+svg .kf{fill:var(--k)}svg .ks{stroke:var(--k);fill:none;stroke-width:2.2}
+svg .uf{fill:var(--u)}svg .us{stroke:var(--u);fill:none;stroke-width:2.2}
+svg .pap{fill:var(--paper)}svg .bgf{fill:var(--bg)}
+svg .met{fill:var(--line)}
+svg text{fill:var(--ink);font-size:14px;font-family:"Noto Sans TC",sans-serif}
+svg text.v{font-family:"Literata",serif;font-style:italic}
+svg text.s{font-size:12px}
+svg text.w{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:central;font-size:13px}
+.foot{padding:28px 0 48px;color:var(--mute);font-size:14px}
+.err{position:absolute;inset:auto 0 0 0;color:var(--pos);font-size:14px;padding:6px}
+@media(max-width:760px){.hero,.q{grid-template-columns:minmax(0,1fr)}.hero .fig{min-height:300px}.sim .fig{height:300px}.src{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{.idx,button,.sim{display:none!important}.sol[hidden]{display:block!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <h1>13-2 電阻與歐姆定律</h1>
+  <p class="lead">第 13 章 電流的 6 個例題（講義【例五】～【例十】）：電阻定律、電阻的串聯與並聯。先自己算，再按「顯示詳解」。電路模擬中，導線顏色代表電位（洋紅高、藍低），流動的點代表電流。</p>
+  <div class="hero">
+   <div class="sim" data-sim="hero" style="margin:0">
+    <div class="fig" style="height:300px"><canvas aria-label="電阻線的長度與截面積，以及對應的 I–V 圖"></canvas></div>
+    <div class="ctl">
+     <label><span>電阻率 <i>ρ</i></span><input type="range" min="0.5" max="2" step="0.05" value="1" data-k="rho"></label>
+     <label><span>長度 <i>L</i></span><input type="range" min="0.5" max="2" step="0.05" value="1" data-k="L"></label>
+     <label><span>截面積 <i>A</i></span><input type="range" min="0.5" max="2" step="0.05" value="1" data-k="A"></label>
+    </div>
+    <div class="out"></div>
+   </div>
+   <div class="keys">
+    <h3>本節公式速查</h3>
+    <ul>
+     <li>電阻 \(R=\dfrac{V}{I}\)；歐姆定律：溫度固定時，金屬導體的 \(R\) 為常數（\(I\)–\(V\) 圖為過原點直線）</li>
+     <li>電阻定律 \(R=\rho\dfrac{L}{A}\)；\(\rho=\rho_0(1+\alpha t)\)</li>
+     <li>串聯：\(I\) 相同，\(V=V_1+V_2+\cdots\)，\(R_{\text{串}}=R_1+R_2+\cdots\)</li>
+     <li>並聯：\(V\) 相同，\(I=I_1+I_2+\cdots\)，\(\dfrac{1}{R_{\text{並}}}=\dfrac1{R_1}+\dfrac1{R_2}+\cdots\)</li>
+     <li>兩電阻並聯 \(R_{\text{並}}=\dfrac{R_1R_2}{R_1+R_2}\)；以導線相連的點電位相同，可合併成一點</li>
+     <li>均勻導線內 \(E=\dfrac{V}{L}\)；同材料 \(v_d=\dfrac{I}{neA}\propto E\)</li>
+    </ul>
+    <p class="cap">左圖：調整電阻線的 <i>ρ</i>、<i>L</i>、<i>A</i>，右側 <i>I</i>–<i>V</i> 圖的斜率是 1/<i>R</i>。</p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="idx" aria-label="例題索引">
+ <div class="wrap">
+  <a href="#ex5">例題 5</a><a href="#ex6">例題 6</a><a href="#ex7">例題 7</a><a href="#ex8">例題 8</a><a href="#ex9">例題 9</a><a href="#ex10">例題 10</a>
+  <span class="sp"></span>
+  <button class="sm" id="openAll">全部展開</button><button class="sm" id="closeAll">全部收合</button>
+ </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ===================== 例題 5 ===================== -->
+<section class="ex" id="ex5">
+ <div class="ex-h"><span class="tag">例題 5</span><h2>由質量與密度求截面積，再求電阻比</h2><span class="src">講義【例五】</span></div>
+ <div class="q nofig"><div>
+  <p>質量比為 1：2，密度比為 3：2，長度相等，電阻率比為 2：1 之 A、B 兩電阻線的電阻比為？</p>
+ </div></div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol5">顯示詳解</button>
+ <div class="sol" id="sol5" hidden>
+  <p class="ans">答案：\(R_A:R_B=6:1\)</p>
+  <h3>觀念</h3>
+  <p>電阻定律 \(R=\rho\dfrac{L}{A}\) 需要截面積 \(A\)，題目沒有直接給，要由質量與密度換算：體積 \(V=\dfrac{m}{d}=AL\)，所以</p>
+  \[A=\frac{m}{dL}\quad\Rightarrow\quad R=\rho\frac{L}{A}=\frac{\rho\,d\,L^2}{m}\]
+  <p>（這裡的 \(d\) 是密度，避免和電位 \(V\)、體積混用。）</p>
+  <h3>計算</h3>
+  <p>長度相等，先求截面積比：</p>
+  \[\frac{A_A}{A_B}=\frac{m_A/d_A}{m_B/d_B}=\frac{1/3}{2/2}=\frac13\]
+  \[\frac{R_A}{R_B}=\frac{\rho_A}{\rho_B}\cdot\frac{L_A}{L_B}\cdot\frac{A_B}{A_A}=\frac21\times1\times3=6\]
+  <h3>常見陷阱</h3>
+  <p>直接把質量比當截面積比（得 \(2\times2=4\)）是錯的：同樣質量、密度較大的線體積較小，截面積較小。</p>
+  <div class="sim" data-sim="ex5">
+   <div class="fig" style="height:290px"><canvas></canvas></div>
+   <div class="ctl">
+    <label><span>質量比 <i>m</i><sub>A</sub>/<i>m</i><sub>B</sub></span><input type="range" min="0.25" max="2" step="0.05" value="0.5" data-k="m"></label>
+    <label><span>密度比 <i>d</i><sub>A</sub>/<i>d</i><sub>B</sub></span><input type="range" min="0.5" max="2" step="0.05" value="1.5" data-k="d"></label>
+    <label><span>電阻率比 <i>ρ</i><sub>A</sub>/<i>ρ</i><sub>B</sub></span><input type="range" min="0.5" max="3" step="0.05" value="2" data-k="r"></label>
+   </div>
+   <div class="out"></div>
+  </div>
+  <p class="note">圖中兩條線長度相同、截面積按比例畫。下方長條把電阻比拆成「電阻率比 × 截面積反比」兩個因子相乘。</p>
+ </div>
+</section>
+
+<!-- ===================== 例題 6 ===================== -->
+<section class="ex" id="ex6">
+ <div class="ex-h"><span class="tag">例題 6</span><h2>並聯的兩條導線：誰的電場大、誰的電流大</h2><span class="src">講義【例六】</span></div>
+ <div class="q nofig"><div>
+  <p>兩導線質料相同、粗細均勻，但截面半徑比 1：2，長度比 2：1，並聯後跨接於電池兩極，則兩導線內的：(1) 兩端電位差比為？(2) 電場強度大小比為？(3) 電阻比為？(4) 流過電流大小比為？</p>
+ </div></div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol6">顯示詳解</button>
+ <div class="sol" id="sol6" hidden>
+  <p class="ans">答案：(1) 1：1　(2) 1：2　(3) 8：1　(4) 1：8</p>
+  <h3>觀念</h3>
+  <p>並聯的兩條導線接在同樣兩點上，<strong>兩端電位差相同</strong>。均勻導線內電場均勻，\(E=\dfrac{V}{L}\)。同材料 \(\rho\) 相同，\(R=\rho\dfrac{L}{\pi r^2}\)。</p>
+  <h3>計算</h3>
+  \[(1)\ V_1:V_2=1:1\]
+  \[(2)\ E_1:E_2=\frac{V}{L_1}:\frac{V}{L_2}=\frac12:\frac11=1:2\]
+  \[(3)\ R_1:R_2=\frac{L_1}{r_1^2}:\frac{L_2}{r_2^2}=\frac{2}{1}:\frac{1}{4}=8:1\]
+  \[(4)\ I_1:I_2=\frac{V}{R_1}:\frac{V}{R_2}=1:8\]
+  <h3>物理意義</h3>
+  <p>電流比 1：8 可以拆成兩個因子：截面積比 \(A_1:A_2=1:4\)，漂移速度比 \(v_{d1}:v_{d2}=E_1:E_2=1:2\)（同材料，\(v_d\propto E\)）。由 \(I=neAv_d\)：\(1\times1:4\times2=1:8\)，與 (4) 一致。</p>
+  <div class="sim" data-sim="ex6">
+   <div class="fig" style="height:330px"><canvas></canvas></div>
+   <div class="leg"><span style="color:var(--neg)">自由電子（每點代表相同數量）</span><span style="color:var(--k)">電場 E</span></div>
+   <div class="out"></div>
+  </div>
+  <p class="note">圖中導線的「寬度」按截面積比例畫（1：4），長度按 2：1 畫。電子漂移速度與電場成正比；數一數每秒通過右端的點數，就是電流比 1：8。</p>
+ </div>
+</section>
+
+<!-- ===================== 例題 7 ===================== -->
+<section class="ex" id="ex7">
+ <div class="ex-h"><span class="tag">例題 7</span><h2>等效電阻：先找出串並聯關係</h2><span class="src">講義【例七】</span></div>
+ <div class="q">
+  <div>
+   <p>圖中，a、b 間的等效電阻為？</p>
+   <p class="part">(1) 上圖　(2) 下圖</p>
+  </div>
+  <figure class="qfig"><svg viewBox="0 0 300 130" role="img" aria-label="a、b 之間：4 歐姆串聯（10 歐姆並聯 5 加 10 歐姆），整組再與 10 歐姆並聯"><circle class="fi" cx="15" cy="70" r="3.5"/><text x="10" y="62" class="v" text-anchor="middle">a</text><polyline class="ln" points="15,70 45,70"/><polyline class="ln" points="45,40 45,100"/><polyline class="ln" points="45.0,40.0 57.5,40.0 60.8,45.0 67.5,35.0 74.2,45.0 80.8,35.0 87.5,45.0 94.2,35.0 97.5,40.0 110.0,40.0"/><text x="78" y="28" class="s" text-anchor="middle">4Ω</text><polyline class="ln" points="110,25 110,55"/><polyline class="ln" points="110.0,25.0 145.0,25.0 148.3,30.0 155.0,20.0 161.7,30.0 168.3,20.0 175.0,30.0 181.7,20.0 185.0,25.0 220.0,25.0"/><text x="165" y="13" class="s" text-anchor="middle">10Ω</text><polyline class="ln" points="110.0,55.0 122.5,55.0 125.0,60.0 130.0,50.0 135.0,60.0 140.0,50.0 145.0,60.0 150.0,50.0 152.5,55.0 165.0,55.0"/><text x="137" y="75" class="s" text-anchor="middle">5Ω</text><polyline class="ln" points="165.0,55.0 177.5,55.0 180.0,60.0 185.0,50.0 190.0,60.0 195.0,50.0 200.0,60.0 205.0,50.0 207.5,55.0 220.0,55.0"/><text x="193" y="75" class="s" text-anchor="middle">10Ω</text><polyline class="ln" points="220,25 220,55"/><polyline class="ln" points="220,40 250,40"/><polyline class="ln" points="250,40 250,100"/><polyline class="ln" points="45.0,100.0 127.5,100.0 130.8,105.0 137.5,95.0 144.2,105.0 150.8,95.0 157.5,105.0 164.2,95.0 167.5,100.0 250.0,100.0"/><text x="148" y="122" class="s" text-anchor="middle">10Ω</text><polyline class="ln" points="250,70 285,70"/><circle class="fi" cx="285" cy="70" r="3.5"/><text x="292" y="62" class="v" text-anchor="middle">b</text></svg><p class="cap" style="margin:4px 0 10px">(1)</p><svg viewBox="0 0 300 150" role="img" aria-label="a 經左側導線接到上方節點與 3 歐姆；6 歐姆、4 歐姆、2 歐姆、1 歐姆接到 b"><polyline class="ln" points="20,20 120,20"/><polyline class="ln" points="120.0,20.0 155.0,20.0 158.3,25.0 165.0,15.0 171.7,25.0 178.3,15.0 185.0,25.0 191.7,15.0 195.0,20.0 230.0,20.0"/><text x="175" y="10" class="s" text-anchor="middle">4Ω</text><polyline class="ln" points="20,20 20,130 110,130"/><text x="118" y="134" class="v" text-anchor="middle">a</text><polyline class="ln" points="120.0,20.0 120.0,30.0 115.0,33.3 125.0,40.0 115.0,46.7 125.0,53.3 115.0,60.0 125.0,66.7 120.0,70.0 120.0,80.0"/><text x="110" y="54" class="s" text-anchor="end">6Ω</text><polyline class="ln" points="230.0,20.0 230.0,30.0 225.0,33.3 235.0,40.0 225.0,46.7 235.0,53.3 225.0,60.0 235.0,66.7 230.0,70.0 230.0,80.0"/><text x="240" y="54" class="s" text-anchor="start">2Ω</text><polyline class="ln" points="20.0,80.0 50.0,80.0 53.3,85.0 60.0,75.0 66.7,85.0 73.3,75.0 80.0,85.0 86.7,75.0 90.0,80.0 120.0,80.0"/><text x="70" y="100" class="s" text-anchor="middle">3Ω</text><polyline class="ln" points="120.0,80.0 155.0,80.0 158.3,85.0 165.0,75.0 171.7,85.0 178.3,75.0 185.0,85.0 191.7,75.0 195.0,80.0 230.0,80.0"/><text x="175" y="100" class="s" text-anchor="middle">1Ω</text><polyline class="ln" points="230,80 230,130 170,130"/><text x="162" y="134" class="v" text-anchor="middle">b</text><circle class="fi" cx="120" cy="80" r="3.5"/></svg><p class="cap" style="margin:4px 0 0">(2)</p></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol7">顯示詳解</button>
+ <div class="sol" id="sol7" hidden>
+  <p class="ans">答案：(1) 5 Ω　(2) 2 Ω</p>
+  <h3>(1) 由內往外化簡</h3>
+  <p>5 Ω 與 10 Ω 串聯為 15 Ω，再與上方 10 Ω 並聯；接著與 4 Ω 串聯；最後與下方 10 Ω 並聯：</p>
+  \[10\,\Vert\,(5+10)=\frac{10\times15}{10+15}=6\ \Omega,\qquad 4+6=10\ \Omega,\qquad 10\,\Vert\,10=5\ \Omega\]
+  <h3>(2) 先把導線相連的點合併</h3>
+  <p>左上角的導線把 a、上方節點、3 Ω 的左端連在一起，它們是<strong>同一點</strong>（電位相同），記為 a。中間節點記為 M。於是：</p>
+  <ul>
+   <li>6 Ω 接在 a 與 M 之間，3 Ω 也接在 a 與 M 之間 → 兩者並聯：\(6\Vert3=2\ \Omega\)</li>
+   <li>M 到 b 是 1 Ω → a 經 M 到 b：\(2+1=3\ \Omega\)</li>
+   <li>上方 4 Ω 與右側 2 Ω 由 a 串聯到 b：\(4+2=6\ \Omega\)</li>
+  </ul>
+  \[R_{ab}=3\,\Vert\,6=\frac{3\times6}{3+6}=2\ \Omega\]
+  <div class="svgd"><svg viewBox="0 0 340 125" role="img" aria-label="重畫的等效電路：a 到 M 之間 6 歐姆與 3 歐姆並聯，M 到 b 為 1 歐姆；4 歐姆與 2 歐姆由 a 串聯到 b"><circle class="fi" cx="20" cy="70" r="3.5"/><text x="14" y="62" class="v" text-anchor="end">a</text><polyline class="ln" points="20,70 45,70"/><polyline class="ln" points="45,40 45,100"/><polyline class="ln" points="45,40 60,40"/><polyline class="ln" points="60,22 60,58"/><polyline class="ln" points="60.0,22.0 80.0,22.0 83.3,27.0 90.0,17.0 96.7,27.0 103.3,17.0 110.0,27.0 116.7,17.0 120.0,22.0 140.0,22.0"/><text x="100" y="12" class="s" text-anchor="middle">6Ω</text><polyline class="ln" points="60.0,58.0 80.0,58.0 83.3,63.0 90.0,53.0 96.7,63.0 103.3,53.0 110.0,63.0 116.7,53.0 120.0,58.0 140.0,58.0"/><text x="100" y="76" class="s" text-anchor="middle">3Ω</text><polyline class="ln" points="140,22 140,58"/><polyline class="ln" points="140,40 165,40"/><circle class="fi" cx="165" cy="40" r="3.5"/><text x="165" y="32" class="s" text-anchor="middle">M</text><polyline class="ln" points="165.0,40.0 192.5,40.0 195.8,45.0 202.5,35.0 209.2,45.0 215.8,35.0 222.5,45.0 229.2,35.0 232.5,40.0 260.0,40.0"/><text x="212" y="30" class="s" text-anchor="middle">1Ω</text><polyline class="ln" points="260,40 290,40"/><polyline class="ln" points="45,100 60,100"/><polyline class="ln" points="60.0,100.0 85.0,100.0 88.3,105.0 95.0,95.0 101.7,105.0 108.3,95.0 115.0,105.0 121.7,95.0 125.0,100.0 150.0,100.0"/><text x="105" y="120" class="s" text-anchor="middle">4Ω</text><polyline class="ln" points="150.0,100.0 185.0,100.0 188.3,105.0 195.0,95.0 201.7,105.0 208.3,95.0 215.0,105.0 221.7,95.0 225.0,100.0 260.0,100.0"/><text x="205" y="120" class="s" text-anchor="middle">2Ω</text><polyline class="ln" points="260,100 290,100"/><polyline class="ln" points="290,40 290,100"/><polyline class="ln" points="290,70 318,70"/><circle class="fi" cx="318" cy="70" r="3.5"/><text x="326" y="75" class="v" text-anchor="start">b</text></svg></div>
+  <h3>常見陷阱</h3>
+  <p>原圖中 6 Ω 看起來是「直立」的，容易誤以為它和 4 Ω 串聯。判斷串並聯只看兩端接到哪兩個節點，不看畫的方向。</p>
+  <div class="sim" data-sim="ex7">
+   <div class="fig" style="height:360px"><canvas></canvas></div>
+   <div class="ctl"><button class="sm on" data-m="a">(1)</button><button class="sm" data-m="b">(2)</button><label><input type="checkbox" data-k="cur"> <span>標出各電阻電流</span></label></div>
+   <div class="out"></div>
+  </div>
+  <p class="note">在 a、b 之間接上 10 V 測試電池，由總電流求 \(R_{ab}=\dfrac{V}{I}\)。顏色相同的導線電位相同：(2) 中 a、上方節點與 3 Ω 左端顏色一樣，就是同一點。</p>
+ </div>
+</section>
+
+<!-- ===================== 例題 8 ===================== -->
+<section class="ex" id="ex8">
+ <div class="ex-h"><span class="tag">例題 8</span><h2>無限長網路：少一節，還是一樣</h2><span class="src">講義【例八】</span></div>
+ <div class="q">
+  <div><p>求圖中無限長網路 x、y 間的總電阻為？</p></div>
+  <figure class="qfig"><svg viewBox="0 0 270 130" role="img" aria-label="無限長梯形電阻網路，每個電阻都是 r"><text x="10" y="34" class="v" text-anchor="middle">x</text><polyline class="ln" points="16,30 25,30"/><text x="10" y="104" class="v" text-anchor="middle">y</text><polyline class="ln" points="16,100 25,100"/><polyline class="ln" points="25.0,30.0 35.0,30.0 38.3,35.0 45.0,25.0 51.7,35.0 58.3,25.0 65.0,35.0 71.7,25.0 75.0,30.0 85.0,30.0"/><text x="55" y="18" class="v s" text-anchor="middle">r</text><polyline class="ln" points="25.0,100.0 35.0,100.0 38.3,105.0 45.0,95.0 51.7,105.0 58.3,95.0 65.0,105.0 71.7,95.0 75.0,100.0 85.0,100.0"/><text x="55" y="122" class="v s" text-anchor="middle">r</text><polyline class="ln" points="85.0,30.0 85.0,45.0 80.0,48.3 90.0,55.0 80.0,61.7 90.0,68.3 80.0,75.0 90.0,81.7 85.0,85.0 85.0,100.0"/><text x="95" y="70" class="v s" text-anchor="start">r</text><circle class="fi" cx="85" cy="30" r="3.5"/><circle class="fi" cx="85" cy="100" r="3.5"/><polyline class="ln" points="85.0,30.0 95.0,30.0 98.3,35.0 105.0,25.0 111.7,35.0 118.3,25.0 125.0,35.0 131.7,25.0 135.0,30.0 145.0,30.0"/><text x="115" y="18" class="v s" text-anchor="middle">r</text><polyline class="ln" points="85.0,100.0 95.0,100.0 98.3,105.0 105.0,95.0 111.7,105.0 118.3,95.0 125.0,105.0 131.7,95.0 135.0,100.0 145.0,100.0"/><text x="115" y="122" class="v s" text-anchor="middle">r</text><polyline class="ln" points="145.0,30.0 145.0,45.0 140.0,48.3 150.0,55.0 140.0,61.7 150.0,68.3 140.0,75.0 150.0,81.7 145.0,85.0 145.0,100.0"/><text x="155" y="70" class="v s" text-anchor="start">r</text><circle class="fi" cx="145" cy="30" r="3.5"/><circle class="fi" cx="145" cy="100" r="3.5"/><polyline class="ln" points="145.0,30.0 155.0,30.0 158.3,35.0 165.0,25.0 171.7,35.0 178.3,25.0 185.0,35.0 191.7,25.0 195.0,30.0 205.0,30.0"/><text x="175" y="18" class="v s" text-anchor="middle">r</text><polyline class="ln" points="145.0,100.0 155.0,100.0 158.3,105.0 165.0,95.0 171.7,105.0 178.3,95.0 185.0,105.0 191.7,95.0 195.0,100.0 205.0,100.0"/><text x="175" y="122" class="v s" text-anchor="middle">r</text><polyline class="ln" points="205.0,30.0 205.0,45.0 200.0,48.3 210.0,55.0 200.0,61.7 210.0,68.3 200.0,75.0 210.0,81.7 205.0,85.0 205.0,100.0"/><text x="215" y="70" class="v s" text-anchor="start">r</text><circle class="fi" cx="205" cy="30" r="3.5"/><circle class="fi" cx="205" cy="100" r="3.5"/><text x="85" y="22" class="s" text-anchor="end">a</text><text x="85" y="118" class="s" text-anchor="end">b</text><line class="dsh" x1="205" y1="30" x2="260" y2="30"/><line class="dsh" x1="205" y1="100" x2="260" y2="100"/></svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol8">顯示詳解</button>
+ <div class="sol" id="sol8" hidden>
+  <p class="ans">答案：\(R=(\sqrt3+1)\,r\)</p>
+  <h3>觀念</h3>
+  <p>網路無限長，從 a、b 往右看出去的網路，和從 x、y 往右看的網路<strong>一模一樣</strong>，電阻都是 \(R\)。所以 x、y 之間等於：上方 \(r\)、下方 \(r\)，中間是「直立的 \(r\)」與「剩下的網路 \(R\)」並聯。</p>
+  <div class="svgd"><svg viewBox="0 0 320 120" role="img" aria-label="等效電路：上下各一個 r，中間直立 r 與方框 R 並聯">
+   <text x="8" y="34" class="v">x</text><text x="8" y="104" class="v">y</text>
+   <polyline class="ln" points="20,30 50,30 55,25 60,35 65,25 70,35 75,25 80,30 140,30"/><text x="65" y="18" class="v s" text-anchor="middle">r</text>
+   <polyline class="ln" points="20,100 50,100 55,95 60,105 65,95 70,105 75,95 80,100 140,100"/><text x="65" y="122" class="v s" text-anchor="middle">r</text>
+   <polyline class="ln" points="140,30 140,50 135,55 145,60 135,65 145,70 135,75 140,80 140,100"/><text x="152" y="70" class="v s">r</text>
+   <polyline class="ln" points="140,30 230,30 230,45"/><polyline class="ln" points="140,100 230,100 230,85"/>
+   <rect class="pap" x="205" y="45" width="50" height="40" rx="6"/><rect class="th" x="205" y="45" width="50" height="40" rx="6"/><text x="230" y="70" class="v" text-anchor="middle">R</text>
+   <text x="265" y="62" class="s">剩下的</text><text x="265" y="78" class="s">無限網路</text>
+  </svg></div>
+  <h3>計算</h3>
+  \[R=2r+\frac{r\,R}{r+R}\]
+  \[R(r+R)=2r(r+R)+rR\ \Rightarrow\ R^2-2rR-2r^2=0\]
+  \[R=\frac{2r+\sqrt{4r^2+8r^2}}{2}=(1+\sqrt3)\,r\approx2.73\,r\quad(\text{負根不合})\]
+  <h3>物理意義</h3>
+  <p>只取有限 \(N\) 節時，\(R_1=3r\)、\(R_2=\tfrac{11}{4}r=2.75r\)、\(R_3\approx2.733r\)……很快逼近 \(2.732r\)。若在第 \(N\) 節末端接上一個 \((\sqrt3+1)r\) 的電阻代替「剩下的網路」，不論 \(N\) 是多少，總電阻都剛好等於 \((\sqrt3+1)r\)。</p>
+  <div class="sim" data-sim="ex8">
+   <div class="fig" style="height:400px"><canvas></canvas></div>
+   <div class="ctl"><label><span>節數 <i>N</i></span><input type="range" min="1" max="6" step="1" value="3"></label><label><input type="checkbox" data-k="term"> <span>末端接 (√3+1)<i>r</i></span></label></div>
+   <div class="out"></div>
+  </div>
+  <p class="note">取 \(r=1\ \Omega\)，在 x、y 之間接 10 V 測試電池。下方曲線是 \(R_N\) 隨節數的變化，虛線為 \((\sqrt3+1)r\)。</p>
+ </div>
+</section>
+
+<!-- ===================== 例題 9 ===================== -->
+<section class="ex" id="ex9">
+ <div class="ex-h"><span class="tag">例題 9</span><h2>兩支路並聯，再把中點接起來</h2><span class="src">講義【例九】</span></div>
+ <div class="q">
+  <div><p>如圖電路中，通過 D 點的電流為？若 A、B 兩點相連呢？</p></div>
+  <figure class="qfig"><svg viewBox="0 0 320 190" role="img" aria-label="上支路 2 歐姆、3 歐姆，下支路 2 歐姆、6 歐姆，兩支路並聯接 30 伏特電池"><polyline class="ln" points="40,30 40,90"/><polyline class="ln" points="280,30 280,90"/><polyline class="ln" points="40,30 70,30"/><polyline class="ln" points="70.0,30.0 87.0,30.0 90.0,35.0 96.0,25.0 102.0,35.0 108.0,25.0 114.0,35.0 120.0,25.0 123.0,30.0 140.0,30.0"/><polyline class="ln" points="140,30 180,30"/><polyline class="ln" points="180.0,30.0 197.0,30.0 200.0,35.0 206.0,25.0 212.0,35.0 218.0,25.0 224.0,35.0 230.0,25.0 233.0,30.0 250.0,30.0"/><polyline class="ln" points="250,30 280,30"/><polyline class="ln" points="40,90 70,90"/><polyline class="ln" points="70.0,90.0 87.0,90.0 90.0,95.0 96.0,85.0 102.0,95.0 108.0,85.0 114.0,95.0 120.0,85.0 123.0,90.0 140.0,90.0"/><polyline class="ln" points="140,90 180,90"/><polyline class="ln" points="180.0,90.0 197.0,90.0 200.0,95.0 206.0,85.0 212.0,95.0 218.0,85.0 224.0,95.0 230.0,85.0 233.0,90.0 250.0,90.0"/><polyline class="ln" points="250,90 280,90"/><text x="52" y="22" class="s" text-anchor="middle">D</text><line class="th" x1="52" y1="26" x2="52" y2="34"/><text x="105" y="18" class="s" text-anchor="middle">2Ω</text><text x="160" y="22" class="s" text-anchor="middle">A</text><line class="th" x1="160" y1="26" x2="160" y2="34"/><text x="215" y="18" class="s" text-anchor="middle">3Ω</text><text x="105" y="78" class="s" text-anchor="middle">2Ω</text><text x="160" y="82" class="s" text-anchor="middle">B</text><line class="th" x1="160" y1="86" x2="160" y2="94"/><text x="215" y="78" class="s" text-anchor="middle">6Ω</text><text x="52" y="66" class="s" text-anchor="middle">P</text><text x="268" y="66" class="s" text-anchor="middle">Q</text><polyline class="ln" points="40,60 15,60 15,160 156,160"/><line class="ln" x1="156" y1="147" x2="156" y2="173"/><line class="ln" style="stroke-width:4" x1="164" y1="153" x2="164" y2="167"/><polyline class="ln" points="164,160 305,160 305,60 280,60"/><text x="160" y="184" class="s" text-anchor="middle">30 伏特</text></svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol9">顯示詳解</button>
+ <div class="sol" id="sol9" hidden>
+  <p class="ans">答案：6 A；A、B 相連後 5 A</p>
+  <h3>A、B 未相連</h3>
+  <p>上、下兩支路並聯在 P、Q 之間，兩端電位差都是 30 V。D 點在上支路：</p>
+  \[I_D=\frac{30}{2+3}=6\ \mathrm{A}\qquad(\text{下支路 }I=\tfrac{30}{2+6}=3.75\ \mathrm{A})\]
+  <h3>A、B 相連</h3>
+  <p>A、B 用導線相連後成為同一點。電路變成：P 到 AB 是兩個 2 Ω 並聯，AB 到 Q 是 3 Ω 與 6 Ω 並聯，兩段再串聯：</p>
+  \[R=(2\Vert2)+(3\Vert6)=1+2=3\ \Omega,\qquad I=\frac{30}{3}=10\ \mathrm{A}\]
+  <p>電流在 P 點分給兩個相等的 2 Ω，各一半：</p>
+  \[I_D=\frac{10}{2}=5\ \mathrm{A}\]
+  <h3>物理意義</h3>
+  <p>相連前（取 Q 為 0 V）\(V_A=18\ \mathrm{V}\)、\(V_B=22.5\ \mathrm{V}\)，B 的電位較高。接上導線後電流由 B 流向 A（約 1.67 A），兩點電位都變成 20 V。若 \(V_A=V_B\)（電橋平衡），接上導線就不會有電流，電流也不會改變。</p>
+  <div class="sim" data-sim="ex9">
+   <div class="fig" style="height:360px"><canvas></canvas></div>
+   <div class="ctl"><button class="sm on" data-m="0">A、B 未相連</button><button class="sm" data-m="1">A、B 以導線相連</button></div>
+   <div class="out"></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 例題 10 ===================== -->
+<section class="ex" id="ex10">
+ <div class="ex-h"><span class="tag">例題 10</span><h2>改變一個電阻，誰變大、誰變小</h2><span class="src">講義【例十】</span></div>
+ <div class="q">
+  <div>
+   <p>如圖所示之電路中，若 \(R_3\) 量值減少，則下列敘述何者為正確？</p>
+   <ul class="opts col"><li>(A) a，b 間的電位差量值減少</li><li>(B) 電源 \(\varepsilon\) 輸出功率減少</li><li>(C) 通過 \(R_1\) 的電流量減少</li><li>(D) 通過 \(R_2\) 的電流量減少</li><li>(E) 通過 \(R_3\) 的電流量減少。</li></ul>
+  </div>
+  <figure class="qfig"><svg viewBox="0 0 220 170" role="img" aria-label="電池 ε 串聯 R1，再接 R2 與 R3 並聯"><polyline class="ln" points="40,30 60,30"/><polyline class="ln" points="60.0,30.0 75.0,30.0 77.5,35.0 82.5,25.0 87.5,35.0 92.5,25.0 97.5,35.0 102.5,25.0 105.0,30.0 120.0,30.0"/><text x="90" y="18" class="s" text-anchor="middle">R₁</text><polyline class="ln" points="120,30 140,30"/><circle class="fi" cx="40" cy="30" r="3.5"/><text x="32" y="26" class="v" text-anchor="end">a</text><circle class="fi" cx="140" cy="30" r="3.5"/><text x="148" y="26" class="v" text-anchor="start">b</text><polyline class="ln" points="40,30 40,76"/><line class="ln" x1="27" y1="76" x2="53" y2="76"/><line class="ln" style="stroke-width:4" x1="33" y1="84" x2="47" y2="84"/><polyline class="ln" points="40,84 40,140 140,140"/><text x="20" y="86" class="v" text-anchor="end">ε</text><circle class="fi" cx="140" cy="140" r="3.5"/><text x="140" y="160" class="v" text-anchor="middle">c</text><polyline class="ln" points="140,30 140,55"/><polyline class="ln" points="110,55 170,55"/><polyline class="ln" points="110.0,55.0 110.0,68.0 105.0,70.8 115.0,76.5 105.0,82.2 115.0,87.8 105.0,93.5 115.0,99.2 110.0,102.0 110.0,115.0"/><polyline class="ln" points="170.0,55.0 170.0,68.0 165.0,70.8 175.0,76.5 165.0,82.2 175.0,87.8 165.0,93.5 175.0,99.2 170.0,102.0 170.0,115.0"/><text x="100" y="90" class="s" text-anchor="end">R₂</text><text x="180" y="90" class="s" text-anchor="start">R₃</text><polyline class="ln" points="110,115 170,115"/><polyline class="ln" points="140,115 140,140"/></svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol10">顯示詳解</button>
+ <div class="sol" id="sol10" hidden>
+  <p class="ans">答案：(D)</p>
+  <h3>觀念：由總電阻一路推下去</h3>
+  <p>電池視為理想（無內電阻）。\(R_3\) 變小 → \(R_2\Vert R_3\) 變小 → 總電阻 \(R_1+R_2\Vert R_3\) 變小 → 總電流 \(I=\dfrac{\varepsilon}{R_{\text{總}}}\) 變大。</p>
+  \[V_{ab}=IR_1\uparrow,\qquad V_{bc}=\varepsilon-IR_1\downarrow,\qquad I_2=\frac{V_{bc}}{R_2}\downarrow,\qquad I_3=I-I_2\uparrow\]
+  <ul class="chk">
+   <li><span class="no">(A) ✗</span>　\(V_{ab}=IR_1\)，\(I\) 變大，\(V_{ab}\) 變大。</li>
+   <li><span class="no">(B) ✗</span>　輸出功率 \(P=\varepsilon I\)，\(I\) 變大，功率變大。</li>
+   <li><span class="no">(C) ✗</span>　通過 \(R_1\) 的就是總電流，變大。</li>
+   <li><span class="ok">(D) ✓</span>　\(R_2\) 兩端電壓 \(V_{bc}\) 變小，\(I_2\) 變小。</li>
+   <li><span class="no">(E) ✗</span>　\(I_3=I-I_2\)，總電流變大而 \(I_2\) 變小，\(I_3\) 變大。不能用 \(I_3=V_{bc}/R_3\) 直接判斷，因為分子分母都變小。</li>
+  </ul>
+  <div class="sim" data-sim="ex10">
+   <div class="fig" style="height:400px"><canvas></canvas></div>
+   <div class="ctl"><label><span><i>R</i><sub>3</sub>（Ω）</span><input type="range" min="0.5" max="24" step="0.5" value="6"></label><button class="sm" data-a="base">把目前狀態設為比較基準</button></div>
+   <div class="out"></div>
+  </div>
+  <p class="note">取 \(\varepsilon=12\ \mathrm{V}\)、\(R_1=4\ \Omega\)、\(R_2=6\ \Omega\)。把 \(R_3\) 往左拉（變小），右側長條和基準（灰框）比較：\(V_{ab}\)、\(P\)、\(I_1\)、\(I_3\) 變大，只有 \(I_2\) 變小。</p>
+ </div>
+</section>
+
+<p class="foot">題目取自講義《chap13 電流電阻與電路》【例五】～【例十】（廖寶瑾老師編），對應第二節電阻與歐姆定律；答案均已逐題驗算。網頁與模擬由 Claude 製作。</p>
+</main>
+<script src="sims.js"></script>
+</body>
+</html>
