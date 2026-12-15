@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13-5 電流、電壓與電阻的測量：例題詳解（Claude 製作）</title>
+<meta name="claude:search" content="高中物理講義 13-5 電表與電阻測量的兩題例題詳解網頁：安培計與伏特計內電阻造成的誤差、惠司同電橋。先顯示題目，按鈕展開詳解，含高、低電阻測量法誤差曲線與可操作的電路模擬。像互動講義或解題卡。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+<style>/*KATEX_CSS*/</style>
+<style>
+/* VOICE: 冷靜、清楚的物理講義口吻，給高二科學班自學與課堂講解
+   IDEA: 一張張「解題圖版」：題圖在旁，詳解像摺頁一樣在題目下方展開
+   PICTURE: 開頭是 ±Q 的電位地形圖，學生可拖曳試驗電荷讀電位
+   COLOUR and TYPE: 白底／夜色；正電荷洋紅、負電荷普魯士藍、位能紫、動能赭；Literata＋思源宋體標題，思源黑體內文
+   LAYOUT: 標題列＋地形圖；題號索引列；每題為一塊圖版，文字與題圖並排，窄螢幕堆疊 */
+:root{--bg:#ffffff;--paper:#f4f5f8;--ink:#10131a;--mute:#5a6070;--line:#d7dae1;--grid:#e9ebf0;--pos:#c1121f;--neg:#0b4f8a;--u:#6a3d9a;--k:#a35d00;--hl:#fff3c4;--ok:#1c7c4a;color-scheme:light}
+:root[data-theme=dark]{--bg:#0f1217;--paper:#171b22;--ink:#e7e9ef;--mute:#9ca4b3;--line:#2c323d;--grid:#1e232c;--pos:#ff6b75;--neg:#6cb3ff;--u:#c6a8ff;--k:#f1b54e;--hl:#3b3418;--ok:#5fd394;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1217;--paper:#171b22;--ink:#e7e9ef;--mute:#9ca4b3;--line:#2c323d;--grid:#1e232c;--pos:#ff6b75;--neg:#6cb3ff;--u:#c6a8ff;--k:#f1b54e;--hl:#3b3418;--ok:#5fd394;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{font-family:"Literata","Noto Serif TC",serif;font-weight:600;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(22px,2.6vw,28px)}
+h3{font-size:18px;margin:22px 0 6px}
+p{margin:.5em 0}
+.top{padding:clamp(24px,4vw,48px) 0 20px;border-bottom:1px solid var(--line)}
+.top .lead{color:var(--mute);margin:10px 0 18px;max-width:46em}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.hero .fig{min-height:360px;border-radius:14px;background:var(--paper);overflow:hidden;touch-action:none}
+.keys{background:var(--paper);border-radius:14px;padding:16px 20px;font-size:16px}
+.keys h3{margin:0 0 8px}
+.keys ul{margin:0;padding-left:1.1em}
+.keys li{margin:6px 0}
+.cap{font-size:14px;color:var(--mute);margin-top:6px}
+.idx{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.idx .wrap{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.idx a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+.idx a:hover,.idx a:focus-visible{border-color:var(--ink)}
+.idx .sp{flex:1 0 8px}
+@media(min-width:900px){.idx{position:sticky;top:0}}
+.ex{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.ex.sub{padding:22px 0 8px;border-bottom:0;margin-left:clamp(0px,3vw,28px)}
+.ex.sub+.ex.sub{border-top:1px dashed var(--line)}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--bg);background:var(--ink);border-radius:6px;padding:2px 10px;margin-right:10px;vertical-align:middle}
+.sub .tag{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.ex-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 0;margin-bottom:12px}
+.src{font-size:14px;color:var(--mute);margin-left:auto}
+.q{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start}
+.q.nofig{grid-template-columns:minmax(0,1fr)}
+.qfig{margin:0;background:var(--paper);border-radius:12px;padding:12px}
+.qfig svg{display:block;width:100%;height:auto}
+.opts{display:flex;flex-wrap:wrap;gap:4px 22px;margin:.4em 0;padding:0;list-style:none}
+.opts.col{flex-direction:column}
+.part{margin:.6em 0}
+button,.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--k);outline-offset:2px}
+button.reveal{margin-top:14px;font-weight:700}
+button.reveal[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+button.sm{min-height:38px;padding:4px 14px;font-size:15px}
+button.on{background:var(--ink);color:var(--bg)}
+.sol{margin-top:14px;background:var(--paper);border-radius:14px;padding:6px clamp(14px,2.4vw,26px) 18px}
+.ans{font-weight:700;font-size:18px;margin:14px 0 4px;padding:10px 14px;border-radius:10px;background:var(--hl)}
+.sol h3{font-size:17px;color:var(--ink)}
+.sol h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pos);margin-right:8px;vertical-align:middle}
+.note{color:var(--mute);font-size:15.5px}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--pos);font-weight:700}
+.chk{list-style:none;padding:0;margin:.3em 0}
+.chk li{margin:.55em 0;padding-left:2.4em;text-indent:-2.4em}
+.katex{font-size:1.08em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.6em 0}
+.sim{margin:16px 0 4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.sim .fig{position:relative;height:340px}
+.fig{position:relative}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}
+.ctl label{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.ctl input[type=range]{width:min(220px,46vw);accent-color:var(--ink);height:28px}
+.out{font-size:15px;margin-top:8px;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.6}
+.out b{font-weight:700}
+.out i,.cap i{font-family:"Literata",serif}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:6px}
+.leg span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;background:currentColor;margin-right:6px;vertical-align:middle}
+.svgd{max-width:520px;margin:10px auto}
+.svgd svg{width:100%;height:auto;display:block}
+svg .ln{stroke:var(--ink);fill:none;stroke-width:1.6}
+svg .th{stroke:var(--ink);fill:none;stroke-width:1}
+svg .dsh{stroke:var(--mute);fill:none;stroke-width:1.2;stroke-dasharray:5 4}
+svg .fi{fill:var(--ink)}
+svg .mu{fill:var(--mute)}
+svg .pf{fill:var(--pos)}svg .nf{fill:var(--neg)}
+svg .ps{stroke:var(--pos);fill:none;stroke-width:2}svg .ns{stroke:var(--neg);fill:none;stroke-width:2}
+svg .kf{fill:var(--k)}svg .ks{stroke:var(--k);fill:none;stroke-width:2.2}
+svg .uf{fill:var(--u)}svg .us{stroke:var(--u);fill:none;stroke-width:2.2}
+svg .pap{fill:var(--paper)}svg .bgf{fill:var(--bg)}
+svg .met{fill:var(--line)}
+svg text{fill:var(--ink);font-size:14px;font-family:"Noto Sans TC",sans-serif}
+svg text.v{font-family:"Literata",serif;font-style:italic}
+svg text.s{font-size:12px}
+svg text.w{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:central;font-size:13px}
+.foot{padding:28px 0 48px;color:var(--mute);font-size:14px}
+.err{position:absolute;inset:auto 0 0 0;color:var(--pos);font-size:14px;padding:6px}
+@media(max-width:760px){.hero,.q{grid-template-columns:minmax(0,1fr)}.hero .fig{min-height:300px}.sim .fig{height:300px}.src{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{.idx,button,.sim{display:none!important}.sol[hidden]{display:block!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <h1>13-5 電流、電壓與電阻的測量</h1>
+  <p class="lead">第 13 章 電流的 2 個例題（講義【例十四】、【例十五】）：安培計與伏特計的內電阻造成的誤差、惠司同電橋。先自己算，再按「顯示詳解」。</p>
+  <div class="hero">
+   <div class="sim" data-sim="hero" style="margin:0">
+    <div class="fig" style="height:320px"><canvas aria-label="高電阻測量法與低電阻測量法的測得值與真實值比較"></canvas></div>
+    <div class="ctl"><label><span>待測電阻 <i>R</i>（Ω，對數刻度）</span><input type="range" min="0" max="4" step="0.01" value="1.85"></label></div>
+    <div class="out"></div>
+   </div>
+   <div class="keys">
+    <h3>本節公式速查</h3>
+    <ul>
+     <li>安培計與待測電路<strong>串聯</strong>，內電阻 \(r_A\) 愈小愈好；伏特計<strong>並聯</strong>，內電阻 \(r_V\) 愈大愈好</li>
+     <li>高電阻測量法（安培計接在內側，伏特計跨兩者）：\(R'=R+r_A\)，偏大</li>
+     <li>低電阻測量法（伏特計只跨 \(R\)，安培計接在外側）：\(R'=\dfrac{Rr_V}{R+r_V}\)，偏小</li>
+     <li>\(R&gt;\sqrt{r_Ar_V}\) 用高電阻法，\(R&lt;\sqrt{r_Ar_V}\) 用低電阻法</li>
+     <li>惠司同電橋平衡（中間電流計或伏特計讀數為零）：\(\dfrac{R_1}{R_2}=\dfrac{R_3}{R_4}\)</li>
+    </ul>
+    <p class="cap">左圖：<i>r</i><sub>A</sub> = 5 Ω、<i>r</i><sub>V</sub> = 1000 Ω（同例題 14）。兩條曲線是兩種接法的相對誤差，交點在 √(<i>r</i><sub>A</sub><i>r</i><sub>V</sub>) ≈ 71 Ω。</p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="idx" aria-label="例題索引">
+ <div class="wrap">
+  <a href="#ex14">例題 14</a><a href="#ex15">例題 15</a>
+  <span class="sp"></span>
+  <button class="sm" id="openAll">全部展開</button><button class="sm" id="closeAll">全部收合</button>
+ </div>
+</nav>
+
+<main class="wrap">
+
+<section class="ex" id="ex14">
+ <div class="ex-h"><span class="tag">例題 14</span><h2>電表不是理想的：扣掉安培計與伏特計的影響</h2><span class="src">講義【例十四】</span></div>
+ <div class="q">
+  <div><p>在「歐姆定律」實驗中，若安培計電阻為 5 Ω，伏特計電阻為 1000 Ω。(1) 如圖(一)之接法，安培計為 0.20 A，伏特計為 11 V，則待測電阻 \(R\) 之正確值為【　　】Ω。(2) 如圖(二)之接法，若安培計變為 0.21 A，則伏特計之讀數為【　　】V。</p></div>
+  <figure class="qfig"><svg viewBox="0 0 360 135" role="img" aria-label="圖一：伏特計跨接在安培計與 R 兩者兩端；圖二：伏特計只跨接在 R 兩端，安培計在外側"><polyline class="ln" points="10,30 33,30"/><circle class="bgf" cx="45" cy="30" r="12"/><circle class="th" style="stroke-width:1.6" cx="45" cy="30" r="12"/><text x="45" y="35" text-anchor="middle">A</text><polyline class="ln" points="57,30 67,30"/><polyline class="ln" points="67.0,30.0 84.0,30.0 87.0,35.0 93.0,25.0 99.0,35.0 105.0,25.0 111.0,35.0 117.0,25.0 120.0,30.0 137.0,30.0"/><text x="102" y="16" class="s" text-anchor="middle">R</text><polyline class="ln" points="137,30 165,30"/><polyline class="ln" points="22,30 22,95 68,95"/><circle class="bgf" cx="80" cy="95" r="12"/><circle class="th" style="stroke-width:1.6" cx="80" cy="95" r="12"/><text x="80" y="100" text-anchor="middle">V</text><polyline class="ln" points="92,95 150,95 150,30"/><text x="85" y="124" class="s" text-anchor="middle">圖(一)</text><polyline class="ln" points="190,30 203,30"/><circle class="bgf" cx="215" cy="30" r="12"/><circle class="th" style="stroke-width:1.6" cx="215" cy="30" r="12"/><text x="215" y="35" text-anchor="middle">A</text><polyline class="ln" points="227,30 240,30"/><polyline class="ln" points="240.0,30.0 262.0,30.0 265.0,35.0 271.0,25.0 277.0,35.0 283.0,25.0 289.0,35.0 295.0,25.0 298.0,30.0 320.0,30.0"/><text x="280" y="16" class="s" text-anchor="middle">R</text><polyline class="ln" points="320,30 350,30"/><polyline class="ln" points="240,30 240,95 268,95"/><circle class="bgf" cx="280" cy="95" r="12"/><circle class="th" style="stroke-width:1.6" cx="280" cy="95" r="12"/><text x="280" y="100" text-anchor="middle">V</text><polyline class="ln" points="292,95 320,95 320,30"/><text x="280" y="124" class="s" text-anchor="middle">圖(二)</text></svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol14">顯示詳解</button>
+ <div class="sol" id="sol14" hidden>
+  <p class="ans">答案：(1) 50 Ω　(2) 10 V</p>
+  <h3>(1) 圖(一)：伏特計量到的是「安培計＋R」的電壓</h3>
+  <p>安培計與 \(R\) 串聯，電流都是 0.20 A；伏特計跨在兩者外側，讀數是兩者的電壓和：</p>
+  \[V=I(R+r_A)\ \Rightarrow\ 11=0.20(R+5)\ \Rightarrow\ R=50\ \Omega\]
+  <p>若直接用 \(\dfrac{11}{0.20}=55\ \Omega\) 就多算了安培計的 5 Ω（高電阻測量法，測得值偏大）。</p>
+  <h3>(2) 圖(二)：安培計量到的是「R＋伏特計」的總電流</h3>
+  <p>伏特計與 \(R\) 並聯，電壓相同為 \(V\)；安培計在外側，讀數是兩者電流之和：</p>
+  \[0.21=\frac{V}{50}+\frac{V}{1000}=0.021\,V\ \Rightarrow\ V=10\ \mathrm{V}\]
+  <p>此時若用 \(\dfrac{10}{0.21}\approx47.6\ \Omega\) 當成 \(R\)，就是低電阻測量法的偏小值，正好等於 \(R\Vert r_V\)。</p>
+  <div class="sim" data-sim="ex14">
+   <div class="fig" style="height:330px"><canvas></canvas></div>
+   <div class="ctl"><button class="sm on" data-m="1">圖(一)</button><button class="sm" data-m="2">圖(二)</button></div>
+   <div class="out"></div>
+  </div>
+  <p class="note">模擬中電表都有內電阻（安培計 5 Ω、伏特計 1000 Ω）。圖(一) 的電源取 11 V；圖(二) 的電源取 11.05 V，使安培計恰為 0.21 A。</p>
+ </div>
+</section>
+
+<section class="ex" id="ex15">
+ <div class="ex-h"><span class="tag">例題 15</span><h2>伏特計讀數為零：電橋平衡</h2><span class="src">講義【例十五】</span></div>
+ <div class="q">
+  <div><p>在電路圖中 Ⓥ 及 Ⓐ 分別為伏特計及安培計，\(R\) 為未知電阻。若伏特計讀數為零伏特，則安培計的讀數應為若干安培？</p></div>
+  <figure class="qfig"><svg viewBox="-20 0 320 180" role="img" aria-label="電橋電路：左側 9 伏特電池與安培計，中間 R 與 25 歐姆串聯，右側 10 歐姆與 5 歐姆串聯，伏特計接在兩個中點之間"><polyline class="ln" points="30,20 250,20"/><polyline class="ln" points="30,160 250,160"/><polyline class="ln" points="30,20 30,50"/><circle class="bgf" cx="30" cy="62" r="12"/><circle class="th" style="stroke-width:1.6" cx="30" cy="62" r="12"/><text x="30" y="67" text-anchor="middle">A</text><polyline class="ln" points="30,74 30,108"/><line class="ln" x1="17" y1="108" x2="43" y2="108"/><line class="ln" style="stroke-width:4" x1="23" y1="116" x2="37" y2="116"/><polyline class="ln" points="30,116 30,160"/><text x="12" y="118" class="s" text-anchor="end">9V</text><polyline class="ln" points="130.0,20.0 130.0,33.5 125.0,36.7 135.0,43.0 125.0,49.3 135.0,55.7 125.0,62.0 135.0,68.3 130.0,71.5 130.0,85.0"/><text x="140" y="55" class="v s" text-anchor="start">R</text><polyline class="ln" points="130.0,85.0 130.0,103.5 125.0,106.7 135.0,113.0 125.0,119.3 135.0,125.7 125.0,132.0 135.0,138.3 130.0,141.5 130.0,160.0"/><text x="140" y="128" class="s" text-anchor="start">25Ω</text><polyline class="ln" points="250.0,20.0 250.0,33.5 245.0,36.7 255.0,43.0 245.0,49.3 255.0,55.7 245.0,62.0 255.0,68.3 250.0,71.5 250.0,85.0"/><text x="260" y="55" class="s" text-anchor="start">10Ω</text><polyline class="ln" points="250.0,85.0 250.0,103.5 245.0,106.7 255.0,113.0 245.0,119.3 255.0,125.7 245.0,132.0 255.0,138.3 250.0,141.5 250.0,160.0"/><text x="260" y="128" class="s" text-anchor="start">5Ω</text><polyline class="ln" points="130,85 178,85"/><circle class="bgf" cx="190" cy="85" r="12"/><circle class="th" style="stroke-width:1.6" cx="190" cy="85" r="12"/><text x="190" y="90" text-anchor="middle">V</text><polyline class="ln" points="202,85 250,85"/><circle class="fi" cx="130" cy="85" r="3.5"/><circle class="fi" cx="250" cy="85" r="3.5"/><circle class="fi" cx="130" cy="20" r="3.5"/><circle class="fi" cx="130" cy="160" r="3.5"/></svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol15">顯示詳解</button>
+ <div class="sol" id="sol15" hidden>
+  <p class="ans">答案：0.72 A</p>
+  <h3>觀念</h3>
+  <p>伏特計讀數為零，代表它兩端的兩個中點電位相等，這就是<strong>電橋平衡</strong>。兩邊支路從上到中點的電壓降比例相同：</p>
+  \[\frac{R}{25}=\frac{10}{5}\ \Rightarrow\ R=50\ \Omega\]
+  <p>平衡時伏特計（理想、無電流）可以拿掉，電路只剩兩個獨立支路並聯在 9 V 上。</p>
+  <h3>計算</h3>
+  \[R_{\text{左}}=50+25=75\ \Omega,\qquad R_{\text{右}}=10+5=15\ \Omega\]
+  \[R_{\text{總}}=\frac{75\times15}{75+15}=12.5\ \Omega,\qquad I=\frac{9}{12.5}=0.72\ \mathrm{A}\]
+  <p>（也可分別算：左支路 \(\tfrac{9}{75}=0.12\ \mathrm{A}\)，右支路 \(\tfrac{9}{15}=0.6\ \mathrm{A}\)，合計 0.72 A。）</p>
+  <div class="sim" data-sim="ex15">
+   <div class="fig" style="height:400px"><canvas></canvas></div>
+   <div class="ctl"><label><span><i>R</i>（Ω）</span><input type="range" min="10" max="100" step="1" value="30"></label></div>
+   <div class="out"></div>
+  </div>
+  <p class="note">拖動 \(R\)：伏特計兩端的導線顏色（電位）相同時讀數為零，此時 \(R=50\ \Omega\)、安培計 0.72 A。</p>
+ </div>
+</section>
+
+<p class="foot">題目取自講義《chap13 電流電阻與電路》【例十四】、【例十五】（廖寶瑾老師編）；答案均已逐題驗算。網頁與模擬由 Claude 製作。</p>
+</main>
+<script src="sims.js"></script>
+</body>
+</html>

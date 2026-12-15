@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13-3 電功率及電流熱效應：例題詳解（Claude 製作）</title>
+<meta name="claude:search" content="高中物理講義 13-3 電功率及電流熱效應的兩題例題詳解網頁：手扶梯馬達電流、電池與馬達串聯迴路的能量帳。每題先顯示題目，按鈕展開詳解，含公式、示意圖與可操作模擬，負載功率曲線、能量分配長條。像互動講義或解題卡。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+<style>/*KATEX_CSS*/</style>
+<style>
+/* VOICE: 冷靜、清楚的物理講義口吻，給高二科學班自學與課堂講解
+   IDEA: 一張張「解題圖版」：題圖在旁，詳解像摺頁一樣在題目下方展開
+   PICTURE: 開頭是 ±Q 的電位地形圖，學生可拖曳試驗電荷讀電位
+   COLOUR and TYPE: 白底／夜色；正電荷洋紅、負電荷普魯士藍、位能紫、動能赭；Literata＋思源宋體標題，思源黑體內文
+   LAYOUT: 標題列＋地形圖；題號索引列；每題為一塊圖版，文字與題圖並排，窄螢幕堆疊 */
+:root{--bg:#ffffff;--paper:#f4f5f8;--ink:#10131a;--mute:#5a6070;--line:#d7dae1;--grid:#e9ebf0;--pos:#c1121f;--neg:#0b4f8a;--u:#6a3d9a;--k:#a35d00;--hl:#fff3c4;--ok:#1c7c4a;color-scheme:light}
+:root[data-theme=dark]{--bg:#0f1217;--paper:#171b22;--ink:#e7e9ef;--mute:#9ca4b3;--line:#2c323d;--grid:#1e232c;--pos:#ff6b75;--neg:#6cb3ff;--u:#c6a8ff;--k:#f1b54e;--hl:#3b3418;--ok:#5fd394;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1217;--paper:#171b22;--ink:#e7e9ef;--mute:#9ca4b3;--line:#2c323d;--grid:#1e232c;--pos:#ff6b75;--neg:#6cb3ff;--u:#c6a8ff;--k:#f1b54e;--hl:#3b3418;--ok:#5fd394;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{font-family:"Literata","Noto Serif TC",serif;font-weight:600;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(22px,2.6vw,28px)}
+h3{font-size:18px;margin:22px 0 6px}
+p{margin:.5em 0}
+.top{padding:clamp(24px,4vw,48px) 0 20px;border-bottom:1px solid var(--line)}
+.top .lead{color:var(--mute);margin:10px 0 18px;max-width:46em}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.hero .fig{min-height:360px;border-radius:14px;background:var(--paper);overflow:hidden;touch-action:none}
+.keys{background:var(--paper);border-radius:14px;padding:16px 20px;font-size:16px}
+.keys h3{margin:0 0 8px}
+.keys ul{margin:0;padding-left:1.1em}
+.keys li{margin:6px 0}
+.cap{font-size:14px;color:var(--mute);margin-top:6px}
+.idx{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.idx .wrap{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.idx a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+.idx a:hover,.idx a:focus-visible{border-color:var(--ink)}
+.idx .sp{flex:1 0 8px}
+@media(min-width:900px){.idx{position:sticky;top:0}}
+.ex{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.ex.sub{padding:22px 0 8px;border-bottom:0;margin-left:clamp(0px,3vw,28px)}
+.ex.sub+.ex.sub{border-top:1px dashed var(--line)}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--bg);background:var(--ink);border-radius:6px;padding:2px 10px;margin-right:10px;vertical-align:middle}
+.sub .tag{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.ex-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 0;margin-bottom:12px}
+.src{font-size:14px;color:var(--mute);margin-left:auto}
+.q{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start}
+.q.nofig{grid-template-columns:minmax(0,1fr)}
+.qfig{margin:0;background:var(--paper);border-radius:12px;padding:12px}
+.qfig svg{display:block;width:100%;height:auto}
+.opts{display:flex;flex-wrap:wrap;gap:4px 22px;margin:.4em 0;padding:0;list-style:none}
+.opts.col{flex-direction:column}
+.part{margin:.6em 0}
+button,.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--k);outline-offset:2px}
+button.reveal{margin-top:14px;font-weight:700}
+button.reveal[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+button.sm{min-height:38px;padding:4px 14px;font-size:15px}
+button.on{background:var(--ink);color:var(--bg)}
+.sol{margin-top:14px;background:var(--paper);border-radius:14px;padding:6px clamp(14px,2.4vw,26px) 18px}
+.ans{font-weight:700;font-size:18px;margin:14px 0 4px;padding:10px 14px;border-radius:10px;background:var(--hl)}
+.sol h3{font-size:17px;color:var(--ink)}
+.sol h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pos);margin-right:8px;vertical-align:middle}
+.note{color:var(--mute);font-size:15.5px}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--pos);font-weight:700}
+.chk{list-style:none;padding:0;margin:.3em 0}
+.chk li{margin:.55em 0;padding-left:2.4em;text-indent:-2.4em}
+.katex{font-size:1.08em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.6em 0}
+.sim{margin:16px 0 4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.sim .fig{position:relative;height:340px}
+.fig{position:relative}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}
+.ctl label{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.ctl input[type=range]{width:min(220px,46vw);accent-color:var(--ink);height:28px}
+.out{font-size:15px;margin-top:8px;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.6}
+.out b{font-weight:700}
+.out i,.cap i{font-family:"Literata",serif}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:6px}
+.leg span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;background:currentColor;margin-right:6px;vertical-align:middle}
+.svgd{max-width:520px;margin:10px auto}
+.svgd svg{width:100%;height:auto;display:block}
+svg .ln{stroke:var(--ink);fill:none;stroke-width:1.6}
+svg .th{stroke:var(--ink);fill:none;stroke-width:1}
+svg .dsh{stroke:var(--mute);fill:none;stroke-width:1.2;stroke-dasharray:5 4}
+svg .fi{fill:var(--ink)}
+svg .mu{fill:var(--mute)}
+svg .pf{fill:var(--pos)}svg .nf{fill:var(--neg)}
+svg .ps{stroke:var(--pos);fill:none;stroke-width:2}svg .ns{stroke:var(--neg);fill:none;stroke-width:2}
+svg .kf{fill:var(--k)}svg .ks{stroke:var(--k);fill:none;stroke-width:2.2}
+svg .uf{fill:var(--u)}svg .us{stroke:var(--u);fill:none;stroke-width:2.2}
+svg .pap{fill:var(--paper)}svg .bgf{fill:var(--bg)}
+svg .met{fill:var(--line)}
+svg text{fill:var(--ink);font-size:14px;font-family:"Noto Sans TC",sans-serif}
+svg text.v{font-family:"Literata",serif;font-style:italic}
+svg text.s{font-size:12px}
+svg text.w{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:central;font-size:13px}
+.foot{padding:28px 0 48px;color:var(--mute);font-size:14px}
+.err{position:absolute;inset:auto 0 0 0;color:var(--pos);font-size:14px;padding:6px}
+@media(max-width:760px){.hero,.q{grid-template-columns:minmax(0,1fr)}.hero .fig{min-height:300px}.sim .fig{height:300px}.src{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{.idx,button,.sim{display:none!important}.sol[hidden]{display:block!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <h1>13-3 電功率及電流熱效應</h1>
+  <p class="lead">第 13 章 電流的 2 個例題（講義【例十一】、【例十二】）：電功率、焦耳定律、電池與馬達的能量收支。先自己算，再按「顯示詳解」。</p>
+  <div class="hero">
+   <div class="sim" data-sim="hero" style="margin:0">
+    <div class="fig" style="height:300px"><canvas aria-label="電池有內電阻時，負載電阻得到的功率隨負載電阻變化"></canvas></div>
+    <div class="ctl"><label><span>負載電阻 <i>R</i>（Ω）</span><input type="range" min="0.2" max="12" step="0.1" value="2"></label></div>
+    <div class="out"></div>
+   </div>
+   <div class="keys">
+    <h3>本節公式速查</h3>
+    <ul>
+     <li>電池供電功率 \(P=\varepsilon I\)；電器耗電功率 \(P=IV\)</li>
+     <li>焦耳定律（電阻生熱）：\(P=IV=I^2R=\dfrac{V^2}{R}\)</li>
+     <li>電池放電：\(\varepsilon I=IV+I^2r\ \Rightarrow\ V=\varepsilon-Ir\)</li>
+     <li>電池充電：\(IV=\varepsilon I+I^2r\ \Rightarrow\ V=\varepsilon+Ir\)</li>
+     <li>馬達：\(IV=I\varepsilon'+I^2r_M\)，\(\varepsilon'\) 為反電動勢，\(I\varepsilon'\) 是對外作功的功率</li>
+    </ul>
+    <p class="cap">左圖：電動勢 12 V、內電阻 2 Ω 的電池接負載 <i>R</i>。負載功率在 <i>R</i> = <i>r</i> 時最大；<i>R</i> 很小時，電池大部分能量變成內電阻的熱。</p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="idx" aria-label="例題索引">
+ <div class="wrap">
+  <a href="#ex11">例題 11</a><a href="#ex12">例題 12</a>
+  <span class="sp"></span>
+  <button class="sm" id="openAll">全部展開</button><button class="sm" id="closeAll">全部收合</button>
+ </div>
+</nav>
+
+<main class="wrap">
+
+<section class="ex" id="ex11">
+ <div class="ex-h"><span class="tag">例題 11</span><h2>手扶梯多載一個人，馬達電流增加多少</h2><span class="src">講義【例十一】</span></div>
+ <div class="q nofig"><div>
+  <p>百貨公司的電動手扶梯以 0.4 m/s 的固定速度、30 度的仰角運送顧客上樓，使用 220 V 的電源驅動馬達帶動手扶梯運轉。假設運送此顧客上樓所需作的功，完全來自馬達，而顧客的質量為 55 kg，且取重力加速度為 10 m/s²，則此位顧客靜立在手扶梯時，通過馬達的電流比該顧客未站上手扶梯時至少需增加多少安培？</p>
+  <ul class="opts"><li>(A) 0.10</li><li>(B) 0.30</li><li>(C) 0.50</li><li>(D) 0.70</li><li>(E) 0.90</li></ul>
+ </div></div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol11">顯示詳解</button>
+ <div class="sol" id="sol11" hidden>
+  <p class="ans">答案：(C) 0.50 A</p>
+  <h3>觀念</h3>
+  <p>顧客等速上升，動能不變，馬達多作的功全部變成顧客的重力位能。所需的額外功率等於「重力 × 鉛直方向的速率」：</p>
+  \[P=\frac{\Delta U}{\Delta t}=mg\,\frac{\Delta h}{\Delta t}=mg\,v\sin30^\circ\]
+  <div class="svgd"><svg viewBox="0 0 330 170" role="img" aria-label="仰角 30 度的斜面上，顧客速度沿斜面向上，鉛直分量為 v sin 30 度，重力向下">
+ <polygon class="pap" points="20,150 219.2,150 219.2,35.0"/><line class="ln" x1="20" y1="150" x2="219.2" y2="35.0"/><line class="th" x1="20" y1="150" x2="239.2" y2="150"/>
+ <path class="th" d="M 64 150 A 44 44 0 0 0 58.1 128.0"/><text x="70" y="144" class="s">30°</text>
+ <rect class="th" style="fill:var(--bg)" x="110.6" y="56.5" width="18" height="34" rx="6"/><circle class="th" style="fill:var(--bg)" cx="119.6" cy="48.5" r="7"/>
+ <line class="ks" x1="125.6" y1="72.5" x2="179.3" y2="41.5"/><polygon class="kf" points="186.2,37.5 180.7,45.9 176.2,38.1"/><text x="190.2" y="33.5" class="v">v</text>
+ <line class="ks" style="stroke-dasharray:4 3" x1="186.2" y1="37.5" x2="186.2" y2="72.5"/><line class="ks" style="stroke-dasharray:4 3" x1="125.6" y1="72.5" x2="186.2" y2="72.5"/>
+ <text x="192.2" y="59.0" class="s">v sin30°</text>
+ <line class="ps" x1="119.6" y1="82.5" x2="119.6" y2="118.5"/><polygon class="pf" points="119.6,126.5 115.1,117.5 124.1,117.5"/><text x="111.6" y="126.5" class="s" text-anchor="end">mg</text>
+</svg></div>
+  <h3>計算</h3>
+  \[P=(55)(10)(0.4)\left(\tfrac12\right)=110\ \mathrm{W}\]
+  \[\Delta I=\frac{P}{V}=\frac{110}{220}=0.50\ \mathrm{A}\]
+  <p>「至少」的意思是：假設馬達與傳動沒有任何額外損耗；實際上效率小於 1，電流要增加得更多。</p>
+  <div class="sim" data-sim="ex11">
+   <div class="fig" style="height:300px"><canvas></canvas></div>
+   <div class="ctl">
+    <label><span>質量 <i>m</i>（kg）</span><input type="range" min="20" max="120" step="1" value="55" data-k="m"></label>
+    <label><span>速率 <i>v</i>（m/s）</span><input type="range" min="0.2" max="1" step="0.05" value="0.4" data-k="v"></label>
+    <label><span>仰角 <i>θ</i>（°）</span><input type="range" min="10" max="45" step="1" value="30" data-k="a"></label>
+   </div>
+   <div class="out"></div>
+  </div>
+ </div>
+</section>
+
+<section class="ex" id="ex12">
+ <div class="ex-h"><span class="tag">例題 12</span><h2>一個迴路裡的能量帳：放電、充電與馬達</h2><span class="src">講義【例十二】</span></div>
+ <div class="q">
+  <div>
+   <p>如附圖中，兩電池 \(\varepsilon_1=40\ \mathrm{V}\)，\(\varepsilon_2=10\ \mathrm{V}\)，其內電阻均為 1 Ω，電阻器電阻 \(R=4\ \Omega\)，兩端的電位差 \(V_R=8\ \mathrm{V}\)，馬達 M 的內電阻為 2 Ω，則：</p>
+   <p class="part">(1) 馬達對外界作功的功率為？</p>
+   <p class="part">(2) 電池 \(\varepsilon_2\) 消耗電能轉換成化學能的功率為？</p>
+  </div>
+  <figure class="qfig"><svg viewBox="0 0 340 175" role="img" aria-label="電池 ε1、電阻 R、電池 ε2 與馬達 M 串聯成一個迴路，馬達吊起重物"><polyline class="ln" points="30,30 118,30"/><line class="ln" x1="118" y1="17" x2="118" y2="43"/><line class="ln" style="stroke-width:4" x1="126" y1="23" x2="126" y2="37"/><polyline class="ln" points="126,30 230,30 230,62"/><rect class="bgf" x="208" y="62" width="44" height="40" rx="9"/><rect class="th" style="stroke-width:1.6" x="208" y="62" width="44" height="40" rx="9"/><text x="230" y="88" class="" text-anchor="middle">M</text><polyline class="ln" points="230,102 230,140 126,140"/><line class="ln" x1="118" y1="127" x2="118" y2="153"/><line class="ln" style="stroke-width:4" x1="126" y1="133" x2="126" y2="147"/><polyline class="ln" points="118,140 30,140"/><polyline class="ln" points="30.0,30.0 30.0,65.0 25.0,68.3 35.0,75.0 25.0,81.7 35.0,88.3 25.0,95.0 35.0,101.7 30.0,105.0 30.0,140.0"/><text x="18" y="90" class="v" text-anchor="end">R</text><text x="122" y="14" class="v" text-anchor="middle">ε₁</text><text x="122" y="166" class="v" text-anchor="middle">ε₂</text><polyline class="ln" points="252,82 282,82"/><rect class="met" x="282" y="70" width="8" height="24"/><polyline class="ln" points="286,94 286,118"/><rect class="th" x="270" y="118" width="32" height="26"/></svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol12">顯示詳解</button>
+ <div class="sol" id="sol12" hidden>
+  <p class="ans">答案：(1) 28 W　(2) 20 W</p>
+  <h3>觀念</h3>
+  <p>四個元件串聯，電流處處相同。由 \(V_R\) 先求電流：\(I=\dfrac{V_R}{R}=\dfrac84=2\ \mathrm{A}\)。兩電池正極方向相同（圖中長板都在左邊），沿迴路走一圈兩者方向相反：\(\varepsilon_1\) 較大，電流從 \(\varepsilon_1\) 的正極流出，從 \(\varepsilon_2\) 的正極流入，所以 \(\varepsilon_1\) 放電、\(\varepsilon_2\) 被充電。</p>
+  <p>馬達轉動時會產生反電動勢 \(\varepsilon'\)，馬達兩端電壓 \(V_M=\varepsilon'+Ir_M\)；\(I\varepsilon'\) 就是馬達對外作功的功率。</p>
+  <h3>計算</h3>
+  <p>迴路定則（電動勢的淨值等於所有電阻上的電壓降加上反電動勢）：</p>
+  \[\varepsilon_1-\varepsilon_2=I(R+r_1+r_2+r_M)+\varepsilon'\]
+  \[40-10=2(4+1+1+2)+\varepsilon'\ \Rightarrow\ \varepsilon'=14\ \mathrm{V}\]
+  \[(1)\ P_{\text{機}}=I\varepsilon'=2\times14=28\ \mathrm{W}\]
+  \[(2)\ P_{\text{化}}=I\varepsilon_2=2\times10=20\ \mathrm{W}\]
+  <h3>能量帳核對</h3>
+  <p>\(\varepsilon_1\) 提供 \(\varepsilon_1I=80\ \mathrm{W}\)，去處：\(R\) 生熱 \(I^2R=16\)，兩電池內電阻各 \(I^2r=4\)，馬達線圈生熱 \(I^2r_M=8\)，馬達作功 28，\(\varepsilon_2\) 充電 20，合計 \(16+4+4+8+28+20=80\ \mathrm{W}\)。</p>
+  <p class="note">注意 (2) 問的是「轉換成化學能」，不含 \(\varepsilon_2\) 內電阻生的熱 4 W；\(\varepsilon_2\) 從電路吸收的總功率是 \(IV_2=I(\varepsilon_2+Ir_2)=24\ \mathrm{W}\)。</p>
+  <div class="sim" data-sim="ex12">
+   <div class="fig" style="height:420px"><canvas></canvas></div>
+   <div class="ctl"><button class="sm on" data-m="0">馬達正常轉動</button><button class="sm" data-m="1">馬達卡住不轉（ε′ = 0）</button></div>
+   <div class="out"></div>
+  </div>
+  <p class="note">下方長條是 \(\varepsilon_1\) 供應的功率分配到哪裡。馬達卡住時沒有反電動勢，電流變成 \(\dfrac{30}{8}=3.75\ \mathrm{A}\)，全部變成熱，線圈生熱暴增，這就是馬達卡住容易燒毀的原因。</p>
+ </div>
+</section>
+
+<p class="foot">題目取自講義《chap13 電流電阻與電路》【例十一】、【例十二】（廖寶瑾老師編）；答案均已逐題驗算。網頁與模擬由 Claude 製作。</p>
+</main>
+<script src="sims.js"></script>
+</body>
+</html>

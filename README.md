@@ -11,6 +11,9 @@
 | [potential-12-3-claude](potential-12-3-claude/) | 第 12 章 §12-3 電位能、電位與電位差：例題 1–8 與 9 個類題互動解說（同一頁；外力作功與路徑、同性電荷互斥、帶電圓環的位能谷與位能山、金屬球孔道、電荷的圓與橢圓軌道、散射與曲率半徑、電場為零與電位為零、同心球殼電位、電子束偏向、導線連接的電荷分配），題目先顯示、詳解以按鈕展開 | <https://addielu-phy.github.io/claude-sims/potential-12-3-claude/> |
 | [current-13-1-claude](current-13-1-claude/) | 第 13 章 §13-1 電動勢與電流：例題 1–4 互動解說（同一頁；導線漂移速度、放電管正負電荷反向的電流、I–t 圖面積求電量、氫原子環形電流、α 粒子束電流），題目先顯示、詳解以按鈕展開 | <https://addielu-phy.github.io/claude-sims/current-13-1-claude/> |
 | [resistance-13-2-claude](resistance-13-2-claude/) | 第 13 章 §13-2 電阻與歐姆定律：講義例五～例十互動解說（同一頁；電阻定律、並聯導線、等效電阻、無限梯形網路、A、B 相連、R₃ 變化），附共用電路模擬引擎 | <https://addielu-phy.github.io/claude-sims/resistance-13-2-claude/> |
+| [power-13-3-claude](power-13-3-claude/) | 第 13 章 13-3 電功率及電流熱效應：講義例題互動解說（同一頁，題目先顯示、詳解按鈕展開），共用電路模擬引擎 | <https://addielu-phy.github.io/claude-sims/power-13-3-claude/> |
+| [kirchhoff-13-4-claude](kirchhoff-13-4-claude/) | 第 13 章 13-4 克希何夫定律：講義例題互動解說（同一頁，題目先顯示、詳解按鈕展開），共用電路模擬引擎 | <https://addielu-phy.github.io/claude-sims/kirchhoff-13-4-claude/> |
+| [measurement-13-5-claude](measurement-13-5-claude/) | 第 13 章 13-5 電流、電壓與電阻的測量：講義例題互動解說（同一頁，題目先顯示、詳解按鈕展開），共用電路模擬引擎 | <https://addielu-phy.github.io/claude-sims/measurement-13-5-claude/> |
 | [box-slide-or-tip](box-slide-or-tip/) | 範例 11：推木箱，先滑動還是先傾倒（摩擦力、力矩、正向力作用點） | <https://addielu-phy.github.io/claude-sims/box-slide-or-tip/> |
 | [torque-lever](torque-lever/) | 國中 2-5 力矩與槓桿原理：力臂偵測器、米尺槓桿、三種槓桿分類器＋七個情境例題 | <https://addielu-phy.github.io/claude-sims/torque-lever/> |
 | [earth-ch5-6](earth-ch5-6/) | 國三地科 CH5–6（地球的環境、板塊運動與岩層的祕密）：9 張重點圖＋15 題會考／基測真題互動詳解 | <https://addielu-phy.github.io/claude-sims/earth-ch5-6/> |
@@ -19,6 +22,8 @@
 | [cd-color-line](cd-color-line/) | 科展作品模擬：光碟彩線（MOC2025 Team Galileo）。三維光柵方程式模擬點光源照 CD／DVD 的彩色直線，可擺放光源與相機，並和簡報公式、20 組顏色數據對照，附雷射回射決定性測試 | <https://addielu-phy.github.io/claude-sims/cd-color-line/> |
 
 ## 結構
+
+- `_shared/`：共用的電路模擬引擎 `circuit_engine_Claude.js` 與網頁檢查腳本 `audit_Claude.py`。
 
 - 每個模擬一個資料夾，資料夾內是可直接開啟的靜態網頁（`index.html`）與自己的 `README.md`、`VALIDATION.md`、稽核腳本。
 - 根目錄 `index.html` 是總目錄頁；新增模擬時同步更新上表與目錄頁。

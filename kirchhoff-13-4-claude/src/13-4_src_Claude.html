@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13-4 克希何夫定律：例題詳解（Claude 製作）</title>
+<meta name="claude:search" content="高中物理講義 13-4 克希何夫定律的例題詳解網頁：三個電池支路並聯求 A、B 電壓。先顯示題目，按鈕展開詳解，含結點定則與迴路定則、沿迴路的電位圖與可操作的電路模擬。像互動講義或解題卡。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+<style>/*KATEX_CSS*/</style>
+<style>
+/* VOICE: 冷靜、清楚的物理講義口吻，給高二科學班自學與課堂講解
+   IDEA: 一張張「解題圖版」：題圖在旁，詳解像摺頁一樣在題目下方展開
+   PICTURE: 開頭是 ±Q 的電位地形圖，學生可拖曳試驗電荷讀電位
+   COLOUR and TYPE: 白底／夜色；正電荷洋紅、負電荷普魯士藍、位能紫、動能赭；Literata＋思源宋體標題，思源黑體內文
+   LAYOUT: 標題列＋地形圖；題號索引列；每題為一塊圖版，文字與題圖並排，窄螢幕堆疊 */
+:root{--bg:#ffffff;--paper:#f4f5f8;--ink:#10131a;--mute:#5a6070;--line:#d7dae1;--grid:#e9ebf0;--pos:#c1121f;--neg:#0b4f8a;--u:#6a3d9a;--k:#a35d00;--hl:#fff3c4;--ok:#1c7c4a;color-scheme:light}
+:root[data-theme=dark]{--bg:#0f1217;--paper:#171b22;--ink:#e7e9ef;--mute:#9ca4b3;--line:#2c323d;--grid:#1e232c;--pos:#ff6b75;--neg:#6cb3ff;--u:#c6a8ff;--k:#f1b54e;--hl:#3b3418;--ok:#5fd394;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1217;--paper:#171b22;--ink:#e7e9ef;--mute:#9ca4b3;--line:#2c323d;--grid:#1e232c;--pos:#ff6b75;--neg:#6cb3ff;--u:#c6a8ff;--k:#f1b54e;--hl:#3b3418;--ok:#5fd394;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{font-family:"Literata","Noto Serif TC",serif;font-weight:600;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(22px,2.6vw,28px)}
+h3{font-size:18px;margin:22px 0 6px}
+p{margin:.5em 0}
+.top{padding:clamp(24px,4vw,48px) 0 20px;border-bottom:1px solid var(--line)}
+.top .lead{color:var(--mute);margin:10px 0 18px;max-width:46em}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.hero .fig{min-height:360px;border-radius:14px;background:var(--paper);overflow:hidden;touch-action:none}
+.keys{background:var(--paper);border-radius:14px;padding:16px 20px;font-size:16px}
+.keys h3{margin:0 0 8px}
+.keys ul{margin:0;padding-left:1.1em}
+.keys li{margin:6px 0}
+.cap{font-size:14px;color:var(--mute);margin-top:6px}
+.idx{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.idx .wrap{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.idx a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+.idx a:hover,.idx a:focus-visible{border-color:var(--ink)}
+.idx .sp{flex:1 0 8px}
+@media(min-width:900px){.idx{position:sticky;top:0}}
+.ex{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.ex.sub{padding:22px 0 8px;border-bottom:0;margin-left:clamp(0px,3vw,28px)}
+.ex.sub+.ex.sub{border-top:1px dashed var(--line)}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--bg);background:var(--ink);border-radius:6px;padding:2px 10px;margin-right:10px;vertical-align:middle}
+.sub .tag{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.ex-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 0;margin-bottom:12px}
+.src{font-size:14px;color:var(--mute);margin-left:auto}
+.q{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start}
+.q.nofig{grid-template-columns:minmax(0,1fr)}
+.qfig{margin:0;background:var(--paper);border-radius:12px;padding:12px}
+.qfig svg{display:block;width:100%;height:auto}
+.opts{display:flex;flex-wrap:wrap;gap:4px 22px;margin:.4em 0;padding:0;list-style:none}
+.opts.col{flex-direction:column}
+.part{margin:.6em 0}
+button,.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--k);outline-offset:2px}
+button.reveal{margin-top:14px;font-weight:700}
+button.reveal[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+button.sm{min-height:38px;padding:4px 14px;font-size:15px}
+button.on{background:var(--ink);color:var(--bg)}
+.sol{margin-top:14px;background:var(--paper);border-radius:14px;padding:6px clamp(14px,2.4vw,26px) 18px}
+.ans{font-weight:700;font-size:18px;margin:14px 0 4px;padding:10px 14px;border-radius:10px;background:var(--hl)}
+.sol h3{font-size:17px;color:var(--ink)}
+.sol h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pos);margin-right:8px;vertical-align:middle}
+.note{color:var(--mute);font-size:15.5px}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--pos);font-weight:700}
+.chk{list-style:none;padding:0;margin:.3em 0}
+.chk li{margin:.55em 0;padding-left:2.4em;text-indent:-2.4em}
+.katex{font-size:1.08em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.6em 0}
+.sim{margin:16px 0 4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.sim .fig{position:relative;height:340px}
+.fig{position:relative}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}
+.ctl label{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.ctl input[type=range]{width:min(220px,46vw);accent-color:var(--ink);height:28px}
+.out{font-size:15px;margin-top:8px;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.6}
+.out b{font-weight:700}
+.out i,.cap i{font-family:"Literata",serif}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:6px}
+.leg span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;background:currentColor;margin-right:6px;vertical-align:middle}
+.svgd{max-width:520px;margin:10px auto}
+.svgd svg{width:100%;height:auto;display:block}
+svg .ln{stroke:var(--ink);fill:none;stroke-width:1.6}
+svg .th{stroke:var(--ink);fill:none;stroke-width:1}
+svg .dsh{stroke:var(--mute);fill:none;stroke-width:1.2;stroke-dasharray:5 4}
+svg .fi{fill:var(--ink)}
+svg .mu{fill:var(--mute)}
+svg .pf{fill:var(--pos)}svg .nf{fill:var(--neg)}
+svg .ps{stroke:var(--pos);fill:none;stroke-width:2}svg .ns{stroke:var(--neg);fill:none;stroke-width:2}
+svg .kf{fill:var(--k)}svg .ks{stroke:var(--k);fill:none;stroke-width:2.2}
+svg .uf{fill:var(--u)}svg .us{stroke:var(--u);fill:none;stroke-width:2.2}
+svg .pap{fill:var(--paper)}svg .bgf{fill:var(--bg)}
+svg .met{fill:var(--line)}
+svg text{fill:var(--ink);font-size:14px;font-family:"Noto Sans TC",sans-serif}
+svg text.v{font-family:"Literata",serif;font-style:italic}
+svg text.s{font-size:12px}
+svg text.w{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:central;font-size:13px}
+.foot{padding:28px 0 48px;color:var(--mute);font-size:14px}
+.err{position:absolute;inset:auto 0 0 0;color:var(--pos);font-size:14px;padding:6px}
+@media(max-width:760px){.hero,.q{grid-template-columns:minmax(0,1fr)}.hero .fig{min-height:300px}.sim .fig{height:300px}.src{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{.idx,button,.sim{display:none!important}.sol[hidden]{display:block!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <h1>13-4 克希何夫定律</h1>
+  <p class="lead">第 13 章 電流的例題（講義【例十三】）：結點定則與迴路定則。先自己算，再按「顯示詳解」。</p>
+  <div class="hero">
+   <div class="sim" data-sim="hero" style="margin:0">
+    <div class="fig" style="height:330px"><canvas aria-label="沿單一迴路走一圈的電位變化圖"></canvas></div>
+    <div class="ctl"><label><span><i>ε</i><sub>2</sub>（V）</span><input type="range" min="0" max="12" step="0.5" value="4"></label></div>
+    <div class="out"></div>
+   </div>
+   <div class="keys">
+    <h3>本節公式速查</h3>
+    <ul>
+     <li>結點定則（電量守恆）：流入結點的總電流 = 流出的總電流，\(\sum I=0\)</li>
+     <li>迴路定則（能量守恆）：沿任一封閉迴路一圈，電位變化總和為零，\(\sum\Delta V=0\)</li>
+     <li>符號：順著電流經過電阻，電位降 \(IR\)；由電池負極到正極，電位升 \(\varepsilon\)</li>
+     <li>多個「電池＋電阻」支路並聯在 A、B：\(V_{AB}=\dfrac{\sum \varepsilon_i/R_i}{\sum 1/R_i}\)（以電導加權的平均）</li>
+    </ul>
+    <p class="cap">左圖：電池 <i>ε</i><sub>1</sub> = 12 V、<i>ε</i><sub>2</sub> 反向串聯，電阻 2 Ω 與 4 Ω。下方折線是從 P 點出發繞一圈的電位：升、降之後一定回到起點。</p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="idx" aria-label="例題索引">
+ <div class="wrap">
+  <a href="#ex13">例題 13</a>
+  <span class="sp"></span>
+  <button class="sm" id="openAll">全部展開</button><button class="sm" id="closeAll">全部收合</button>
+ </div>
+</nav>
+
+<main class="wrap">
+
+<section class="ex" id="ex13">
+ <div class="ex-h"><span class="tag">例題 13</span><h2>三個電池並聯，A、B 的電壓是多少</h2><span class="src">講義【例十三】</span></div>
+ <div class="q">
+  <div><p>如圖所示的電路中，試求 A 和 B 兩端點間的電壓差為何？</p></div>
+  <figure class="qfig"><svg viewBox="-34 0 334 170" role="img" aria-label="三個支路並聯在 A、B 之間：3 歐姆與 1.5 伏特、3 歐姆與 3.6 伏特、6 歐姆與 9.0 伏特，電池正極皆朝上"><polyline class="ln" points="30,20 250,20"/><circle class="bgf" cx="268" cy="20" r="4"/><circle class="th" cx="268" cy="20" r="4"/><polyline class="ln" points="250,20 264,20"/><text x="278" y="25" class="v" text-anchor="start">A</text><polyline class="ln" points="30,150 250,150"/><circle class="bgf" cx="268" cy="150" r="4"/><circle class="th" cx="268" cy="150" r="4"/><polyline class="ln" points="250,150 264,150"/><text x="278" y="155" class="v" text-anchor="start">B</text><polyline class="ln" points="30.0,20.0 30.0,33.0 25.0,36.0 35.0,42.0 25.0,48.0 35.0,54.0 25.0,60.0 35.0,66.0 30.0,69.0 30.0,82.0"/><text x="18" y="56" class="s" text-anchor="end">3Ω</text><polyline class="ln" points="30,82 30,104"/><line class="ln" x1="17" y1="104" x2="43" y2="104"/><line class="ln" style="stroke-width:4" x1="23" y1="112" x2="37" y2="112"/><polyline class="ln" points="30,112 30,150"/><text x="12" y="112" class="s" text-anchor="end">1.5V</text><polyline class="ln" points="130.0,20.0 130.0,33.0 125.0,36.0 135.0,42.0 125.0,48.0 135.0,54.0 125.0,60.0 135.0,66.0 130.0,69.0 130.0,82.0"/><text x="118" y="56" class="s" text-anchor="end">3Ω</text><polyline class="ln" points="130,82 130,104"/><line class="ln" x1="117" y1="104" x2="143" y2="104"/><line class="ln" style="stroke-width:4" x1="123" y1="112" x2="137" y2="112"/><polyline class="ln" points="130,112 130,150"/><text x="112" y="112" class="s" text-anchor="end">3.6V</text><polyline class="ln" points="230.0,20.0 230.0,33.0 225.0,36.0 235.0,42.0 225.0,48.0 235.0,54.0 225.0,60.0 235.0,66.0 230.0,69.0 230.0,82.0"/><text x="218" y="56" class="s" text-anchor="end">6Ω</text><polyline class="ln" points="230,82 230,104"/><line class="ln" x1="217" y1="104" x2="243" y2="104"/><line class="ln" style="stroke-width:4" x1="223" y1="112" x2="237" y2="112"/><polyline class="ln" points="230,112 230,150"/><text x="212" y="112" class="s" text-anchor="end">9.0V</text><circle class="fi" cx="130" cy="20" r="3.5"/><circle class="fi" cx="230" cy="20" r="3.5"/><circle class="fi" cx="130" cy="150" r="3.5"/><circle class="fi" cx="230" cy="150" r="3.5"/></svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol13">顯示詳解</button>
+ <div class="sol" id="sol13" hidden>
+  <p class="ans">答案：\(V_A-V_B=3.84\ \mathrm{V}\)</p>
+  <h3>觀念</h3>
+  <p>三個支路都接在 A、B 兩點之間，A、B 外面沒有接東西（斷路）。設 \(V=V_A-V_B\)，每個支路都由「電池正極朝上」接到 A。令向上流的支路電流為 \(I_i\)（由 B 經電池流向 A），對每個支路用迴路定則：</p>
+  \[V=\varepsilon_i-I_iR_i\quad\Rightarrow\quad I_i=\frac{\varepsilon_i-V}{R_i}\]
+  <p>A 點沒有電流流出電路，結點定則：</p>
+  \[I_1+I_2+I_3=0\]
+  <h3>計算</h3>
+  \[\frac{1.5-V}{3}+\frac{3.6-V}{3}+\frac{9.0-V}{6}=0\]
+  \[2(1.5-V)+2(3.6-V)+(9.0-V)=0\ \Rightarrow\ 19.2=5V\ \Rightarrow\ V=3.84\ \mathrm{V}\]
+  <p>各支路電流：</p>
+  \[I_1=\frac{1.5-3.84}{3}=-0.78\ \mathrm{A},\quad I_2=\frac{3.6-3.84}{3}=-0.08\ \mathrm{A},\quad I_3=\frac{9.0-3.84}{6}=+0.86\ \mathrm{A}\]
+  <p>負號代表電流實際向下流：9.0 V 電池放電 0.86 A，同時對 1.5 V 與 3.6 V 電池充電（0.78 + 0.08 = 0.86 A，結點定則成立）。</p>
+  <h3>物理意義</h3>
+  <p>\(V\) 是三個電動勢以 \(\dfrac1{R_i}\) 加權的平均：\(V=\dfrac{1.5/3+3.6/3+9.0/6}{1/3+1/3+1/6}=\dfrac{3.2}{5/6}=3.84\ \mathrm{V}\)，一定落在最小與最大電動勢之間，並偏向內阻小的電池。</p>
+  <div class="sim" data-sim="ex13">
+   <div class="fig" style="height:420px"><canvas></canvas></div>
+   <div class="ctl"><label><span>第三支路電動勢（V）</span><input type="range" min="0" max="12" step="0.1" value="9"></label><label><input type="checkbox" data-k="cur" checked> <span>標出支路電流</span></label></div>
+   <div class="out"></div>
+  </div>
+  <p class="note">下方長條是三個電動勢，紫線是 \(V_{AB}\)：電動勢高於紫線的電池放電、低於紫線的被充電。拖動第三支路的電動勢，看 \(V_{AB}\) 與電流方向怎麼改變。</p>
+ </div>
+</section>
+
+<p class="foot">題目取自講義《chap13 電流電阻與電路》【例十三】（廖寶瑾老師編）；答案已驗算。網頁與模擬由 Claude 製作。</p>
+</main>
+<script src="sims.js"></script>
+</body>
+</html>
