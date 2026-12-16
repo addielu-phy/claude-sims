@@ -5,7 +5,7 @@ from content_Claude import P
 from figs_Claude import FIGQ
 k=open(os.path.join(H,'..','..','..','kinematics-p12-24-claude','src','src.html')).read()
 style=k[k.index('<style>\n/*'):k.index('</style>\n</head>')].replace('直線等加速度運動及落體運動：例題與補充習題詳解','11-3 光的繞射：例題與練習題詳解')
-style+='.sol ol{margin:.4em 0;padding-left:1.4em}\nsvg text{paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}\n.ctl label b{white-space:nowrap}\n.ctl button:not(.on):hover{background:var(--line);color:var(--ink)}\n@media(max-width:760px){.ctl label{width:100%}.ctl input[type=range]{flex:1 1 90px;width:90px}.svgd svg text{font-size:16.5px}.svgd svg text.s{font-size:14.5px}}\n'
+style+='.sol ol{margin:.4em 0;padding-left:1.4em}\nsvg text{paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}\n.idx button{flex:none;white-space:nowrap;order:-1}.idx .sp{display:none}\n.ctl label b{white-space:nowrap}\n.ctl button:not(.on):hover{background:var(--line);color:var(--ink)}\n@media(max-width:760px){.ctl label{width:100%}.ctl input[type=range]{flex:1 1 90px;width:90px}.svgd svg text{font-size:16.5px}.svgd svg text.s{font-size:14.5px}}\n'
 TITLE='11-3 光的繞射：例題與練習題詳解（Claude 製作）'
 head=f'''<!DOCTYPE html>
 <html lang="zh-Hant">
