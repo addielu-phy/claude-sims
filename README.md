@@ -14,6 +14,7 @@
 | [power-13-3-claude](power-13-3-claude/) | 第 13 章 13-3 電功率及電流熱效應：講義例題互動解說（同一頁，題目先顯示、詳解按鈕展開），共用電路模擬引擎 | <https://addielu-phy.github.io/claude-sims/power-13-3-claude/> |
 | [kirchhoff-13-4-claude](kirchhoff-13-4-claude/) | 第 13 章 13-4 克希何夫定律：講義例題互動解說（同一頁，題目先顯示、詳解按鈕展開），共用電路模擬引擎 | <https://addielu-phy.github.io/claude-sims/kirchhoff-13-4-claude/> |
 | [measurement-13-5-claude](measurement-13-5-claude/) | 第 13 章 13-5 電流、電壓與電阻的測量：講義例題互動解說（同一頁，題目先顯示、詳解按鈕展開），共用電路模擬引擎 | <https://addielu-phy.github.io/claude-sims/measurement-13-5-claude/> |
+| [diffraction-11-3-claude](diffraction-11-3-claude/) | 第 11 章 11-3 光的繞射：例題 1–3 與練習題 1–33 互動詳解（同一頁；單狹縫暗紋與亮帶、半波帶與相位向量、雙狹縫對照、白光與混光、介質中與斜向入射、近場比較），題目先顯示、詳解以按鈕展開 | <https://addielu-phy.github.io/claude-sims/diffraction-11-3-claude/> |
 | [kinematics-p12-24-claude](kinematics-p12-24-claude/) | 高一探究講義（蔡萍實老師）P.12–24 直線等加速度運動及落體運動：例題 1–7 與補充習題（二）1–53 互動詳解（同一頁；紙帶打點、平均速度與中點速度、v–t 圖面積、追撞與相遇、自由落體、鉛直上拋、氣球與熱氣球掉落、斜面與等時圓），題目先顯示、詳解與模擬以按鈕展開 | <https://addielu-phy.github.io/claude-sims/kinematics-p12-24-claude/> |
 | [box-slide-or-tip](box-slide-or-tip/) | 範例 11：推木箱，先滑動還是先傾倒（摩擦力、力矩、正向力作用點） | <https://addielu-phy.github.io/claude-sims/box-slide-or-tip/> |
 | [torque-lever](torque-lever/) | 國中 2-5 力矩與槓桿原理：力臂偵測器、米尺槓桿、三種槓桿分類器＋七個情境例題 | <https://addielu-phy.github.io/claude-sims/torque-lever/> |
