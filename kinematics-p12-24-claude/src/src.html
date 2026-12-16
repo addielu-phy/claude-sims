@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>直線等加速度運動及落體運動：例題與補充習題詳解（Claude 製作）</title>
+<meta name="claude:search" content="高一探究講義（蔡萍實老師）P.12–24 直線等加速度運動及落體運動的 7 題例題與 53 題補充習題詳解網頁，Claude 版。每題先顯示題目，按「顯示詳解」才展開答案、觀念、計算與可操作的模擬：紙帶打點、x–t 與 v–t 圖、自由落體、鉛直上拋、相遇與追趕、光滑斜面與等時圓。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+<style>/*KATEX_CSS*/</style>
+<style>
+/* 直線等加速度運動及落體運動：例題與補充習題詳解（Claude 製作）。版型沿用 12-3。 */
+:root{--bg:#ffffff;--paper:#f4f5f8;--ink:#10131a;--mute:#5a6070;--line:#d7dae1;--grid:#e9ebf0;--pos:#c1121f;--neg:#0b4f8a;--u:#6a3d9a;--k:#a35d00;--hl:#fff3c4;--ok:#1c7c4a;color-scheme:light}
+:root[data-theme=dark]{--bg:#0f1217;--paper:#171b22;--ink:#e7e9ef;--mute:#9ca4b3;--line:#2c323d;--grid:#1e232c;--pos:#ff6b75;--neg:#6cb3ff;--u:#c6a8ff;--k:#f1b54e;--hl:#3b3418;--ok:#5fd394;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1217;--paper:#171b22;--ink:#e7e9ef;--mute:#9ca4b3;--line:#2c323d;--grid:#1e232c;--pos:#ff6b75;--neg:#6cb3ff;--u:#c6a8ff;--k:#f1b54e;--hl:#3b3418;--ok:#5fd394;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{font-family:"Literata","Noto Serif TC",serif;font-weight:600;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}
+h2{font-size:clamp(22px,2.6vw,28px)}
+h3{font-size:18px;margin:22px 0 6px}
+p{margin:.5em 0}
+.top{padding:clamp(24px,4vw,48px) 0 20px;border-bottom:1px solid var(--line)}
+.top .lead{color:var(--mute);margin:10px 0 18px;max-width:46em}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.hero .fig{min-height:360px;border-radius:14px;background:var(--paper);overflow:hidden;touch-action:none}
+.keys{background:var(--paper);border-radius:14px;padding:16px 20px;font-size:16px}
+.keys h3{margin:0 0 8px}
+.keys ul{margin:0;padding-left:1.1em}
+.keys li{margin:6px 0}
+.cap{font-size:14px;color:var(--mute);margin-top:6px}
+.idx{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.idx .wrap{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.idx a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+.idx a:hover,.idx a:focus-visible{border-color:var(--ink)}
+.idx .sp{flex:1 0 8px}
+@media(min-width:900px){.idx{position:sticky;top:0}}
+.ex{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.ex.sub{padding:22px 0 8px;border-bottom:0;margin-left:clamp(0px,3vw,28px)}
+.ex.sub+.ex.sub{border-top:1px dashed var(--line)}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--bg);background:var(--ink);border-radius:6px;padding:2px 10px;margin-right:10px;vertical-align:middle}
+.sub .tag{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.ex-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 0;margin-bottom:12px}
+.src{font-size:14px;color:var(--mute);margin-left:auto}
+.q{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start}
+.q.nofig{grid-template-columns:minmax(0,1fr)}
+.qfig{margin:0;background:var(--paper);border-radius:12px;padding:12px}
+.qfig svg{display:block;width:100%;height:auto}
+.opts{display:flex;flex-wrap:wrap;gap:4px 22px;margin:.4em 0;padding:0;list-style:none}
+.opts.col{flex-direction:column}
+.part{margin:.6em 0}
+button,.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--k);outline-offset:2px}
+button.reveal{margin-top:14px;font-weight:700}
+button.reveal[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+button.sm{min-height:38px;padding:4px 14px;font-size:15px}
+button.on{background:var(--ink);color:var(--bg)}
+.sol{margin-top:14px;background:var(--paper);border-radius:14px;padding:6px clamp(14px,2.4vw,26px) 18px}
+.ans{font-weight:700;font-size:18px;margin:14px 0 4px;padding:10px 14px;border-radius:10px;background:var(--hl)}
+.sol h3{font-size:17px;color:var(--ink)}
+.sol h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pos);margin-right:8px;vertical-align:middle}
+.note{color:var(--mute);font-size:15.5px}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--pos);font-weight:700}
+.chk{list-style:none;padding:0;margin:.3em 0}
+.chk li{margin:.55em 0;padding-left:2.4em;text-indent:-2.4em}
+.katex{font-size:1.08em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.6em 0}
+.sim{margin:16px 0 4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.sim .fig{position:relative;height:340px}
+.fig{position:relative}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}
+.ctl label{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.ctl input[type=range]{width:min(220px,46vw);accent-color:var(--ink);height:28px}
+.out{font-size:15px;margin-top:8px;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.6}
+.out b{font-weight:700}
+.out i,.cap i{font-family:"Literata",serif}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:6px}
+.leg span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;background:currentColor;margin-right:6px;vertical-align:middle}
+.svgd{max-width:520px;margin:10px auto}
+.svgd svg{width:100%;height:auto;display:block}
+svg .ln{stroke:var(--ink);fill:none;stroke-width:1.6}
+svg .th{stroke:var(--ink);fill:none;stroke-width:1}
+svg .dsh{stroke:var(--mute);fill:none;stroke-width:1.2;stroke-dasharray:5 4}
+svg .fi{fill:var(--ink)}
+svg .mu{fill:var(--mute)}
+svg .pf{fill:var(--pos)}svg .nf{fill:var(--neg)}
+svg .ps{stroke:var(--pos);fill:none;stroke-width:2}svg .ns{stroke:var(--neg);fill:none;stroke-width:2}
+svg .kf{fill:var(--k)}svg .ks{stroke:var(--k);fill:none;stroke-width:2.2}
+svg .uf{fill:var(--u)}svg .us{stroke:var(--u);fill:none;stroke-width:2.2}
+svg .pap{fill:var(--paper)}svg .bgf{fill:var(--bg)}
+svg .met{fill:var(--line)}
+svg text{fill:var(--ink);font-size:14px;font-family:"Noto Sans TC",sans-serif}
+svg text.v{font-family:"Literata",serif;font-style:italic}
+svg text.s{font-size:12px}
+svg text.w{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:central;font-size:13px}
+.foot{padding:28px 0 48px;color:var(--mute);font-size:14px}
+.err{position:absolute;inset:auto 0 0 0;color:var(--pos);font-size:14px;padding:6px}
+@media(max-width:760px){.hero,.q{grid-template-columns:minmax(0,1fr)}.hero .fig{min-height:300px}.sim .fig{height:300px}.src{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{.idx,button,.sim{display:none!important}.sol[hidden]{display:block!important}}
+.grp{padding:38px 0 0}
+.grp h2{font-size:clamp(24px,3vw,32px)}
+.grp p{color:var(--mute);margin:6px 0 0}
+.idx .lab{flex:none;font-size:14px;color:var(--mute);font-weight:700}
+.idx a.n{padding:6px 10px;min-width:40px;justify-content:center}
+.badge{display:inline-block;font-size:13px;font-weight:700;border:1.5px solid var(--k);color:var(--k);border-radius:999px;padding:1px 10px;margin-left:10px;vertical-align:middle}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <h1>直線等加速度運動及落體運動<span class="badge">Claude 版</span></h1>
+  <p class="lead">高一探究講義 P.12–24：例題 7 題、補充習題(二) 53 題。先自己算，再按「顯示詳解」：每題附觀念、逐步計算與可以操作的模擬。</p>
+  <div class="hero">
+   <div class="sim" data-sim="hero" style="margin:0">
+    <div class="fig" style="height:330px"><canvas aria-label="物體沿直線運動的動畫，下方是速度對時間的圖，陰影面積是位移"></canvas></div>
+    <div class="ctl"></div><div class="out"></div>
+   </div>
+   <div class="keys">
+    <h3>本節公式速查</h3>
+    <ul>
+     <li>\(v=v_0+at\)，\(\Delta x=v_0t+\tfrac12at^2\)，\(v^2=v_0^2+2a\Delta x\)</li>
+     <li>平均速度 \(\bar v=\dfrac{v_0+v}{2}\)＝中間時刻的速度；位移中點的速度 \(\sqrt{\dfrac{v_0^2+v^2}{2}}\)</li>
+     <li>連續相等時間 \(T\) 的位移差 \(\Delta s=aT^2\)</li>
+     <li>自由落體：\(H=\tfrac12gt^2\)，\(t=\sqrt{\dfrac{2H}{g}}\)，\(v=\sqrt{2gH}\)；由靜止起每段相等時間位移比 1：3：5…</li>
+     <li>鉛直上拋：\(t_{\text{頂}}=\dfrac{v_0}{g}\)，\(H=\dfrac{v_0^2}{2g}\)，同一高度上下速率相同、時間對稱</li>
+     <li>兩物體都只受重力時相對加速度為 0：相遇時間 \(t=\dfrac{\text{相距}}{\text{相對速度}}\)</li>
+     <li>光滑斜面 \(a=g\sin\theta\)</li>
+    </ul>
+    <p class="cap">左圖：調整初速與加速度，播放後看 v–t 圖的陰影面積如何等於位移，讀數區同時用公式驗算。</p>
+   </div>
+  </div>
+ </div>
+</header>
+<nav class="idx" aria-label="題目索引">
+ <div class="wrap">
+  <span class="lab">例題</span><a class="n" href="#ex1">1</a><a class="n" href="#ex2">2</a><a class="n" href="#ex3">3</a><a class="n" href="#ex4">4</a><a class="n" href="#ex5">5</a><a class="n" href="#ex6">6</a><a class="n" href="#ex7">7</a><span class="lab">習題</span><a class="n" href="#p1">1</a><a class="n" href="#p2">2</a><a class="n" href="#p3">3</a><a class="n" href="#p4">4</a><a class="n" href="#p5">5</a><a class="n" href="#p6">6</a><a class="n" href="#p7">7</a><a class="n" href="#p8">8</a><a class="n" href="#p9">9</a><a class="n" href="#p10">10</a><a class="n" href="#p11">11</a><a class="n" href="#p12">12</a><a class="n" href="#p13">13</a><a class="n" href="#p14">14</a><a class="n" href="#p15">15</a><a class="n" href="#p16">16</a><a class="n" href="#p17">17</a><a class="n" href="#p18">18</a><a class="n" href="#p19">19</a><a class="n" href="#p20">20</a><a class="n" href="#p21">21</a><a class="n" href="#p22">22</a><a class="n" href="#p23">23</a><a class="n" href="#p24">24</a><a class="n" href="#p25">25</a><a class="n" href="#p26">26</a><a class="n" href="#p27">27</a><a class="n" href="#p28">28</a><a class="n" href="#p29">29</a><a class="n" href="#p30">30</a><a class="n" href="#p31">31</a><a class="n" href="#p32">32</a><a class="n" href="#p33">33</a><a class="n" href="#p34">34</a><a class="n" href="#p35">35</a><a class="n" href="#p36">36</a><a class="n" href="#p37">37</a><a class="n" href="#p38">38</a><a class="n" href="#p39">39</a><a class="n" href="#p40">40</a><a class="n" href="#p41">41</a><a class="n" href="#p42">42</a><a class="n" href="#p43">43</a><a class="n" href="#p44">44</a><a class="n" href="#p45">45</a><a class="n" href="#p46">46</a><a class="n" href="#p47">47</a><a class="n" href="#p48">48</a><a class="n" href="#p49">49</a><a class="n" href="#p50">50</a><a class="n" href="#p51">51</a><a class="n" href="#p52">52</a><a class="n" href="#p53">53</a>
+  <span class="sp"></span>
+  <button class="sm" id="openAll">全部展開</button><button class="sm" id="closeAll">全部收合</button>
+ </div>
+</nav>
+<main class="wrap">
+<div class="grp" id="g-ex"><h2>例題</h2><p>講義 P.13–16，答案與講義相同。</p></div>
+<!-- ===================== 例題 1 ===================== -->
+<section class="ex" id="ex1">
+ <div class="ex-h"><span class="tag">例題 1</span><h2>紙帶打點求加速度：連續相等時間的位移差</h2><span class="src">97 指考／單選</span></div>
+ <div class="q">
+  <div><p>在直線等加速度運動實驗中，如果打點計時器的打點頻率為 50 Hz，今取其中一段打點記錄，並將連續相鄰的點依序編號，測量編號 10～15 以及編號 60～65 的點距如下圖所示，則加速度的量值約為多少 cm/s²？</p><ul class="opts"><li>(A) 70</li><li>(B) 80</li><li>(C) 90</li><li>(D) 100</li><li>(E) 500</li></ul></div>
+  <figure class="qfig"><svg viewBox="0 0 430.8 130" role="img" aria-label="紙帶打點：編號 10 到 15 的點在尺上約 4.5 到 7.5 公分；編號 60 到 65 的點距離約 13 公分"><rect class="pap" x="14" y="28" width="118" height="26"/><rect class="th" x="14" y="28" width="118" height="26"/><circle class="fi" cx="40.2" cy="41" r="3.2"/><text x="40.2" y="20" class="s" text-anchor="middle">10</text><circle class="fi" cx="49.6" cy="41" r="3.2"/><circle class="fi" cx="59.6" cy="41" r="3.2"/><circle class="fi" cx="70.4" cy="41" r="3.2"/><circle class="fi" cx="82" cy="41" r="3.2"/><circle class="fi" cx="94.2" cy="41" r="3.2"/><text x="94.2" y="20" class="s" text-anchor="middle">15</text><line class="th" x1="24" y1="70" x2="132" y2="70"/><line class="th" x1="31.2" y1="70" x2="31.2" y2="78"/><text x="31.2" y="94" class="s" text-anchor="middle">4</text><line class="th" x1="49.2" y1="70" x2="49.2" y2="78"/><text x="49.2" y="94" class="s" text-anchor="middle">5</text><line class="th" x1="67.2" y1="70" x2="67.2" y2="78"/><text x="67.2" y="94" class="s" text-anchor="middle">6</text><line class="th" x1="85.2" y1="70" x2="85.2" y2="78"/><text x="85.2" y="94" class="s" text-anchor="middle">7</text><line class="th" x1="103.2" y1="70" x2="103.2" y2="78"/><text x="103.2" y="94" class="s" text-anchor="middle">8</text><line class="th" x1="121.2" y1="70" x2="121.2" y2="78"/><text x="121.2" y="94" class="s" text-anchor="middle">9</text><line class="th" x1="40.2" y1="70" x2="40.2" y2="74"/><line class="th" x1="58.2" y1="70" x2="58.2" y2="74"/><line class="th" x1="76.2" y1="70" x2="76.2" y2="74"/><line class="th" x1="94.2" y1="70" x2="94.2" y2="74"/><line class="th" x1="112.2" y1="70" x2="112.2" y2="74"/><line class="th" x1="130.2" y1="70" x2="130.2" y2="74"/><rect class="pap" x="172" y="28" width="244.8" height="26"/><rect class="th" x="172" y="28" width="244.8" height="26"/><circle class="fi" cx="182" cy="41" r="3.2"/><text x="182" y="20" class="s" text-anchor="middle">60</text><circle class="fi" cx="227.4" cy="41" r="3.2"/><circle class="fi" cx="273.4" cy="41" r="3.2"/><circle class="fi" cx="320.2" cy="41" r="3.2"/><circle class="fi" cx="367.8" cy="41" r="3.2"/><circle class="fi" cx="416" cy="41" r="3.2"/><text x="416" y="20" class="s" text-anchor="middle">65</text><line class="th" x1="172" y1="70" x2="416.8" y2="70"/><line class="th" x1="182" y1="70" x2="182" y2="78"/><line class="th" x1="200" y1="70" x2="200" y2="78"/><line class="th" x1="218" y1="70" x2="218" y2="78"/><line class="th" x1="236" y1="70" x2="236" y2="78"/><line class="th" x1="254" y1="70" x2="254" y2="78"/><line class="th" x1="272" y1="70" x2="272" y2="78"/><line class="th" x1="290" y1="70" x2="290" y2="78"/><line class="th" x1="308" y1="70" x2="308" y2="78"/><line class="th" x1="326" y1="70" x2="326" y2="78"/><line class="th" x1="344" y1="70" x2="344" y2="78"/><line class="th" x1="362" y1="70" x2="362" y2="78"/><line class="th" x1="380" y1="70" x2="380" y2="78"/><line class="th" x1="398" y1="70" x2="398" y2="78"/><line class="th" x1="416" y1="70" x2="416" y2="78"/><text x="14" y="120" class="s">尺（刻度為公分）</text><text x="172" y="120" class="s">右段的尺未標數字，刻度同為 1 cm</text></svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-ex1">顯示詳解</button>
+ <div class="sol" id="sol-ex1" hidden>
+  <p class="ans">答案：(D) 100 cm/s²</p>
+  <h3>觀念</h3><p>打點間隔 \(\Delta t=\dfrac{1}{50}=0.02\ \mathrm{s}\)。一段時間內的平均速度等於該段<strong>中間時刻</strong>的瞬時速度；兩個中間時刻的速度差除以相隔的時間，就是加速度。</p>
+<h3>計算</h3><p>由尺讀出：第 10 點約在 4.5 cm、第 15 點約在 7.5 cm，相距 \(3.0\ \mathrm{cm}\)；第 60～65 點相距約 \(13.0\ \mathrm{cm}\)。每段都是 5 個間隔，歷時 \(0.1\ \mathrm{s}\)。</p>
+\[\bar v_{10\to15}=\frac{3.0}{0.1}=30\ \mathrm{cm/s},\qquad \bar v_{60\to65}=\frac{13.0}{0.1}=130\ \mathrm{cm/s}\]
+<p>兩段的中間時刻是第 12.5 點與第 62.5 點，相隔 50 個間隔 \(=1.0\ \mathrm{s}\)：</p>
+\[a=\frac{130-30}{1.0}=100\ \mathrm{cm/s^2}\]
+<h3>常見陷阱</h3><p>相隔時間是「中間時刻到中間時刻」的 50 個間隔，不是 45 或 55 個。若用 55 個間隔（第 10 點到第 65 點）會得到約 91 cm/s²，誤選 (C)。</p>
+  <div class="sim" data-sim="ex1"><div class="fig" style="height:150px"><canvas aria-label="例題 1的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">按「播放」看紙帶上的點越打越開；跳到第 15 點、第 65 點會顯示兩段的長度與算出的加速度。模擬取第 0 點速度 5 cm/s。</p>
+ </div>
+</section>
+
+<!-- ===================== 例題 2 ===================== -->
+<section class="ex" id="ex2">
+ <div class="ex-h"><span class="tag">例題 2</span><h2>火車中央通過的速率：用「位置中點」公式</h2><span class="src">計算</span></div>
+ <div class="q nofig">
+  <div><p>火車以等加速度行駛，其前端通過車站某一點時速率為 \(u\)，後端通過時速率為 \(v\)，則該火車中央通過該點時速率為何？</p></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-ex2">顯示詳解</button>
+ <div class="sol" id="sol-ex2" hidden>
+  <p class="ans">答案：\(\sqrt{\dfrac{u^2+v^2}{2}}\)</p>
+  <h3>觀念</h3><p>改從火車上看：「站點」相對火車移動了一個車長 \(L\)。中央通過站點時，火車剛好前進了 \(L/2\)，這是<strong>位移的中點</strong>，要用 \(v^2=v_0^2+2as\)，不能用時間的中點。</p>
+<h3>計算</h3>\[v^2=u^2+2aL,\qquad v_m^2=u^2+2a\cdot\frac L2=u^2+\frac{v^2-u^2}{2}\]
+\[v_m=\sqrt{\frac{u^2+v^2}{2}}\]
+<h3>常見陷阱</h3><p>\(\dfrac{u+v}{2}\) 是「中間時刻」的速率。加速時，中央通過時已經過了一半以上的時間，所以 \(v_m&gt;\dfrac{u+v}{2}\)。</p>
+  <div class="sim" data-sim="ex2"><div class="fig" style="height:360px"><canvas aria-label="例題 2的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">拖動 u、v 滑桿；按「中央過站」看車速是否等於紅線 \(\sqrt{(u^2+v^2)/2}\)。火車長取 100 m。</p>
+ </div>
+</section>
+
+<!-- ===================== 例題 3 ===================== -->
+<section class="ex" id="ex3">
+ <div class="ex-h"><span class="tag">例題 3</span><h2>v–t 圖面積：梯形算全程位移</h2><span class="src">105 指考／單選</span></div>
+ <div class="q">
+  <div><p>一列火車自靜止開始沿著直線軌道前進，其速度 \(v\) 與時間 \(t\) 的關係如圖所示。若全程耗時為 \(T\)，在 \(T/4\le t\le T/2\) 時段的速度 \(v=V\)，則列車在全程的平均速度為下列何者？</p><ul class="opts"><li>(A) \(V/3\)</li><li>(B) \(V/2\)</li><li>(C) \(5V/8\)</li><li>(D) \(3V/4\)</li><li>(E) \(4V/5\)</li></ul></div>
+  <figure class="qfig"><svg viewBox="0 0 320 180" role="img" aria-label="速度時間圖：由 0 線性增加到 T/4 時的 V，維持到 T/2，再線性減到 T 時為 0"><line class="th" x1="40" y1="150" x2="292" y2="150"/><polygon class="fi" points="300,150 292,153.6 292,146.4"/><line class="th" x1="40" y1="150" x2="40" y2="34"/><polygon class="fi" points="40,26 43.6,34 36.4,34"/><text x="304" y="155" class="v">t</text><text x="34" y="22" class="v" text-anchor="end">v</text><polyline class="ks" points="40,150 100,50 160,50 280,150"/><line class="dsh" x1="40" y1="50" x2="100" y2="50"/><line class="dsh" x1="100" y1="50" x2="100" y2="150"/><line class="dsh" x1="160" y1="50" x2="160" y2="150"/><text x="34" y="55" class="v" text-anchor="end">V</text><text x="100" y="170" class="s" text-anchor="middle">T/4</text><text x="160" y="170" class="s" text-anchor="middle">T/2</text><text x="280" y="170" class="v" text-anchor="middle">T</text><text x="34" y="166" class="s" text-anchor="end">0</text></svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-ex3">顯示詳解</button>
+ <div class="sol" id="sol-ex3" hidden>
+  <p class="ans">答案：(C) \(\dfrac{5V}{8}\)</p>
+  <h3>觀念</h3><p>v–t 圖下的面積就是位移；平均速度 \(=\dfrac{\text{總位移}}{\text{總時間}}\)。</p>
+<h3>計算</h3><p>圖形是梯形：上底 \(\dfrac T2-\dfrac T4=\dfrac T4\)，下底 \(T\)，高 \(V\)。</p>
+\[\Delta x=\frac{1}{2}\left(\frac T4+T\right)V=\frac{5}{8}VT,\qquad \bar v=\frac{\Delta x}{T}=\frac{5V}{8}\]
+<h3>常見陷阱</h3><p>不能把三段的速度平均 \(\dfrac{V/2+V+V/2}{3}\)：三段時間不一樣長，要用時間加權（也就是面積）。</p>
+  <div class="sim" data-sim="ex3"><div class="fig" style="height:340px"><canvas aria-label="例題 3的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">模擬取 \(V=20\ \mathrm{m/s}\)、\(T=40\ \mathrm{s}\)。v–t 圖的陰影就是已走的位移，播完時平均速度 12.5 m/s 恰為 \(5V/8\)。</p>
+ </div>
+</section>
+
+<!-- ===================== 例題 4 ===================== -->
+<section class="ex" id="ex4">
+ <div class="ex-h"><span class="tag">例題 4</span><h2>自由落體：最後 1 秒走全程的 9/25</h2><span class="src">計算</span></div>
+ <div class="q nofig">
+  <div><p>某物在地表附近作自由落體運動，觸地前 1 秒內之行程為全程之 \(\dfrac{9}{25}\)，求 (1) 所經歷時間 (2) 原高度。\((g=10\ \mathrm{m/s^2})\)</p></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-ex4">顯示詳解</button>
+ <div class="sol" id="sol-ex4" hidden>
+  <p class="ans">答案：(1) 5 秒　(2) 125 公尺</p>
+  <h3>觀念</h3><p>自由落體 \(H\propto t^2\)。前 \(t-1\) 秒落下全程的 \(1-\dfrac{9}{25}=\dfrac{16}{25}\)。</p>
+<h3>計算</h3>\[\frac{\tfrac12 g(t-1)^2}{\tfrac12 gt^2}=\frac{16}{25}\Rightarrow\frac{t-1}{t}=\frac45\Rightarrow t=5\ \mathrm{s}\]
+\[H=\frac12gt^2=\frac12(10)(5)^2=125\ \mathrm{m}\]
+<h3>檢查</h3><p>前 4 秒落 80 m，最後 1 秒落 45 m，\(45/125=9/25\)。</p>
+  <div class="sim" data-sim="ex4"><div class="fig" style="height:380px"><canvas aria-label="例題 4的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">按「t = 4 s」再按「著地」，看最後 1 秒落下的 45 m。</p>
+ </div>
+</section>
+
+<!-- ===================== 例題 5 ===================== -->
+<section class="ex" id="ex5">
+ <div class="ex-h"><span class="tag">例題 5</span><h2>從上升的氣球脫落：初速向上</h2><span class="src">計算</span></div>
+ <div class="q nofig">
+  <div><p>氣球以 9.8 m/s 之速度上升，當高度為 39.2 m 時，與氣球繫在一起的包裹脫落，求包裹著地需時多久？\((g=9.8\ \mathrm{m/s^2})\)</p></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-ex5">顯示詳解</button>
+ <div class="sol" id="sol-ex5" hidden>
+  <p class="ans">答案：4 秒</p>
+  <h3>觀念</h3><p>脫落瞬間包裹的速度和氣球相同，是<strong>向上 9.8 m/s</strong>，之後只受重力，等於從 39.2 m 處鉛直上拋。</p>
+<h3>計算</h3><p>取向上為正，著地時位移 \(-39.2\ \mathrm{m}\)：</p>
+\[-39.2=9.8t-\frac12(9.8)t^2\Rightarrow t^2-2t-8=0\Rightarrow t=4\ \mathrm{s}\ (\text{負根不合})\]
+<h3>常見陷阱</h3><p>若當成自由落下（初速 0），會得 \(t=\sqrt{2\times39.2/9.8}=2\sqrt2\approx2.83\ \mathrm{s}\)，錯在忽略包裹原本就向上運動。</p>
+  <div class="sim" data-sim="ex5"><div class="fig" style="height:380px"><canvas aria-label="例題 5的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">包裹先上升 1 s（多升 4.9 m）再落下；藍色氣球繼續等速上升。</p>
+ </div>
+</section>
+
+<!-- ===================== 例題 6 ===================== -->
+<section class="ex" id="ex6">
+ <div class="ex-h"><span class="tag">例題 6</span><h2>上拋與落下相遇：B 在上升、最高點還是下降？</h2><span class="src">計算</span></div>
+ <div class="q nofig">
+  <div><p>在高 \(h\) 處自由落下 A 石，同時自地面以 \(v_0\) 初速鉛直向上拋出 B 石，求 (1) 若二石欲在空中相遇，\(v_0\) 之條件？(2) 若二石相遇時 B 在上升途中，\(v_0\) 之條件？(3) 若二石相遇時，B 恰達最高點，\(v_0\) 之條件？(4) 若二石相遇時 B 在下降途中，\(v_0\) 之條件？</p></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-ex6">顯示詳解</button>
+ <div class="sol" id="sol-ex6" hidden>
+  <p class="ans">答案：(1) \(v_0&gt;\sqrt{\dfrac{gh}{2}}\)　(2) \(v_0&gt;\sqrt{gh}\)　(3) \(v_0=\sqrt{gh}\)　(4) \(\sqrt{\dfrac{gh}{2}}&lt;v_0&lt;\sqrt{gh}\)</p>
+  <h3>觀念</h3><p>兩石加速度都是 \(g\) 向下，<strong>相對加速度為 0</strong>：以 A 為參考，B 以 \(v_0\) 等速接近，相距 \(h\)，所以相遇時刻 \(t=\dfrac{h}{v_0}\)。再拿這個時刻和 A 著地、B 到頂的時刻比較。</p>
+<h3>計算</h3><ul class="chk"><li><span class="ok">(1)</span>　A 著地前相遇：\(\dfrac{h}{v_0}&lt;\sqrt{\dfrac{2h}{g}}\Rightarrow v_0&gt;\sqrt{\dfrac{gh}{2}}\)</li>
+<li><span class="ok">(2)</span>　B 還在上升：\(\dfrac{h}{v_0}&lt;\dfrac{v_0}{g}\Rightarrow v_0&gt;\sqrt{gh}\)</li>
+<li><span class="ok">(3)</span>　恰在最高點：\(\dfrac{h}{v_0}=\dfrac{v_0}{g}\Rightarrow v_0=\sqrt{gh}\)</li>
+<li><span class="ok">(4)</span>　在下降且仍在空中：\(\sqrt{\dfrac{gh}{2}}&lt;v_0&lt;\sqrt{gh}\)</li></ul>
+<h3>物理意義</h3><p>在自由落下的 A 看來，B 是等速直線飛過來的，重力的影響互相抵消。</p>
+  <div class="sim" data-sim="ex6"><div class="fig" style="height:380px"><canvas aria-label="例題 6的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">拖動滑桿改變 \(v_0/\sqrt{gh}\)：小於 0.707 不相遇，0.707～1 在 B 下降時相遇，1 恰在最高點，大於 1 在上升時相遇。模擬取 \(h=20\ \mathrm{m}\)、\(g=10\ \mathrm{m/s^2}\)。</p>
+ </div>
+</section>
+
+<!-- ===================== 例題 7 ===================== -->
+<section class="ex" id="ex7">
+ <div class="ex-h"><span class="tag">例題 7</span><h2>光滑斜面上滑再滑回：由往返時間求斜角</h2><span class="src">單選</span></div>
+ <div class="q nofig">
+  <div><p>一物在光滑斜面底端，以初速沿斜面向上滑行，到達最高點再折返，歷時 8 秒滑回原出發點，其在斜面上最大位移為 48 m，求此斜面仰角為若干？\((g=10\ \mathrm{m/s^2})\)</p><ul class="opts"><li>(A) 30°</li><li>(B) 37°</li><li>(C) 45°</li><li>(D) 53°</li><li>(E) 60°</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-ex7">顯示詳解</button>
+ <div class="sol" id="sol-ex7" hidden>
+  <p class="ans">答案：(B) 37°</p>
+  <h3>觀念</h3><p>光滑斜面上加速度固定 \(a=g\sin\theta\)（沿斜面向下），上滑與下滑對稱，各用 4 秒。下滑段是由靜止出發的等加速度運動。</p>
+<h3>計算</h3>\[48=\frac12a(4)^2\Rightarrow a=6\ \mathrm{m/s^2}\]
+\[g\sin\theta=6\Rightarrow\sin\theta=0.6\Rightarrow\theta=37^\circ\]
+<p>附帶：初速 \(v_0=a\times4=24\ \mathrm{m/s}\)。</p>
+  <div class="sim" data-sim="ex7"><div class="fig" style="height:360px"><canvas aria-label="例題 7的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">拖動斜角：只有 37° 時往返恰為 8 s、最大位移 48 m。初速固定 24 m/s。</p>
+ </div>
+</section>
+
+<div class="grp" id="g-p"><h2>補充習題(二)</h2><p>講義 P.17–24。講義沒有附習題答案，以下答案由 Claude 逐題用 Python 驗算。</p></div>
+<!-- ===================== 習題 1 ===================== -->
+<section class="ex" id="p1">
+ <div class="ex-h"><span class="tag">習題 1</span><h2>紙帶：每 2 滴答一段，求某點速率與加速度</h2><span class="src">填充</span></div>
+ <div class="q">
+  <div><p>做實驗所得紙帶打點如右圖，打點計時器頻率為 60 赫茲，每 2 滴答的距離（單位為厘米）間隔如下圖所示，則左邊算來第三點的瞬時速率為【　　】厘米／秒。加速度量值為【　　】厘米／秒²。</p></div>
+  <figure class="qfig"><svg viewBox="0 0 420.4 130" role="img" aria-label="紙帶上九個點，每兩個點間隔的距離依序為 1.2、1.4、1.6、1.8 公分，左邊數來第三點有標示"><rect class="pap" x="10" y="46" width="398.4" height="28"/><rect class="th" x="10" y="46" width="398.4" height="28"/><circle class="fi" cx="24" cy="60" r="3.2"/><circle class="fi" cx="59.7" cy="60" r="3.2"/><circle class="fi" cx="98.4" cy="60" r="3.2"/><circle class="fi" cx="140.2" cy="60" r="3.2"/><circle class="fi" cx="185.2" cy="60" r="3.2"/><circle class="fi" cx="233.2" cy="60" r="3.2"/><circle class="fi" cx="284.4" cy="60" r="3.2"/><circle class="fi" cx="338.7" cy="60" r="3.2"/><circle class="fi" cx="396" cy="60" r="3.2"/><rect class="bgf" x="68.4" y="6" width="60" height="24" rx="6"/><rect class="th" x="68.4" y="6" width="60" height="24" rx="6"/><text x="98.4" y="23" class="s" text-anchor="middle">第三點</text><line class="th" x1="98.4" y1="30" x2="98.4" y2="54"/><line class="th" x1="24" y1="82" x2="24" y2="96"/><line class="th" x1="98.4" y1="82" x2="98.4" y2="96"/><line class="th" x1="185.2" y1="82" x2="185.2" y2="96"/><line class="th" x1="284.4" y1="82" x2="284.4" y2="96"/><line class="th" x1="396" y1="82" x2="396" y2="96"/><text x="61.2" y="96" class="s" text-anchor="middle">1.2</text><text x="141.8" y="96" class="s" text-anchor="middle">1.4</text><text x="234.8" y="96" class="s" text-anchor="middle">1.6</text><text x="340.2" y="96" class="s" text-anchor="middle">1.8</text><text x="10" y="122" class="s">每 2 滴答（1/30 秒）的距離，單位 cm</text></svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p1">顯示詳解</button>
+ <div class="sol" id="sol-p1" hidden>
+  <p class="ans">答案：39 cm/s；180 cm/s²</p>
+  <h3>觀念</h3><p>每 2 滴答 \(=\dfrac{2}{60}=\dfrac{1}{30}\ \mathrm{s}\)。第三點正好是第一段（1.2）與第二段（1.4）的交界，也就是這 4 滴答的中間時刻。等加速度運動中，相鄰相等時間的位移差 \(\Delta s=aT^2\)。</p>
+<h3>計算</h3>\[v_3=\frac{1.2+1.4}{2\times\tfrac1{30}}=\frac{2.6}{1/15}=39\ \mathrm{cm/s}\]
+\[a=\frac{\Delta s}{T^2}=\frac{1.4-1.2}{(1/30)^2}=0.2\times900=180\ \mathrm{cm/s^2}\]
+<h3>常見陷阱</h3><p>\(T\) 是一段的時間 \(1/30\ \mathrm{s}\)，不是一個滴答的 \(1/60\ \mathrm{s}\)。</p>
+  <div class="sim" data-sim="p1"><div class="fig" style="height:150px"><canvas aria-label="習題 1的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">按「第三點」看該點速率 39 cm/s；第一個點的速率取 33 cm/s，使各段長度與題圖相同。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 2 ===================== -->
+<section class="ex" id="p2">
+ <div class="ex-h"><span class="tag">習題 2</span><h2>閃光照片：由連續相等時間的位移差求 g</h2><span class="src">計算</span></div>
+ <div class="q">
+  <div><p>右圖表示一鋼珠自由落下部分的情形，此圖是利用 20 分之 1 秒閃光一次的照相裝置所拍攝的，則：（O 為起點）(1) 由此實驗所測得的重力加速度為何？(2) 鋼珠在 C 點的瞬時速度為何？(3) 鋼珠由起點落下 20 cm 的距離需時多少秒？(4) 鋼珠在第 2 秒內的位移為何？</p></div>
+  <figure class="qfig"><svg viewBox="0 0 180 267.6" role="img" aria-label="閃光照片：鋼珠由 O 落下，A 到 C 相距 10 公分、C 到 E 20 公分、E 到 G 30 公分"><rect class="pap" x="108" y="14" width="24" height="241.6"/><circle class="pf" cx="120" cy="26" r="3.4"/><text x="138" y="31" class="s">O</text><circle class="pf" cx="120" cy="30.2" r="3.4"/><text x="138" y="35.2" class="s">A</text><circle class="pf" cx="120" cy="43" r="3.4"/><text x="138" y="48" class="s">B</text><circle class="pf" cx="120" cy="64.2" r="3.4"/><text x="138" y="69.2" class="s">C</text><circle class="pf" cx="120" cy="94" r="3.4"/><text x="138" y="99" class="s">D</text><circle class="pf" cx="120" cy="132.2" r="3.4"/><text x="138" y="137.2" class="s">E</text><circle class="pf" cx="120" cy="179" r="3.4"/><text x="138" y="184" class="s">F</text><circle class="pf" cx="120" cy="234.2" r="3.4"/><text x="138" y="239.2" class="s">G</text><line class="th" x1="86" y1="30.2" x2="86" y2="64.2"/><line class="th" x1="82" y1="30.2" x2="90" y2="30.2"/><line class="th" x1="82" y1="64.2" x2="90" y2="64.2"/><text x="78" y="52.2" class="s" text-anchor="end">10</text><line class="th" x1="86" y1="64.2" x2="86" y2="132.2"/><line class="th" x1="82" y1="64.2" x2="90" y2="64.2"/><line class="th" x1="82" y1="132.2" x2="90" y2="132.2"/><text x="78" y="103.2" class="s" text-anchor="end">20</text><line class="th" x1="86" y1="132.2" x2="86" y2="234.2"/><line class="th" x1="82" y1="132.2" x2="90" y2="132.2"/><line class="th" x1="82" y1="234.2" x2="90" y2="234.2"/><text x="78" y="188.2" class="s" text-anchor="end">30</text><text x="20" y="16" class="s">距離（cm）</text></svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p2">顯示詳解</button>
+ <div class="sol" id="sol-p2" hidden>
+  <p class="ans">答案：(1) \(10\ \mathrm{m/s^2}\)　(2) 150 cm/s（向下）　(3) 0.2 s　(4) 15 m（向下）</p>
+  <h3>觀念</h3><p>圖上標的 10、20、30 cm 是 A→C、C→E、E→G 三段，每段 2 次閃光 \(=T=0.1\ \mathrm{s}\)。用 \(\Delta s=gT^2\) 求 \(g\)；C 是 A→E 的中間時刻。</p>
+<h3>計算</h3>\[g=\frac{\Delta s}{T^2}=\frac{20-10}{(0.1)^2}=1000\ \mathrm{cm/s^2}=10\ \mathrm{m/s^2}\]
+\[v_C=\frac{10+20}{0.2}=150\ \mathrm{cm/s}\]
+\[0.20=\frac12(10)t^2\Rightarrow t=0.2\ \mathrm{s}\]
+\[\Delta y_{\text{第 2 秒}}=\frac12(10)(2^2-1^2)=15\ \mathrm{m}\]
+<h3>檢查</h3><p>\(g=10\) 時各點落下距離 \(1.25k^2\ \mathrm{cm}\)：A 1.25、C 11.25、E 31.25、G 61.25，三段差正是 10、20、30 cm。第 (4) 小題用 (1) 測得的 \(g\)；題目沒有另外給 \(g\)。</p>
+  <div class="sim" data-sim="p2"><div class="fig" style="height:380px"><canvas aria-label="習題 2的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">按「C 點」與「落下 20 cm」；左方灰點是每 1/20 s 的閃光位置。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 3 ===================== -->
+<section class="ex" id="p3">
+ <div class="ex-h"><span class="tag">習題 3</span><h2>位置不是中點：用 v² 公式按比例分</h2><span class="src">單選</span></div>
+ <div class="q nofig">
+  <div><p>某質點做等加速度直線運動，通過線上 A 點時的速度為 \(v\)，通過線上另一點 B 時的速度為 \(5v\)，在 A、B 之間的某一點 P，到 A、B 的距離分別為 1：3，則該質點通過 P 點時，速度為？</p><ul class="opts"><li>(A) \(\sqrt7\,v\)</li><li>(B) \(\tfrac73v\)</li><li>(C) \(\sqrt{\tfrac73}\,v\)</li><li>(D) \(\sqrt3\,v\)</li><li>(E) \(3v\)</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p3">顯示詳解</button>
+ <div class="sol" id="sol-p3" hidden>
+  <p class="ans">答案：(A) \(\sqrt7\,v\)</p>
+  <h3>觀念</h3><p>\(v^2\) 隨位移<strong>線性</strong>增加（\(v^2=v_0^2+2as\)），P 在 AB 的 1/4 處，所以 \(v_P^2\) 也在 \(v^2\) 到 \((5v)^2\) 的 1/4 處。</p>
+<h3>計算</h3>\[v_P^2=v^2+\frac14\left[(5v)^2-v^2\right]=v^2+6v^2=7v^2\Rightarrow v_P=\sqrt7\,v\]
+  <div class="sim" data-sim="p3"><div class="fig" style="height:340px"><canvas aria-label="習題 3的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取 \(v=2\ \mathrm{m/s}\)、AB = 24 m（a = 2 m/s²），按「到 P」。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 4 ===================== -->
+<section class="ex" id="p4">
+ <div class="ex-h"><span class="tag">習題 4</span><h2>減速到 v/3 之後還要多久停</h2><span class="src">單選</span></div>
+ <div class="q nofig">
+  <div><p>某質點以初速 \(v\) 在水平桌面上沿直線滑行，因摩擦力作用而作等加速運動且加速度與速度反向，當行進 \(d\) 距離時，速度變為 \(\dfrac v3\)，則此質點到停止還需要滑行的時間為何？</p><ul class="opts"><li>(A) \(\dfrac{8d}{3v}\)</li><li>(B) \(\dfrac{7d}{4v}\)</li><li>(C) \(\dfrac{5d}{4v}\)</li><li>(D) \(\dfrac{3d}{4v}\)</li><li>(E) \(\dfrac{2d}{3v}\)</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p4">顯示詳解</button>
+ <div class="sol" id="sol-p4" hidden>
+  <p class="ans">答案：(D) \(\dfrac{3d}{4v}\)</p>
+  <h3>計算</h3>\[\left(\frac v3\right)^2=v^2-2ad\Rightarrow a=\frac{8v^2}{18d}=\frac{4v^2}{9d}\]
+\[t=\frac{v/3}{a}=\frac v3\cdot\frac{9d}{4v^2}=\frac{3d}{4v}\]
+<h3>另解</h3><p>前段平均速度 \(\dfrac{v+v/3}{2}=\dfrac{2v}{3}\)，用時 \(\dfrac{3d}{2v}\)；速度由 \(v\) 減到 \(v/3\) 減了 \(2v/3\)，再減 \(v/3\) 只需一半時間：\(\dfrac{3d}{4v}\)。</p>
+  <div class="sim" data-sim="p4"><div class="fig" style="height:340px"><canvas aria-label="習題 4的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取 \(v=9\ \mathrm{m/s}\)、\(d=8\ \mathrm{m}\)：4/3 s 時速度 3 m/s，再 2/3 s 停下。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 5 ===================== -->
+<section class="ex" id="p5">
+ <div class="ex-h"><span class="tag">習題 5</span><h2>位移中點的速度</h2><span class="src">計算</span></div>
+ <div class="q nofig">
+  <div><p>一質點沿直線作等加速直線運動，若由初速度 \(v\) 增至末速度 \(3v\) 期間，其總位移為 20 m，則當該質點的位移恰為 10 m 時，其瞬時速度應為何？</p></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p5">顯示詳解</button>
+ <div class="sol" id="sol-p5" hidden>
+  <p class="ans">答案：\(\sqrt5\,v\)</p>
+  <h3>觀念</h3><p>10 m 是位移的中點，用例題 2 的結果：\(v_m=\sqrt{\dfrac{v_1^2+v_2^2}{2}}\)。</p>
+<h3>計算</h3>\[v_m=\sqrt{\frac{v^2+9v^2}{2}}=\sqrt5\,v\]
+<p>總位移 20 m 這個數字用不到，答案只和 \(v\) 有關。</p>
+  <div class="sim" data-sim="p5"><div class="fig" style="height:340px"><canvas aria-label="習題 5的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取 \(v=2\ \mathrm{m/s}\)（a = 0.8 m/s²），按「位移 10 m」。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 6 ===================== -->
+<section class="ex" id="p6">
+ <div class="ex-h"><span class="tag">習題 6</span><h2>中間位置與中間時刻的速度比大小</h2><span class="src">多選</span></div>
+ <div class="q nofig">
+  <div><p>物體沿 \(+x\) 軸作直線運動，在 \(t\) 時距內通過的路徑為 \(d\)，它在中間位置 \(\dfrac d2\) 的速度為 \(v_1\)，在中間時刻 \(\dfrac t2\) 的速度為 \(v_2\)，則</p><ul class="opts col"><li>(A) 當物體作等加速運動時，\(v_1&gt;v_2\)</li><li>(B) 當物體作等減速運動時，\(v_1&gt;v_2\)</li><li>(C) 當物體作等減速運動時，\(v_1&lt;v_2\)</li><li>(D) 當物體作等速運動時，\(v_1=v_2\)</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p6">顯示詳解</button>
+ <div class="sol" id="sol-p6" hidden>
+  <p class="ans">答案：(A)(B)(D)</p>
+  <h3>觀念</h3><p>設初、末速為 \(u\)、\(w\)：\(v_1=\sqrt{\dfrac{u^2+w^2}{2}}\)（方均根），\(v_2=\dfrac{u+w}{2}\)（算術平均）。</p>
+\[v_1^2-v_2^2=\frac{u^2+w^2}{2}-\frac{(u+w)^2}{4}=\frac{(u-w)^2}{4}\ge0\]
+<p>只要 \(u\ne w\)（加速或減速都一樣），就有 \(v_1&gt;v_2\)；等速時相等。</p><ul class="chk"><li><span class="ok">✓</span>　(A) 加速：\(v_1&gt;v_2\)。</li><li><span class="ok">✓</span>　(B) 減速也是 \(v_1&gt;v_2\)：減速時前半段走得快，走到中間位置所花時間不到一半，速度還沒減那麼多。</li><li><span class="no">✗</span>　(C) 與 (B) 相反。</li><li><span class="ok">✓</span>　(D) 等速時速度處處相同。</li></ul>
+  <div class="sim" data-sim="p6"><div class="fig" style="height:340px"><canvas aria-label="習題 6的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">拖動加速度（負值是減速）：讀數區永遠 \(v_1\ge v_2\)，只在 a = 0 時相等。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 7 ===================== -->
+<section class="ex" id="p7">
+ <div class="ex-h"><span class="tag">習題 7</span><h2>由靜止出發：第 n 秒內位移與比例關係</h2><span class="src">多選</span></div>
+ <div class="q nofig">
+  <div><p>一物體自靜止以加速度 \(a\) 作直線等加速運動，則</p><ul class="opts col"><li>(A) 第 n 秒內之位移為 \(\dfrac12a(2n-1)\)</li><li>(B) 第 1 秒、第 2 秒、第 6 秒內所行距離比為 1：3：11</li><li>(C) 位移為 \(S\) 及 \(\dfrac12S\) 時所需時間比為 2：1</li><li>(D) 位移為 \(S\) 及 \(\dfrac12S\) 時速率比為 \(\sqrt2\)：1</li><li>(E) 行至 \(\dfrac12S\) 時瞬時速度量值恰等於行至 \(S\) 時之平均速度量值</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p7">顯示詳解</button>
+ <div class="sol" id="sol-p7" hidden>
+  <p class="ans">答案：(A)(B)(D)</p>
+  <h3>觀念</h3><p>由靜止出發：\(s\propto t^2\)、\(v\propto t\)、\(v\propto\sqrt s\)。</p><ul class="chk"><li><span class="ok">✓</span>　(A) \(\frac12an^2-\frac12a(n-1)^2=\frac12a(2n-1)\)。</li><li><span class="ok">✓</span>　(B) 第 n 秒內 \(\propto 2n-1\)：1、3、11。</li><li><span class="no">✗</span>　(C) \(t\propto\sqrt s\)，時間比 \(\sqrt2:1\)，不是 2：1。</li><li><span class="ok">✓</span>　(D) \(v\propto\sqrt s\)，速率比 \(\sqrt2:1\)。</li><li><span class="no">✗</span>　(E) 行至 \(S/2\) 時 \(v=\sqrt{aS}\)；行至 \(S\) 的平均速度 \(=\frac{\sqrt{2aS}}{2}=\sqrt{\frac{aS}{2}}\)，兩者不等。等於平均速度的是「中間時刻」的速度。</li></ul>
+  <div class="sim" data-sim="p7"><div class="fig" style="height:150px"><canvas aria-label="習題 7的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取 \(a=2\ \mathrm{m/s^2}\)，每秒打一個點，讀數區列出各秒內的位移 1、3、5、7、9、11 m。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 8 ===================== -->
+<section class="ex" id="p8">
+ <div class="ex-h"><span class="tag">習題 8</span><h2>先加速後減速：v–t 圖三角形面積</h2><span class="src">單選</span></div>
+ <div class="q nofig">
+  <div><p>一物體作直線運動，先以 4 m/s² 的等加速度從靜止開始運動，接著以 −2 m/s² 的等加速運動直到停止。若運動的總距離為 216 公尺，則此物體運動所需時間為</p><ul class="opts"><li>(A) 5</li><li>(B) 10</li><li>(C) 15</li><li>(D) 18</li><li>(E) 24 秒</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p8">顯示詳解</button>
+ <div class="sol" id="sol-p8" hidden>
+  <p class="ans">答案：(D) 18 秒</p>
+  <h3>觀念</h3><p>v–t 圖是三角形，面積 = 總距離。加速與減速時間比 = 加速度量值的反比 = 1：2。</p>
+<h3>計算</h3><p>設最大速率 \(V\)：加速 \(V/4\)、減速 \(V/2\)，總時間 \(t=\dfrac{3V}{4}\)。</p>
+\[216=\frac12\cdot t\cdot V=\frac12\cdot t\cdot\frac{4t}{3}\Rightarrow t^2=324\Rightarrow t=18\ \mathrm{s}\]
+  <div class="sim" data-sim="p8"><div class="fig" style="height:340px"><canvas aria-label="習題 8的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">v–t 圖陰影面積播完時恰為 216 m；最大速率 24 m/s 出現在 6 s。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 9 ===================== -->
+<section class="ex" id="p9">
+ <div class="ex-h"><span class="tag">習題 9</span><h2>同時出發同時到：面積相等</h2><span class="src">單選</span></div>
+ <div class="q nofig">
+  <div><p>A、B 兩車同時由甲站出發，沿直線軌道進行，同時刻到達乙站。若 A 車先以 4 m/s² 作等加速運動一段時間後，再以 12 m/s² 作等減速運動到乙站而停止，而 B 車一直作等加速運動，則 B 車之加速度量值為何？</p><ul class="opts"><li>(A) 1</li><li>(B) 3</li><li>(C) 5</li><li>(D) 2</li><li>(E) 4 m/s²</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p9">顯示詳解</button>
+ <div class="sol" id="sol-p9" hidden>
+  <p class="ans">答案：(B) 3 m/s²</p>
+  <h3>觀念</h3><p>同時出發、同時到達、走同一段路：兩車 v–t 圖在 \([0,T]\) 下的面積相等。A 的加速、減速時間比為 12：4 = 3：1。</p>
+<h3>計算</h3><p>A 的最大速率 \(V=4\cdot\frac34T=3T\)，A 的位移 \(\frac12VT=\frac32T^2\)；B 的位移 \(\frac12aT^2\)。</p>
+\[\frac12aT^2=\frac32T^2\Rightarrow a=3\ \mathrm{m/s^2}\]
+  <div class="sim" data-sim="p9"><div class="fig" style="height:360px"><canvas aria-label="習題 9的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取 \(T=8\ \mathrm{s}\)：兩車都走 96 m；切到 x–t 圖可看到兩條曲線在 8 s 交會。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 10 ===================== -->
+<section class="ex" id="p10">
+ <div class="ex-h"><span class="tag">習題 10</span><h2>往返兩地：時間與加速度的關係</h2><span class="src">計算</span></div>
+ <div class="q nofig">
+  <div><p>一車來回兩地，往返都是先等加速後再等減速至停止，且加速度與減速度之量值相等；若去程加、減速度量值為 \(a_1\)，回程之加、減速度量值為 \(a_2\)，則去程與回程所需時間比為何？</p></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p10">顯示詳解</button>
+ <div class="sol" id="sol-p10" hidden>
+  <p class="ans">答案：\(t_1:t_2=\sqrt{a_2}:\sqrt{a_1}\)</p>
+  <h3>計算</h3><p>加速、減速各走一半距離 \(d/2\)，各用一半時間：</p>
+\[\frac d2=\frac12a\left(\frac t2\right)^2\Rightarrow t=2\sqrt{\frac da}\propto\frac1{\sqrt a}\]
+\[\frac{t_1}{t_2}=\sqrt{\frac{a_2}{a_1}}\]
+  <div class="sim" data-sim="p10"><div class="fig" style="height:360px"><canvas aria-label="習題 10的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">兩地距離取 100 m；拖動 \(a_1\)、\(a_2\)，讀數區比較 \(t_1/t_2\) 與 \(\sqrt{a_2/a_1}\)。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 11 ===================== -->
+<section class="ex" id="p11">
+ <div class="ex-h"><span class="tag">習題 11</span><h2>三段路程：平均速率與最大速率的比</h2><span class="src">計算</span></div>
+ <div class="q nofig">
+  <div><p>一列火車由靜止出發在一條長直軌道上作等加速運動，先走了全部路程的 \(\dfrac16\) 後，立即改以等速運動一段時間後，再改以負等加速走完全部路程的 \(\dfrac23\) 後停止，則全程的平均速率與其最大速率的比值？</p></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p11">顯示詳解</button>
+ <div class="sol" id="sol-p11" hidden>
+  <p class="ans">答案：\(\dfrac{6}{11}\)</p>
+  <h3>觀念</h3><p>加速段與減速段的平均速率都是 \(\dfrac{V}{2}\)，等速段是 \(V\)。設全程 \(D\)，用「路程 ÷ 速率」求各段時間。</p>
+<h3>計算</h3><p>三段路程：\(\frac D6\)、\(D-\frac D6-\frac{2D}{3}=\frac D6\)、\(\frac{2D}3\)。</p>
+\[t=\frac{D/6}{V/2}+\frac{D/6}{V}+\frac{2D/3}{V/2}=\frac DV\left(\frac13+\frac16+\frac43\right)=\frac{11D}{6V}\]
+\[\frac{\bar v}{V}=\frac{D/t}{V}=\frac{6}{11}\]
+  <div class="sim" data-sim="p11"><div class="fig" style="height:340px"><canvas aria-label="習題 11的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取全程 600 m、最大速率 20 m/s：55 s 走完，平均 10.9 m/s。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 12 ===================== -->
+<section class="ex" id="p12">
+ <div class="ex-h"><span class="tag">習題 12</span><h2>三段路程：求平均速率</h2><span class="src">單選</span></div>
+ <div class="q nofig">
+  <div><p>一車自靜止出發，以等加速度行駛全程 \(\dfrac14\) 後，以 19 km/h 等速度行駛若干小時後，再以等減速度行駛全程之 \(\dfrac13\) 而停止，則此車之平均速率為</p><ul class="opts"><li>(A) 12</li><li>(B) 15</li><li>(C) 18</li><li>(D) 20</li><li>(E) 24 km/h</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p12">顯示詳解</button>
+ <div class="sol" id="sol-p12" hidden>
+  <p class="ans">答案：(A) 12 km/h</p>
+  <h3>計算</h3><p>等速段路程 \(1-\frac14-\frac13=\frac5{12}\) 全程。設全程 \(D\)、\(V=19\)：</p>
+\[t=\frac{D/4}{V/2}+\frac{5D/12}{V}+\frac{D/3}{V/2}=\frac DV\left(\frac12+\frac5{12}+\frac23\right)=\frac{19D}{12V}\]
+\[\bar v=\frac Dt=\frac{12V}{19}=\frac{12\times19}{19}=12\ \mathrm{km/h}\]
+  <div class="sim" data-sim="p12"><div class="fig" style="height:340px"><canvas aria-label="習題 12的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取全程 12 km：剛好 1 小時走完。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 13 ===================== -->
+<section class="ex" id="p13">
+ <div class="ex-h"><span class="tag">習題 13</span><h2>由平均速度反求最大速度</h2><span class="src">計算</span></div>
+ <div class="q nofig">
+  <div><p>某車由靜止出發，沿直線公路行駛，全部路程之前 1/5 作等加速運動，最後 1/4 作等減速度運動，其餘為等速運動。若全程之平均速度為 40 m/s，則最大速度之量值為多少 m/s？</p></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p13">顯示詳解</button>
+ <div class="sol" id="sol-p13" hidden>
+  <p class="ans">答案：58 m/s</p>
+  <h3>計算</h3><p>等速段 \(1-\frac15-\frac14=\frac{11}{20}\)。設全程 \(D\)、最大速度 \(V\)：</p>
+\[t=\frac DV\left(\frac25+\frac{11}{20}+\frac12\right)=\frac DV\cdot\frac{29}{20}\]
+\[\bar v=\frac Dt=\frac{20V}{29}=40\Rightarrow V=58\ \mathrm{m/s}\]
+  <div class="sim" data-sim="p13"><div class="fig" style="height:340px"><canvas aria-label="習題 13的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取全程 1600 m：40 s 走完，最大速率 58 m/s。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 14 ===================== -->
+<section class="ex" id="p14">
+ <div class="ex-h"><span class="tag">習題 14</span><h2>兩段等長：由平均速度求時間比與 B 點速度</h2><span class="src">題組單選</span></div>
+ <div class="q">
+  <div><p>作等加速直線運動的物體，依次通過 A、B、C 三點，線段長度 \(\overline{AB}=\overline{BC}\)。已知物體在 \(\overline{AB}\) 段的平均速度量值為 3 m/s，在 \(\overline{BC}\) 段的平均速度量值為 6 m/s，試回答下列問題：</p>
+<p class="part">(1) 物體通過 \(\overline{AB}\) 段與 \(\overline{BC}\) 段時間的比值為　(A) 3　(B) 2　(C) 1　(D) 0.5　(E) 0.33。</p>
+<p class="part">(2) 物體在 B 點的瞬時速度的量值為　(A) 3.2　(B) 4.0　(C) 4.5　(D) 5.0　(E) 5.6 m/s。</p></div>
+  <figure class="qfig"><svg viewBox="0 0 320 80" role="img" aria-label="一直線上依序的 A、B、C 三點，AB 等於 BC"><line class="th" x1="20" y1="40" x2="300" y2="40"/><circle class="fi" cx="60" cy="40" r="5"/><text x="60" y="66" text-anchor="middle">A</text><circle class="fi" cx="160" cy="40" r="5"/><text x="160" y="66" text-anchor="middle">B</text><circle class="fi" cx="260" cy="40" r="5"/><text x="260" y="66" text-anchor="middle">C</text></svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p14">顯示詳解</button>
+ <div class="sol" id="sol-p14" hidden>
+  <p class="ans">答案：(1) (B) 2　(2) (D) 5.0 m/s</p>
+  <h3>觀念</h3><p>等長的兩段，時間比 = 平均速度的反比。等加速度時，一段的平均速度 = 頭尾速度的平均。</p>
+<h3>計算</h3>\[\frac{t_{AB}}{t_{BC}}=\frac{6}{3}=2\]
+<p>設 \(t_{BC}=t\)、\(t_{AB}=2t\)：</p>\[\frac{v_A+v_B}{2}=3,\quad\frac{v_B+v_C}{2}=6,\quad v_B-v_A=a(2t),\quad v_C-v_B=at\]
+<p>前兩式相減得 \(v_C-v_A=6\)，即 \(3at=6\)，\(at=2\)，所以 \(v_B-v_A=4\)、\(v_A+v_B=6\)：</p>\[v_B=5\ \mathrm{m/s}\]
+  <div class="sim" data-sim="p14"><div class="fig" style="height:340px"><canvas aria-label="習題 14的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取 AB = BC = 12 m（\(v_A=1\)、\(a=1\)）：AB 用 4 s、BC 用 2 s，到 B 時 5 m/s。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 15 ===================== -->
+<section class="ex" id="p15">
+ <div class="ex-h"><span class="tag">習題 15</span><h2>兩次通過同一點：對稱求最遠位移</h2><span class="src">單選</span></div>
+ <div class="q">
+  <div><p>物體在直線上作等加速運動，由 P 點以某初速向右出發，而加速度恆為 6 m/s² 向左，若 1 秒末通過 Q 點，再經 2 秒，又通過 Q 點，物體向右的最大位移值為多少？</p><ul class="opts"><li>(A) 9</li><li>(B) 12</li><li>(C) 15</li><li>(D) 18</li><li>(E) 20 公尺</li></ul></div>
+  <figure class="qfig"><svg viewBox="0 0 340 104" role="img" aria-label="物體在 P 點，速度向右，加速度 6 公尺每平方秒向左，右方有 Q 點"><line class="th" x1="20" y1="70" x2="320" y2="70"/><line class="th" x1="70" y1="64" x2="70" y2="76"/><line class="th" x1="280" y1="64" x2="280" y2="76"/><text x="70" y="94" text-anchor="middle">P</text><text x="280" y="94" text-anchor="middle">Q</text><circle class="kf" cx="70" cy="58" r="9"/><line class="ks" x1="84" y1="58" x2="122" y2="58"/><polygon class="kf" points="130,58 122,61.6 122,54.4"/><line class="ps" x1="110" y1="28" x2="58" y2="28"/><polygon class="pf" points="50,28 58,24.4 58,31.6"/><text x="54" y="18" class="s">a = 6 m/s²</text></svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p15">顯示詳解</button>
+ <div class="sol" id="sol-p15" hidden>
+  <p class="ans">答案：(B) 12 公尺</p>
+  <h3>觀念</h3><p>兩次通過 Q 在 \(t=1\) 和 \(t=3\)，由對稱性，最遠點在中間 \(t=2\ \mathrm{s}\)，此時速度為 0。</p>
+<h3>計算</h3>\[v_0=at=6\times2=12\ \mathrm{m/s},\qquad x_{\max}=\frac{v_0^2}{2a}=\frac{144}{12}=12\ \mathrm{m}\]
+  <div class="sim" data-sim="p15"><div class="fig" style="height:340px"><canvas aria-label="習題 15的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">按三個時間按鈕：1 s、3 s 都在 Q（9 m），2 s 在最遠點 12 m。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 16 ===================== -->
+<section class="ex" id="p16">
+ <div class="ex-h"><span class="tag">習題 16</span><h2>火車超車：相對位置要加上車長</h2><span class="src">單選</span></div>
+ <div class="q">
+  <div><p>（兩）條平直且互相平行的鐵路上，各有一列火車。甲火車長 200 公尺，以等速 40 公尺／秒前進；乙火車長 100 公尺，當甲火車尾端通過乙火車頭時，乙火車由靜止開始啟動，且以 2 公尺／秒² 之加速度增至最大速度 60 公尺／秒後維持等速前進。總共經過幾秒後，乙火車尾端超過甲火車頭？</p><ul class="opts"><li>(A) 10</li><li>(B) 30</li><li>(C) 50</li><li>(D) 60</li><li>(E) 80</li></ul></div>
+  <figure class="qfig"><svg viewBox="0 0 340 140" role="img" aria-label="兩條平行軌道，甲車尾端與乙車頭對齊時乙車由靜止起動"><line class="th" x1="10" y1="54" x2="330" y2="54"/><line class="th" x1="10" y1="110" x2="330" y2="110"/><rect class="pf" x="120" y="40" width="140" height="12" rx="3"/><text x="190" y="32" class="s" text-anchor="middle">甲車 200 m</text><line class="ps" x1="266" y1="46" x2="308" y2="46"/><polygon class="pf" points="316,46 308,49.6 308,42.4"/><text x="292" y="32" class="s" text-anchor="middle">40 m/s</text><rect class="nf" x="50" y="96" width="70" height="12" rx="3"/><text x="85" y="130" class="s" text-anchor="middle">乙車 100 m（靜止起動）</text><line class="dsh" x1="120" y1="36" x2="120" y2="114"/><text x="126" y="90" class="s">甲車尾 = 乙車頭</text></svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p16">顯示詳解</button>
+ <div class="sol" id="sol-p16" hidden>
+  <p class="ans">答案：(D) 60 秒</p>
+  <h3>觀念</h3><p>起點取乙車頭（＝甲車尾）。「乙車尾超過甲車頭」表示乙車頭比甲車尾多走了 \(200+100=300\ \mathrm{m}\)。</p>
+<h3>計算</h3><p>乙加速到 60 m/s 要 30 s，走 900 m；這時甲走 1200 m，乙還落後。設 \(t&gt;30\)：</p>
+\[900+60(t-30)=40t+300\Rightarrow 20t=1200\Rightarrow t=60\ \mathrm{s}\]
+<p class="note">題目開頭「條平直」疑似漏了「兩」字，不影響作答。</p>
+  <div class="sim" data-sim="p16"><div class="fig" style="height:360px"><canvas aria-label="習題 16的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">紅色長條是甲車，藍色是乙車；讀數顯示「乙車尾 − 甲車頭」，60 s 時變為 0。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 17 ===================== -->
+<section class="ex" id="p17">
+ <div class="ex-h"><span class="tag">習題 17</span><h2>火車超車（改數字）</h2><span class="src">單選</span></div>
+ <div class="q nofig">
+  <div><p>兩條平直且互相平行的鐵路上，各有一列火車，甲火車長 300 公尺，以等速 30 公尺／秒前進；乙火車長 100 公尺，當甲火車尾端通過乙火車頭時，乙火車由靜止開始起動，且以 2 公尺／秒² 之等加速增至最大速度 40 公尺／秒後維持等速前進，請問乙火車出發幾秒後，乙火車尾端超過甲火車頭？</p><ul class="opts"><li>(A) 80</li><li>(B) 70</li><li>(C) 60</li><li>(D) 50</li><li>(E) 40</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p17">顯示詳解</button>
+ <div class="sol" id="sol-p17" hidden>
+  <p class="ans">答案：(A) 80 秒</p>
+  <h3>計算</h3><p>乙要比甲多走 \(300+100=400\ \mathrm{m}\)。乙加速 20 s 走 400 m。設 \(t&gt;20\)：</p>
+\[400+40(t-20)=30t+400\Rightarrow 10t=800\Rightarrow t=80\ \mathrm{s}\]
+  <div class="sim" data-sim="p17"><div class="fig" style="height:360px"><canvas aria-label="習題 17的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">讀數顯示「乙車尾 − 甲車頭」，80 s 時變為 0。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 18 ===================== -->
+<section class="ex" id="p18">
+ <div class="ex-h"><span class="tag">習題 18</span><h2>警車追超速車：先加速再等速</h2><span class="src">計算</span></div>
+ <div class="q nofig">
+  <div><p>一臺寶馬的跑車於公路以 72 km/h 之速率超速行駛，當其行經交通警察之面前時，該警察立即開動警車以 0.50 m/s² 之等加速度追趕，當警車之速率達到 90 km/h 時即改用等速前進，試問：(1) 自開始追逐到兩車相遇共費時多少秒？(2) 兩車相遇處與開始追逐處相距多少公尺？</p></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p18">顯示詳解</button>
+ <div class="sol" id="sol-p18" hidden>
+  <p class="ans">答案：(1) 125 秒　(2) 2500 公尺</p>
+  <h3>計算</h3><p>72 km/h = 20 m/s，90 km/h = 25 m/s。警車加速 \(25/0.5=50\ \mathrm{s}\)，走 \(\frac12(0.5)(50)^2=625\ \mathrm{m}\)；此時跑車已走 1000 m，還沒追上。</p>
+\[625+25(t-50)=20t\Rightarrow 5t=625\Rightarrow t=125\ \mathrm{s}\]
+\[x=20\times125=2500\ \mathrm{m}\]
+<h3>常見陷阱</h3><p>若一直用加速度追：\(\frac12(0.5)t^2=20t\Rightarrow t=80\ \mathrm{s}\)，但那時警車速率 40 m/s 已超過 25 m/s 的上限，不合。</p>
+  <div class="sim" data-sim="p18"><div class="fig" style="height:360px"><canvas aria-label="習題 18的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">切到 x–t 圖看兩線在 125 s 交會。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 19 ===================== -->
+<section class="ex" id="p19">
+ <div class="ex-h"><span class="tag">習題 19</span><h2>追不上的警車：等速時距離最近</h2><span class="src">多選（三項）</span></div>
+ <div class="q nofig">
+  <div><p>一警車接獲搶案通報之後，以最高車速 40 公尺／秒（144 公里／時），沿直線道路向東趕往搶案現場。當警車距離搶匪 250 公尺時，搶匪開始駕車從靜止以 4 公尺／秒² 的加速度，沿同一道路向東逃逸。警車保持其最高車速，繼續追逐匪車。若匪車最高車速也是 40 公尺／秒，則下列敘述哪些正確？（應選三項）</p><ul class="opts col"><li>(A) 搶匪駕車 10 秒後被警車追上</li><li>(B) 兩車相距最近距離為 50 公尺</li><li>(C) 搶匪駕車從靜止經過 10 秒，前進了 200 公尺</li><li>(D) 搶匪駕車從靜止經過 10 秒，車速為 40 公尺／秒</li><li>(E) 若警車要追上搶匪，則警車的速度至少要 20 公尺／秒</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p19">顯示詳解</button>
+ <div class="sol" id="sol-p19" hidden>
+  <p class="ans">答案：(B)(C)(D)</p>
+  <h3>觀念</h3><p>警車快的時候距離縮短；匪車速度追上 40 m/s（\(t=10\ \mathrm{s}\)）之後兩車等速，距離不再變。所以兩車速度相等時距離最近。</p>
+<h3>計算</h3>\[d(10)=250+\frac12(4)(10)^2-40(10)=250+200-400=50\ \mathrm{m}\]<ul class="chk"><li><span class="no">✗</span>　(A) 10 s 時還差 50 m，之後永遠差 50 m，追不上。</li><li><span class="ok">✓</span>　(B) 最近 50 m。</li><li><span class="ok">✓</span>　(C) \(\frac12(4)(10)^2=200\ \mathrm{m}\)。</li><li><span class="ok">✓</span>　(D) \(4\times10=40\ \mathrm{m/s}\)。</li><li><span class="no">✗</span>　(E) 匪車最後以 40 m/s 等速跑，警車速度要大於 40 m/s 才追得上，20 m/s 不夠。</li></ul>
+  <div class="sim" data-sim="p19"><div class="fig" style="height:360px"><canvas aria-label="習題 19的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">讀數顯示兩車距離；10 s 時最近 50 m，之後不變。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 20 ===================== -->
+<section class="ex" id="p20">
+ <div class="ex-h"><span class="tag">習題 20</span><h2>煞車避撞：等速時距離最近</h2><span class="src">單選</span></div>
+ <div class="q nofig">
+  <div><p>甲車以 10 m/s、乙車以 2 m/s 之速率在同一車道中同向前進，若甲車之駕駛員在離乙車後方距離 \(d\) 處發現乙車，立即踩煞車而使其車獲得 −2 m/s² 之定值加速度，為使兩車不致相撞，則 \(d\) 值至少應大於多少 m？</p><ul class="opts"><li>(A) 3</li><li>(B) 8</li><li>(C) 16</li><li>(D) 20</li><li>(E) 32</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p20">顯示詳解</button>
+ <div class="sol" id="sol-p20" hidden>
+  <p class="ans">答案：(C) 16 m</p>
+  <h3>觀念</h3><p>以乙為參考：甲的相對初速 8 m/s、相對加速度 −2 m/s²。相對速度減為 0（兩車等速）之前距離一直縮短，所以這時距離最近。</p>
+<h3>計算</h3>\[d&gt;\frac{v_{\text{相對}}^2}{2a}=\frac{8^2}{2\times2}=16\ \mathrm{m}\]
+<h3>常見陷阱</h3><p>用甲煞停的距離 \(\frac{10^2}{4}=25\ \mathrm{m}\) 是錯的：乙也在前進，關鍵是「等速那一刻」。</p>
+  <div class="sim" data-sim="p20"><div class="fig" style="height:360px"><canvas aria-label="習題 20的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">拖動 \(d\)：小於 16 m 會相撞，等於 16 m 恰好碰到。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 21 ===================== -->
+<section class="ex" id="p21">
+ <div class="ex-h"><span class="tag">習題 21</span><h2>最後 1 秒走全程的 36%</h2><span class="src">單選</span></div>
+ <div class="q nofig">
+  <div><p>一作自由落體之質點在最後 1 秒內落下之距離為全程的 36%，則它從落下至著地共費時幾秒？</p><ul class="opts"><li>(A) 1</li><li>(B) 2</li><li>(C) 3</li><li>(D) 4</li><li>(E) 5</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p21">顯示詳解</button>
+ <div class="sol" id="sol-p21" hidden>
+  <p class="ans">答案：(E) 5 秒</p>
+  <h3>計算</h3><p>前 \(t-1\) 秒落下全程的 64%：</p>\[\left(\frac{t-1}{t}\right)^2=0.64\Rightarrow\frac{t-1}{t}=0.8\Rightarrow t=5\ \mathrm{s}\]
+<p>和例題 4 同一型：\(9/25=36\%\)。答案與 \(g\) 無關。</p>
+  <div class="sim" data-sim="p21"><div class="fig" style="height:380px"><canvas aria-label="習題 21的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取 \(g=10\)：全程 125 m，最後 1 秒 45 m。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 22 ===================== -->
+<section class="ex" id="p22">
+ <div class="ex-h"><span class="tag">習題 22</span><h2>最後 2 秒走全程的 5/9</h2><span class="src">單選</span></div>
+ <div class="q nofig">
+  <div><p>從高樓上自由落下一物體，其在著地前的 2 秒內所經過距離為全程的 \(\dfrac59\)，則樓高度為多少公尺？（\(g=10\ \mathrm{m/s^2}\)）</p><ul class="opts"><li>(A) 49</li><li>(B) 54</li><li>(C) 99</li><li>(D) 180</li><li>(E) 196</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p22">顯示詳解</button>
+ <div class="sol" id="sol-p22" hidden>
+  <p class="ans">答案：(D) 180 公尺</p>
+  <h3>計算</h3>\[\left(\frac{t-2}{t}\right)^2=\frac49\Rightarrow\frac{t-2}{t}=\frac23\Rightarrow t=6\ \mathrm{s}\]
+\[H=\frac12(10)(6)^2=180\ \mathrm{m}\]
+  <div class="sim" data-sim="p22"><div class="fig" style="height:380px"><canvas aria-label="習題 22的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">前 4 s 落 80 m，最後 2 s 落 100 m。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 23 ===================== -->
+<section class="ex" id="p23">
+ <div class="ex-h"><span class="tag">習題 23</span><h2>最後 1 秒與倒數第 2 秒的距離比 3：2</h2><span class="src">計算</span></div>
+ <div class="q nofig">
+  <div><p>某自由落體在最後 1 秒內及倒數第 2 秒內落下的距離比為 3：2，設重力加速度 \(g=10\ \mathrm{m/s^2}\)，求：(1) 落下的時間？(2) 著地時的瞬時速度？</p></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p23">顯示詳解</button>
+ <div class="sol" id="sol-p23" hidden>
+  <p class="ans">答案：(1) 3.5 秒　(2) 35 m/s（向下）</p>
+  <h3>觀念</h3><p>每 1 秒內落下的距離等於該秒中間時刻的速度（數值上）。最後 1 秒的中間時刻是 \(t-0.5\)，倒數第 2 秒是 \(t-1.5\)。</p>
+<h3>計算</h3>\[\frac{g(t-0.5)}{g(t-1.5)}=\frac32\Rightarrow2t-1=3t-4.5\Rightarrow t=3.5\ \mathrm{s}\]
+\[v=gt=35\ \mathrm{m/s}\]
+<h3>檢查</h3><p>倒數第 2 秒（1.5→2.5 s）落 20 m，最後 1 秒（2.5→3.5 s）落 30 m，比為 3：2。</p>
+  <div class="sim" data-sim="p23"><div class="fig" style="height:380px"><canvas aria-label="習題 23的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">全程 61.25 m；按 1.5 s、2.5 s、著地看兩段距離。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 24 ===================== -->
+<section class="ex" id="p24">
+ <div class="ex-h"><span class="tag">習題 24</span><h2>前半路程與前半時程</h2><span class="src">計算</span></div>
+ <div class="q nofig">
+  <div><p>自高處自由落下的某物體，試求：(1) 前半路程與後半路程所需的時間比值為何？(2) 前半時程與後半時程所行的距離比值為何？</p></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p24">顯示詳解</button>
+ <div class="sol" id="sol-p24" hidden>
+  <p class="ans">答案：(1) \(\sqrt2+1\)（即 \(1:(\sqrt2-1)\)）　(2) \(\dfrac13\)</p>
+  <h3>計算</h3><p>(1) \(t\propto\sqrt H\)：前半路程用 \(\sqrt{1/2}\,t_0\)，全程 \(t_0\)。</p>
+\[\frac{t_{\text{前}}}{t_{\text{後}}}=\frac{1/\sqrt2}{1-1/\sqrt2}=\frac{1}{\sqrt2-1}=\sqrt2+1\]
+<p>(2) 由靜止出發，相等時間內位移比 1：3：5…，前、後半時程為 1：3：</p>\[\frac{H_{\text{前}}}{H_{\text{後}}}=\frac13\]
+  <div class="sim" data-sim="p24"><div class="fig" style="height:380px"><canvas aria-label="習題 24的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取 H = 80 m（4 s）：半時程 2 s 落 20 m；半路程 40 m 要 2.83 s。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 25 ===================== -->
+<section class="ex" id="p25">
+ <div class="ex-h"><span class="tag">習題 25</span><h2>等距三段的平均速度比</h2><span class="src">單選</span></div>
+ <div class="q nofig">
+  <div><p>把自由落體運動下落的總距離分成長度相等的三段。按從上到下的順序，經過這三段路程的平均速度的比是：</p><ul class="opts"><li>(A) \(1:(\sqrt2+1):(\sqrt3+\sqrt2)\)</li><li>(B) 1：4：9</li><li>(C) \(1:\sqrt2:\sqrt3\)</li><li>(D) 1：3：5</li><li>(E) 1：1：1</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p25">顯示詳解</button>
+ <div class="sol" id="sol-p25" hidden>
+  <p class="ans">答案：(A)</p>
+  <h3>計算</h3><p>到第 1、2、3 段末的時間比 \(1:\sqrt2:\sqrt3\)，各段用時比 \(1:(\sqrt2-1):(\sqrt3-\sqrt2)\)。距離相同，平均速度與時間成反比：</p>
+\[1:\frac1{\sqrt2-1}:\frac1{\sqrt3-\sqrt2}=1:(\sqrt2+1):(\sqrt3+\sqrt2)\]
+  <div class="sim" data-sim="p25"><div class="fig" style="height:380px"><canvas aria-label="習題 25的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取全程 90 m，每段 30 m；讀數區算出比例 1：2.414：3.146。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 26 ===================== -->
+<section class="ex" id="p26">
+ <div class="ex-h"><span class="tag">習題 26</span><h2>兩球同時落下，晚 1 秒著地</h2><span class="src">多選</span></div>
+ <div class="q nofig">
+  <div><p>高度差為 15 m 的甲乙兩球，同時自由落下，若甲球比乙球晚 1 秒鐘落地，則下列哪些正確？（設重力加速度 \(g=10\ \mathrm{m/s^2}\)）</p><ul class="opts col"><li>(A) 甲球歷時 2 秒落地</li><li>(B) 甲球原來的高度為 20 m</li><li>(C) 乙球原來的高度為 10 m</li><li>(D) 甲球落地速率為 20 m/s</li><li>(E) 乙球落地速率為 10 m/s</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p26">顯示詳解</button>
+ <div class="sol" id="sol-p26" hidden>
+  <p class="ans">答案：(A)(B)(D)(E)</p>
+  <h3>計算</h3><p>設甲落地需 \(t\)，乙需 \(t-1\)：</p>\[5t^2-5(t-1)^2=15\Rightarrow10t-5=15\Rightarrow t=2\ \mathrm{s}\]
+<p>甲高 20 m、落地 20 m/s；乙 1 s、高 5 m、落地 10 m/s。</p><ul class="chk"><li><span class="ok">✓</span>　(A) 2 s。</li><li><span class="ok">✓</span>　(B) 20 m。</li><li><span class="no">✗</span>　(C) 乙高 5 m，不是 10 m。</li><li><span class="ok">✓</span>　(D) \(10\times2=20\ \mathrm{m/s}\)。</li><li><span class="ok">✓</span>　(E) \(10\times1=10\ \mathrm{m/s}\)。</li></ul>
+  <div class="sim" data-sim="p26"><div class="fig" style="height:380px"><canvas aria-label="習題 26的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">紅球甲從 20 m、藍球乙從 5 m 同時放手。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 27 ===================== -->
+<section class="ex" id="p27">
+ <div class="ex-h"><span class="tag">習題 27</span><h2>塔頂兩石先後落下同時著地</h2><span class="src">計算</span></div>
+ <div class="q nofig">
+  <div><p>有一小石子自塔頂落下 \(a\) 公尺後，另一小石於離塔頂下方 \(b\) 公尺處自由落下，若不計空氣阻力的作用，結果兩石同時著地，則塔高為若干（公尺）？（但 \(b&gt;a\)）</p></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p27">顯示詳解</button>
+ <div class="sol" id="sol-p27" hidden>
+  <p class="ans">答案：\(H=\dfrac{(a+b)^2}{4a}\)</p>
+  <h3>觀念</h3><p>第二石放手時，第一石已有速度 \(\sqrt{2ga}\)，在第二石下方距 \(b-a\)。之後兩石加速度相同，第一石相對第二石以 \(\sqrt{2ga}\) 等速拉開，第二石要落 \(H-b\)。</p>
+<h3>計算</h3><p>第二石落地時間 \(t\)：\(H-b=\frac12gt^2\)；第一石同一段時間從塔頂下 \(a\) 處落到地面：</p>
+\[H-a=\sqrt{2ga}\,t+\frac12gt^2\Rightarrow b-a=\sqrt{2ga}\,t\Rightarrow t=\frac{b-a}{\sqrt{2ga}}\]
+\[H=b+\frac12g\cdot\frac{(b-a)^2}{2ga}=b+\frac{(b-a)^2}{4a}=\frac{(a+b)^2}{4a}\]
+<p class="note">答案與 \(g\) 無關。</p>
+  <div class="sim" data-sim="p27"><div class="fig" style="height:380px"><canvas aria-label="習題 27的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取 a = 5 m、b = 20 m：塔高 31.25 m，兩石在 2.5 s 同時著地。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 28 ===================== -->
+<section class="ex" id="p28">
+ <div class="ex-h"><span class="tag">習題 28</span><h2>兩球先後上拋，在空中相撞</h2><span class="src">計算</span></div>
+ <div class="q nofig">
+  <div><p>一棒球發球機以 19.6 公尺／秒的初速把一棒球垂直往上發射。當球達到最高點時，發球機又以同樣的初速往上發射第二個球。（設重力加速度 \(g=9.80\ \mathrm{m/s^2}\)）(1) 第一球發射後，最高點離發球機多高？(2) 到達最高點需多少時間？(3) 如兩球在空中相撞，第二個球由發射到相撞需多少時間？(4) 此時兩球離發球機多高？</p></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p28">顯示詳解</button>
+ <div class="sol" id="sol-p28" hidden>
+  <p class="ans">答案：(1) 19.6 m　(2) 2 s　(3) 1 s　(4) 14.7 m</p>
+  <h3>計算</h3>\[H=\frac{19.6^2}{2(9.8)}=19.6\ \mathrm{m},\qquad t=\frac{19.6}{9.8}=2\ \mathrm{s}\]
+<p>第二球發射後，兩球相對加速度 0，相對速度 19.6 m/s，相距 19.6 m：</p>
+\[t'=\frac{19.6}{19.6}=1\ \mathrm{s},\qquad y=19.6(1)-\frac12(9.8)(1)^2=14.7\ \mathrm{m}\]
+<p>由對稱性也可看出：兩球運動對 \(t=3\ \mathrm{s}\) 對稱，所以在第一球 3 s（第二球 1 s）時同高。</p>
+  <div class="sim" data-sim="p28"><div class="fig" style="height:380px"><canvas aria-label="習題 28的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">按「相撞」：第二球發射 1 s 後兩球同在 14.7 m。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 29 ===================== -->
+<section class="ex" id="p29">
+ <div class="ex-h"><span class="tag">習題 29</span><h2>兩次通過 60 m 相隔 4 秒</h2><span class="src">單選</span></div>
+ <div class="q nofig">
+  <div><p>將一物體自地面鉛直上拋，當其兩次通過同一高度 60 公尺之位置時，所需時間為 4 秒，求此物體在空中飛行時間為若干秒？</p><ul class="opts"><li>(A) 16</li><li>(B) 12</li><li>(C) 10</li><li>(D) 8</li><li>(E) \(6\sqrt2\)</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p29">顯示詳解</button>
+ <div class="sol" id="sol-p29" hidden>
+  <p class="ans">答案：(D) 8 秒（取 \(g=10\ \mathrm{m/s^2}\)）</p>
+  <h3>觀念</h3><p>由對稱性，從 60 m 上升到最高點用 2 s，所以最高點比 60 m 高 \(\frac12g(2)^2=20\ \mathrm{m}\)，最高點離地 80 m。</p>
+<h3>計算</h3>\[t_{\text{落}}=\sqrt{\frac{2\times80}{10}}=4\ \mathrm{s},\qquad T=2\times4=8\ \mathrm{s}\]
+<p class="note">題目沒有給 \(g\)；選項 8 對應 \(g=10\ \mathrm{m/s^2}\)。若用 9.8，飛行時間約 8.07 s。</p>
+  <div class="sim" data-sim="p29"><div class="fig" style="height:380px"><canvas aria-label="習題 29的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">在 2 s 與 6 s 通過 60 m 虛線，8 s 落地。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 30 ===================== -->
+<section class="ex" id="p30">
+ <div class="ex-h"><span class="tag">習題 30</span><h2>上拋到一半時間時的高度</h2><span class="src">單選</span></div>
+ <div class="q nofig">
+  <div><p>物體以初速度 \(v_0\) 被垂直上拋，設重力加速度為 \(g\)，且被拋至最高點的時間為 \(T\)。則物體自拋出後，經歷 \(\dfrac T2\) 的時間，物體的高度為若干？</p><ul class="opts"><li>(A) \(\dfrac{v_0^2}{4g}\)</li><li>(B) \(\dfrac{3v_0^2}{8g}\)</li><li>(C) \(\dfrac{7v_0^2}{8g}\)</li><li>(D) \(\dfrac{3v_0^2}{4g}\)</li><li>(E) \(\dfrac{v_0^2}{2g}\)</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p30">顯示詳解</button>
+ <div class="sol" id="sol-p30" hidden>
+  <p class="ans">答案：(B) \(\dfrac{3v_0^2}{8g}\)</p>
+  <h3>計算</h3>\[T=\frac{v_0}{g},\qquad y=v_0\cdot\frac{v_0}{2g}-\frac12g\left(\frac{v_0}{2g}\right)^2=\frac{v_0^2}{2g}-\frac{v_0^2}{8g}=\frac{3v_0^2}{8g}\]
+<p>也就是最大高度的 3/4：倒過來看，從最高點落下 \(T/2\) 只掉了全程的 1/4。</p>
+  <div class="sim" data-sim="p30"><div class="fig" style="height:380px"><canvas aria-label="習題 30的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取 \(v_0=20\ \mathrm{m/s}\)：T/2 = 1 s 時高 15 m，最大高 20 m。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 31 ===================== -->
+<section class="ex" id="p31">
+ <div class="ex-h"><span class="tag">習題 31</span><h2>2 秒與 8 秒通過同一點</h2><span class="src">多選</span></div>
+ <div class="q nofig">
+  <div><p>自地面鉛直上拋一石子，拋出時刻為 \(t=0\)，當 \(t=2\) 秒時通過空中 P 點，\(t=8\) 秒時又回至 P 點，則（\(g=10\) 公尺／秒²）</p><ul class="opts col"><li>(A) 此石子飛行時間為 10 秒</li><li>(B) 此石子飛行之最大高度為 125 公尺</li><li>(C) P 點高度為 45 公尺</li><li>(D) 通過 P 點的瞬時速度量值為 20 公尺／秒</li><li>(E) 拋射時石子的初速度量值為 50 公尺／秒</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p31">顯示詳解</button>
+ <div class="sol" id="sol-p31" hidden>
+  <p class="ans">答案：(A)(B)(E)</p>
+  <h3>觀念</h3><p>最高點在 2 與 8 的中間 \(t=5\ \mathrm{s}\)。</p><ul class="chk"><li><span class="ok">✓</span>　(A) \(2\times5=10\ \mathrm{s}\)。</li><li><span class="ok">✓</span>　(B) \(\frac12(10)(5)^2=125\ \mathrm{m}\)。</li><li><span class="no">✗</span>　(C) P 點離最高點落下 3 s：\(125-45=80\ \mathrm{m}\)。45 m 是 P 到最高點的距離。</li><li><span class="no">✗</span>　(D) \(v=g\times3=30\ \mathrm{m/s}\)。</li><li><span class="ok">✓</span>　(E) \(v_0=g\times5=50\ \mathrm{m/s}\)。</li></ul>
+  <div class="sim" data-sim="p31"><div class="fig" style="height:380px"><canvas aria-label="習題 31的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">按 2 s 或 8 s：都在 80 m、速率 30 m/s。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 32 ===================== -->
+<section class="ex" id="p32">
+ <div class="ex-h"><span class="tag">習題 32</span><h2>上升到最大高度 2/3 處的時間</h2><span class="src">單選</span></div>
+ <div class="q nofig">
+  <div><p>以初速 \(v_0\) 垂直上拋一小石，重力加速度為 \(g\)，則上升到最大高度的 \(\dfrac23\) 處，所需時間為何？</p><ul class="opts"><li>(A) \(\dfrac{v_0}{g}\left(1-\dfrac1{\sqrt2}\right)\)</li><li>(B) \(\dfrac{v_0}{g}\left(1-\dfrac1{\sqrt3}\right)\)</li><li>(C) \(\dfrac{v_0}{g}\left(\sqrt3-\dfrac12\right)\)</li><li>(D) \(\dfrac{v_0}{g}\left(1-\dfrac{\sqrt3}{2}\right)\)</li><li>(E) \(\dfrac{v_0}{g}\left(1-\dfrac{\sqrt2}{\sqrt3}\right)\)</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p32">顯示詳解</button>
+ <div class="sol" id="sol-p32" hidden>
+  <p class="ans">答案：(B)</p>
+  <h3>觀念</h3><p>倒過來看：從最高點落下到 \(\frac23H\) 處只落了 \(\frac13H\)，所需時間 \(\sqrt{\frac13}\,T\)（\(T=v_0/g\)）。</p>
+<h3>計算</h3>\[t=T-\frac{T}{\sqrt3}=\frac{v_0}{g}\left(1-\frac1{\sqrt3}\right)\]
+  <div class="sim" data-sim="p32"><div class="fig" style="height:380px"><canvas aria-label="習題 32的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取 \(v_0=30\ \mathrm{m/s}\)：到 30 m（2H/3）用 1.268 s。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 33 ===================== -->
+<section class="ex" id="p33">
+ <div class="ex-h"><span class="tag">習題 33</span><h2>半高與半速的時間比</h2><span class="src">多選</span></div>
+ <div class="q nofig">
+  <div><p>一物體作鉛直上拋運動，從拋出的時刻算起，上升到最大高度一半的時間為 \(t_1\)，速度減為拋出速度的一半的時間為 \(t_2\)，則 \(t_1\) 與 \(t_2\) 的關係應為：</p><ul class="opts"><li>(A) \(t_1&gt;t_2\)</li><li>(B) \(t_1&lt;t_2\)</li><li>(C) \(t_1=t_2\)</li><li>(D) \(t_1=(\sqrt2-1)t_2\)</li><li>(E) \(t_1=(2-\sqrt2)t_2\)</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p33">顯示詳解</button>
+ <div class="sol" id="sol-p33" hidden>
+  <p class="ans">答案：(B)(E)</p>
+  <h3>計算</h3><p>速度減半：\(t_2=\dfrac{T}{2}\)（\(T=v_0/g\)）。到半高：從最高點落下 \(\frac H2\) 需 \(\frac{T}{\sqrt2}\)，所以</p>
+\[t_1=T-\frac T{\sqrt2}=T\left(1-\frac1{\sqrt2}\right),\qquad\frac{t_1}{t_2}=2-\sqrt2\approx0.586\]
+<p>所以 \(t_1&lt;t_2\)，且 \(t_1=(2-\sqrt2)t_2\)。</p>
+<h3>物理意義</h3><p>剛拋出時最快，前半高度一下子就走完；速度減半要等一半時間，那時已經升到 3/4 高。</p>
+  <div class="sim" data-sim="p33"><div class="fig" style="height:380px"><canvas aria-label="習題 33的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取 \(v_0=20\ \mathrm{m/s}\)：t₁ = 0.586 s 到 10 m，t₂ = 1 s 時速度 10 m/s。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 34 ===================== -->
+<section class="ex" id="p34">
+ <div class="ex-h"><span class="tag">習題 34</span><h2>從 100 m 高處上拋</h2><span class="src">計算</span></div>
+ <div class="q nofig">
+  <div><p>一石自距地面高度為 100 公尺處，以 40 公尺／秒的速率垂直向上發射，若 \(g=10\ \mathrm{m/s^2}\)，求：(1) 此石著地時之速率。(2) 此石自發射至著地歷時多久？</p></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p34">顯示詳解</button>
+ <div class="sol" id="sol-p34" hidden>
+  <p class="ans">答案：(1) 60 m/s　(2) 10 秒</p>
+  <h3>計算</h3><p>取向上為正，著地位移 \(-100\ \mathrm{m}\)：</p>
+\[v^2=40^2+2(10)(100)=3600\Rightarrow v=60\ \mathrm{m/s}\]
+\[t=\frac{40-(-60)}{10}=10\ \mathrm{s}\]
+  <div class="sim" data-sim="p34"><div class="fig" style="height:380px"><canvas aria-label="習題 34的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">灰色方塊是 100 m 高的起點；石子先升到 180 m 再落下。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 35 ===================== -->
+<section class="ex" id="p35">
+ <div class="ex-h"><span class="tag">習題 35</span><h2>等速上升的氣球掉下物體</h2><span class="src">計算</span></div>
+ <div class="q nofig">
+  <div><p>一等速度上升的氣球，突然從氣球上自由掉下物體 A，經 8 秒落地。重力加速度量值以 \(g=10\ \mathrm{m/s^2}\) 計，則物體 A 落地瞬間，氣球的高度為若干？</p></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p35">顯示詳解</button>
+ <div class="sol" id="sol-p35" hidden>
+  <p class="ans">答案：320 公尺</p>
+  <h3>觀念</h3><p>以氣球為參考：A 從靜止以 \(g\) 落下，8 s 後相距 \(\frac12g(8)^2\)。落地瞬間 A 高度為 0，所以氣球高度就是這段相對距離，<strong>與氣球速度無關</strong>。</p>
+<h3>計算</h3>\[h=\frac12(10)(8)^2=320\ \mathrm{m}\]
+  <div class="sim" data-sim="p35"><div class="fig" style="height:380px"><canvas aria-label="習題 35的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">模擬取氣球速度 10 m/s（掉落時在 240 m）；改任何速度，答案都是 320 m。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 36 ===================== -->
+<section class="ex" id="p36">
+ <div class="ex-h"><span class="tag">習題 36</span><h2>加速上升的氣球放下物體</h2><span class="src">單選</span></div>
+ <div class="q nofig">
+  <div><p>氣球以 1.25 m/s² 之加速度由地面靜止上升，離地 30 秒後，氣球上之人將一小物體自由放下，問此物體幾秒後到達地面？（設重力加速度 \(g=10\ \mathrm{m/s^2}\)）</p><ul class="opts"><li>(A) 7</li><li>(B) 8</li><li>(C) 10</li><li>(D) 12</li><li>(E) 15</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p36">顯示詳解</button>
+ <div class="sol" id="sol-p36" hidden>
+  <p class="ans">答案：(E) 15 秒</p>
+  <h3>計算</h3><p>放手時：\(h=\frac12(1.25)(30)^2=562.5\ \mathrm{m}\)，速度 \(1.25\times30=37.5\ \mathrm{m/s}\) 向上。</p>
+\[-562.5=37.5t-5t^2\Rightarrow t^2-7.5t-112.5=0\Rightarrow t=15\ \mathrm{s}\]
+<p>「自由放下」是指放手不施力，物體仍帶著氣球的向上速度。</p>
+  <div class="sim" data-sim="p36"><div class="fig" style="height:380px"><canvas aria-label="習題 36的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">30 s 放手，再 15 s 著地。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 37 ===================== -->
+<section class="ex" id="p37">
+ <div class="ex-h"><span class="tag">習題 37</span><h2>樓頂上、下方同距離處的速率比</h2><span class="src">計算</span></div>
+ <div class="q nofig">
+  <div><p>將一小球自樓頂鉛直向上拋，若其在樓頂上方 \(h\) 公尺處的速率為在樓頂下方 \(h\) 公尺處的一半，則小球所能到達之最高點在樓頂上方若干公尺處？</p></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p37">顯示詳解</button>
+ <div class="sol" id="sol-p37" hidden>
+  <p class="ans">答案：\(\dfrac{5h}{3}\)</p>
+  <h3>計算</h3><p>設初速 \(v_0\)：</p>\[v_{\text{上}}^2=v_0^2-2gh,\qquad v_{\text{下}}^2=v_0^2+2gh\]
+\[v_0^2+2gh=4(v_0^2-2gh)\Rightarrow v_0^2=\frac{10gh}{3}\Rightarrow H=\frac{v_0^2}{2g}=\frac{5h}{3}\]
+  <div class="sim" data-sim="p37"><div class="fig" style="height:380px"><canvas aria-label="習題 37的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取 h = 15 m（樓高 30 m）：上方 h 處速率 14.14 m/s、下方 h 處 28.28 m/s，最高點在樓頂上 25 m。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 38 ===================== -->
+<section class="ex" id="p38">
+ <div class="ex-h"><span class="tag">習題 38</span><h2>經過上方 h 與下方 2h 的時間比 1/4</h2><span class="src">題組單選</span></div>
+ <div class="q nofig">
+  <div><p>從樓頂鉛直向上拋射一石，若經過樓頂上方 \(h\) 公尺處之時間為經過樓頂下方 \(2h\) 公尺處之時間的 \(\dfrac14\)，試回答下列問題：</p>
+<p class="part">(1) 經樓頂上方 \(h\) 公尺處之時間為　(A) \(2\sqrt{h/g}\)　(B) \(\sqrt{2h/g}\)　(C) \(\sqrt{h/g}\)　(D) \(\frac12\sqrt{h/g}\)　(E) \(\frac13\sqrt{h/g}\)</p>
+<p class="part">(2) 初速的量值為　(A) \(2\sqrt{gh}\)　(B) \(\frac32\sqrt{gh}\)　(C) \(\sqrt{gh}\)　(D) \(\frac12\sqrt{gh}\)　(E) \(\frac13\sqrt{gh}\)</p></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p38">顯示詳解</button>
+ <div class="sol" id="sol-p38" hidden>
+  <p class="ans">答案：(1) (C) \(\sqrt{h/g}\)　(2) (B) \(\dfrac32\sqrt{gh}\)</p>
+  <h3>計算</h3><p>設經上方 \(h\) 的時間為 \(t\)（第一次，上升時），經下方 \(2h\) 為 \(4t\)：</p>
+\[h=v_0t-\frac12gt^2,\qquad-2h=v_0(4t)-\frac12g(16t^2)\]
+<p>第一式乘 4 再減第二式：\(6h=6gt^2\Rightarrow t=\sqrt{h/g}\)。代回第一式：</p>
+\[v_0=\frac{h+\frac12gt^2}{t}=\frac{\frac32h}{\sqrt{h/g}}=\frac32\sqrt{gh}\]
+<p class="note">檢查：\(t=\sqrt{h/g}\) 小於到頂時間 \(v_0/g=1.5\sqrt{h/g}\)，確實是上升途中第一次經過。</p>
+  <div class="sim" data-sim="p38"><div class="fig" style="height:380px"><canvas aria-label="習題 38的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取 h = 10 m：1 s 經過上方 10 m、4 s 經過下方 20 m，初速 15 m/s。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 39 ===================== -->
+<section class="ex" id="p39">
+ <div class="ex-h"><span class="tag">習題 39</span><h2>從下降的降落傘脫離</h2><span class="src">單選</span></div>
+ <div class="q nofig">
+  <div><p>有一降落傘吊著一物體以 5 m/s 等速鉛直下降，當離地 10 m 時，該物體突然從降落傘上脫離，設 \(g=10\ \mathrm{m/s^2}\)，在不考慮空氣阻力的影響下，則物體約經多少秒後落至地面？</p><ul class="opts"><li>(A) 10</li><li>(B) 6</li><li>(C) 5</li><li>(D) 2</li><li>(E) 1</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p39">顯示詳解</button>
+ <div class="sol" id="sol-p39" hidden>
+  <p class="ans">答案：(E) 1 秒</p>
+  <h3>計算</h3><p>脫離時初速 5 m/s 向下，取向下為正：</p>\[10=5t+5t^2\Rightarrow t^2+t-2=0\Rightarrow t=1\ \mathrm{s}\]
+  <div class="sim" data-sim="p39"><div class="fig" style="height:380px"><canvas aria-label="習題 39的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">降落傘仍以 5 m/s 等速下降（2 s 落地），物體 1 s 就落地。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 40 ===================== -->
+<section class="ex" id="p40">
+ <div class="ex-h"><span class="tag">習題 40</span><h2>鉛直下拋：t 與 2t 內的位移</h2><span class="src">計算</span></div>
+ <div class="q nofig">
+  <div><p>鉛直向下拋射之物體，若不計空氣阻力的作用，於 \(t\) 時間內下降之高度為 175 米，而 \(2t\) 時間內下降之高度為 600 米，則 \(t\) 為何？（\(g=10\ \mathrm{m/s^2}\)）</p></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p40">顯示詳解</button>
+ <div class="sol" id="sol-p40" hidden>
+  <p class="ans">答案：5 秒</p>
+  <h3>計算</h3>\[175=v_0t+5t^2,\qquad600=2v_0t+20t^2\]
+<p>第一式乘 2 再相減：\(600-350=10t^2\Rightarrow t^2=25\Rightarrow t=5\ \mathrm{s}\)；附帶 \(v_0=10\ \mathrm{m/s}\)。</p>
+  <div class="sim" data-sim="p40"><div class="fig" style="height:380px"><canvas aria-label="習題 40的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">從 600 m 以 10 m/s 下拋：5 s 落 175 m、10 s 落 600 m。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 41 ===================== -->
+<section class="ex" id="p41">
+ <div class="ex-h"><span class="tag">習題 41</span><h2>速度加倍所需的下落距離</h2><span class="src">單選</span></div>
+ <div class="q nofig">
+  <div><p>一物體由高處鉛直向下拋，當下落 \(h\) 時，其速度為初速的兩倍，若欲速度再加倍，需再下落距離為何？（不計空氣阻力）</p><ul class="opts"><li>(A) h</li><li>(B) 2h</li><li>(C) 3h</li><li>(D) 4h</li><li>(E) 8h</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p41">顯示詳解</button>
+ <div class="sol" id="sol-p41" hidden>
+  <p class="ans">答案：(D) 4h</p>
+  <h3>計算</h3>\[(2v_0)^2-v_0^2=2gh\Rightarrow3v_0^2=2gh\]
+\[(4v_0)^2-(2v_0)^2=2gh'\Rightarrow12v_0^2=2gh'\Rightarrow h'=4h\]
+  <div class="sim" data-sim="p41"><div class="fig" style="height:380px"><canvas aria-label="習題 41的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取 \(v_0=10\ \mathrm{m/s}\)：落 15 m 時 20 m/s，再落 60 m 時 40 m/s。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 42 ===================== -->
+<section class="ex" id="p42">
+ <div class="ex-h"><span class="tag">習題 42</span><h2>同一樓頂上拋與下拋</h2><span class="src">多選</span></div>
+ <div class="q nofig">
+  <div><p>在樓頂將一石子以某一初速鉛直上拋，經 \(t_1\) 秒後落地；改將石子自樓頂同處以相同初速率鉛直拋下，經 \(t_2\) 秒後落地。下列何者正確？</p><ul class="opts col"><li>(A) 樓頂距地面的高度為 \(\frac12gt_1t_2\)</li><li>(B) 物體的初速度為 \(\frac12g(t_1-t_2)\)</li><li>(C) 物體上拋落地與下拋落地，兩者平均速度比為 \(t_1:t_2\)</li><li>(D) 物體觸地前瞬間的速度量值為 \(\frac12g(t_1+t_2)\)</li><li>(E) 若物體由樓頂同處自靜止落下，經 \(\sqrt{t_1t_2}\) 秒落地</li><li>(F) 石子離地最大高度為 \(\frac g8(t_1+t_2)^2\)</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p42">顯示詳解</button>
+ <div class="sol" id="sol-p42" hidden>
+  <p class="ans">答案：(A)(B)(D)(E)(F)</p>
+  <h3>觀念</h3><p>上拋的石子回到樓頂時速度向下、大小 \(v_0\)，之後和下拋完全相同。所以 \(t_1-t_2=\dfrac{2v_0}{g}\)。</p><ul class="chk"><li><span class="ok">✓</span>　(B) \(v_0=\frac12g(t_1-t_2)\)。</li><li><span class="ok">✓</span>　(A) \(h=v_0t_2+\frac12gt_2^2=\frac12g(t_1-t_2)t_2+\frac12gt_2^2=\frac12gt_1t_2\)。</li><li><span class="no">✗</span>　(C) 兩者位移相同（都是 \(-h\)），平均速度比為時間的反比 \(t_2:t_1\)。</li><li><span class="ok">✓</span>　(D) \(v=v_0+gt_2=\frac12g(t_1+t_2)\)。</li><li><span class="ok">✓</span>　(E) \(h=\frac12gt^2=\frac12gt_1t_2\Rightarrow t=\sqrt{t_1t_2}\)。</li><li><span class="ok">✓</span>　(F) \(H=h+\frac{v_0^2}{2g}=\frac12gt_1t_2+\frac g8(t_1-t_2)^2=\frac g8(t_1+t_2)^2\)。</li></ul>
+  <div class="sim" data-sim="p42"><div class="fig" style="height:380px"><canvas aria-label="習題 42的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取樓高 15 m、初速 10 m/s：t₁ = 3 s、t₂ = 1 s，可逐項代入檢查。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 43 ===================== -->
+<section class="ex" id="p43">
+ <div class="ex-h"><span class="tag">習題 43</span><h2>第二球向下時相撞：初速的範圍</h2><span class="src">多選</span></div>
+ <div class="q nofig">
+  <div><p>一棒球發球機以 \(20\sqrt2\) 公尺／秒的初速，把一棒球垂直往上發射。當球達到最高點時，發球機又以 \(v\) 公尺／秒的初速往上發射第二顆球。如兩球在空中相撞時第二球速度向下，則 \(v\) 的量值可能為何？</p><ul class="opts"><li>(A) 10</li><li>(B) 12</li><li>(C) 16</li><li>(D) 18</li><li>(E) 20 公尺／秒</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p43">顯示詳解</button>
+ <div class="sol" id="sol-p43" hidden>
+  <p class="ans">答案：(C)(D)（取 \(g=10\ \mathrm{m/s^2}\)）</p>
+  <h3>觀念</h3><p>第一球最高 \(H=\frac{(20\sqrt2)^2}{20}=40\ \mathrm{m}\)，落回需 \(\sqrt8=2\sqrt2\ \mathrm{s}\)。第二球發射後兩球相對速度 \(v\)、相對加速度 0，相撞時刻 \(\tau=\dfrac{40}{v}\)。</p>
+<h3>條件</h3><ul class="chk"><li><span class="ok">①</span>　第一球落地前相撞：\(\dfrac{40}{v}&lt;2\sqrt2\Rightarrow v&gt;10\sqrt2\approx14.1\)</li>
+<li><span class="ok">②</span>　相撞時第二球已過最高點：\(\dfrac{40}{v}&gt;\dfrac{v}{10}\Rightarrow v&lt;20\)</li></ul>
+\[14.1&lt;v&lt;20\Rightarrow\text{(C) 16、(D) 18}\]
+<p class="note">題目沒有給 \(g\)；用 \(g=9.8\) 結果相同。</p>
+  <div class="sim" data-sim="p43"><div class="fig" style="height:380px"><canvas aria-label="習題 43的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">拖動 v：小於 14.1 第一球先落地，等於 20 時相撞在第二球最高點，介於中間才是「向下」相撞。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 44 ===================== -->
+<section class="ex" id="p44">
+ <div class="ex-h"><span class="tag">習題 44</span><h2>一個落下、一個上拋，同時落地</h2><span class="src">單選</span></div>
+ <div class="q nofig">
+  <div><p>讓甲物體從樓頂自由落下，同時在地面將乙物體以初速度 \(v_0\) 鉛直上拋，在空中兩物體不相碰撞，結果甲、乙兩物體同時落地，那麼樓房高 \(h\) 為：</p><ul class="opts"><li>(A) \(\dfrac{v_0^2}{2g}\)</li><li>(B) \(\dfrac{v_0^2}{g}\)</li><li>(C) \(\dfrac{2v_0^2}{g}\)</li><li>(D) \(\dfrac{4v_0^2}{g}\)</li><li>(E) \(\dfrac{8v_0^2}{g}\)</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p44">顯示詳解</button>
+ <div class="sol" id="sol-p44" hidden>
+  <p class="ans">答案：(C) \(\dfrac{2v_0^2}{g}\)</p>
+  <h3>計算</h3>\[\sqrt{\frac{2h}{g}}=\frac{2v_0}{g}\Rightarrow h=\frac{2v_0^2}{g}\]
+<p>兩物體要到 \(t=h/v_0\) 才同高，這裡 \(h/v_0=2v_0/g\) 正是落地時刻，所以在空中不會相撞。</p>
+  <div class="sim" data-sim="p44"><div class="fig" style="height:380px"><canvas aria-label="習題 44的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取 \(v_0=10\ \mathrm{m/s}\)：樓高 20 m，兩者都在 2 s 落地。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 45 ===================== -->
+<section class="ex" id="p45">
+ <div class="ex-h"><span class="tag">習題 45</span><h2>在 3h/4 處相遇</h2><span class="src">計算</span></div>
+ <div class="q nofig">
+  <div><p>自距地面高 \(h\) 處由靜止落下 A 石，同時自地面垂直上拋 B 石，兩石相遇於距地面高 \(\dfrac{3h}{4}\) 處，則：(1) B 石上拋初速 \(v_0\) 為若干？(2) 兩石出發後至相遇歷時多久？</p></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p45">顯示詳解</button>
+ <div class="sol" id="sol-p45" hidden>
+  <p class="ans">答案：(1) \(v_0=\sqrt{2gh}\)　(2) \(t=\sqrt{\dfrac{h}{2g}}\)</p>
+  <h3>計算</h3><p>A 落下 \(h/4\)：</p>\[\frac h4=\frac12gt^2\Rightarrow t=\sqrt{\frac h{2g}}\]
+<p>相對運動：\(t=\dfrac{h}{v_0}\Rightarrow v_0=\dfrac{h}{t}=\sqrt{2gh}\)。</p>
+  <div class="sim" data-sim="p45"><div class="fig" style="height:380px"><canvas aria-label="習題 45的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取 h = 40 m：1.414 s 在 30 m 相遇，B 的初速 28.28 m/s。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 46 ===================== -->
+<section class="ex" id="p46">
+ <div class="ex-h"><span class="tag">習題 46</span><h2>給初速求相遇高度</h2><span class="src">填充</span></div>
+ <div class="q nofig">
+  <div><p>物體 A 自距地面高 \(h\) 處自由落下，同時另一物體 B 自地面以速度 \(v_0=\sqrt{\dfrac{3gh}{4}}\) 鉛直向上射出，不計空氣阻力，重力加速度為 \(g\)，則 B 與 A 相遇點距地面的高度為【　　】\(h\)。</p></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p46">顯示詳解</button>
+ <div class="sol" id="sol-p46" hidden>
+  <p class="ans">答案：\(\dfrac13\)</p>
+  <h3>計算</h3>\[t=\frac{h}{v_0},\qquad y=h-\frac12gt^2=h-\frac{gh^2}{2v_0^2}=h-\frac{gh^2}{2\cdot\frac34gh}=h-\frac23h=\frac13h\]
+<p>附帶：B 到頂需 \(\frac{v_0}{g}\)，相遇時 \(t=\frac{h}{v_0}&gt;\frac{v_0}{g}\)，B 已在下降。</p>
+  <div class="sim" data-sim="p46"><div class="fig" style="height:380px"><canvas aria-label="習題 46的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取 h = 40 m：在 13.33 m 相遇。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 47 ===================== -->
+<section class="ex" id="p47">
+ <div class="ex-h"><span class="tag">習題 47</span><h2>在 h/2 處相遇</h2><span class="src">多選</span></div>
+ <div class="q nofig">
+  <div><p>自高度為 \(h\) 之塔頂自由落下一小物體 A，另一小物體 B 同時自塔底以初速 \(v_0\) 鉛直上拋，若兩者相遇時高度為 \(\dfrac h2\)，則下列敘述何者正確？</p><ul class="opts col"><li>(A) 出發後歷時 \(\dfrac h{v_0}\)，兩者相遇</li><li>(B) 出發後至兩者相遇，A 與 B 之平均速率相同</li><li>(C) 相遇時 B 瞬間靜止</li><li>(D) 相遇時 B 正在上升</li><li>(E) 相遇時 A 之速率為 \(v_0\)</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p47">顯示詳解</button>
+ <div class="sol" id="sol-p47" hidden>
+  <p class="ans">答案：(A)(B)(C)(E)</p>
+  <h3>計算</h3><p>A 落 \(h/2\)：\(\frac h2=\frac12gt^2\)；相對運動 \(t=\frac h{v_0}\)，得 \(v_0^2=gh\)，\(t=\frac{v_0}{g}\)，恰好是 B 到頂的時間。</p><ul class="chk"><li><span class="ok">✓</span>　(A) 相對運動得 \(t=h/v_0\)。</li><li><span class="ok">✓</span>　(B) 兩者都走了 \(h/2\)、用同樣時間。</li><li><span class="ok">✓</span>　(C) \(t=v_0/g\)，B 恰在最高點。</li><li><span class="no">✗</span>　(D) B 速度為 0，不是上升。</li><li><span class="ok">✓</span>　(E) \(v_A=gt=v_0\)。B 的運動倒過來就是 A 的運動。</li></ul>
+  <div class="sim" data-sim="p47"><div class="fig" style="height:380px"><canvas aria-label="習題 47的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取 h = 40 m、\(v_0=20\ \mathrm{m/s}\)：2 s 在 20 m 相遇，B 速度 0。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 48 ===================== -->
+<section class="ex" id="p48">
+ <div class="ex-h"><span class="tag">習題 48</span><h2>不同斜角的斜面同時下滑</h2><span class="src">多選</span></div>
+ <div class="q nofig">
+  <div><p>有甲、乙兩個彈珠，分別在兩個固定的光滑長斜面上，同時自靜止開始滑下。甲所在斜面的斜角為 30°，乙所在斜面的斜角為 60°。經過同一段時間後，下列何者正確？</p><ul class="opts col"><li>(A) 甲、乙沿斜面的位移量值比為 \(1:\sqrt3\)</li><li>(B) 甲、乙的加速度量值的比值為 1：1</li><li>(C) 甲、乙沿鉛直方向的位移比為 1：3</li><li>(D) 甲、乙沿水平方向的位移相同</li><li>(E) 甲、乙的速率比為 \(\sqrt3:1\)</li></ul></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p48">顯示詳解</button>
+ <div class="sol" id="sol-p48" hidden>
+  <p class="ans">答案：(A)(C)(D)</p>
+  <h3>觀念</h3><p>沿斜面 \(a=g\sin\theta\)，同一時間的位移 \(s=\frac12g\sin\theta\,t^2\propto\sin\theta\)。</p><ul class="chk"><li><span class="ok">✓</span>　(A) \(\sin30^\circ:\sin60^\circ=1:\sqrt3\)。</li><li><span class="no">✗</span>　(B) 加速度比 \(1:\sqrt3\)。</li><li><span class="ok">✓</span>　(C) 鉛直位移 \(s\sin\theta\propto\sin^2\theta\)：\(\frac14:\frac34=1:3\)。</li><li><span class="ok">✓</span>　(D) 水平位移 \(s\cos\theta\propto\sin\theta\cos\theta\)：\(\frac{\sqrt3}{4}=\frac{\sqrt3}{4}\)，相同。</li><li><span class="no">✗</span>　(E) 速率 \(\propto\sin\theta\)，比 \(1:\sqrt3\)。</li></ul>
+  <div class="sim" data-sim="p48"><div class="fig" style="height:360px"><canvas aria-label="習題 48的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">兩斜面共用頂點；讀數區列出沿斜面、鉛直、水平位移的比。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 49 ===================== -->
+<section class="ex" id="p49">
+ <div class="ex-h"><span class="tag">習題 49</span><h2>同底邊兩斜面，下滑時間相同</h2><span class="src">計算</span></div>
+ <div class="q">
+  <div><p>如右圖，鋼球自靜止由 A、B 兩光滑斜面頂點滑至斜面底所需時間相同，試求：(1) A 斜面之斜角。(2) 沿 A、B 滑至底部時末速之比。</p></div>
+  <figure class="qfig"><svg viewBox="0 0 170 196" role="img" aria-label="兩光滑斜面共用底端與水平底邊，B 斜面斜角 37 度，A 較陡，鋼球在各頂點"><line class="ln" x1="20" y1="180" x2="140" y2="180"/><line class="ln" x1="140" y1="180" x2="140" y2="14"/><line class="ns" x1="20" y1="180" x2="140" y2="90"/><line class="ps" x1="20" y1="180" x2="140" y2="20"/><circle class="nf" cx="140" cy="82" r="7"/><circle class="pf" cx="140" cy="12" r="7"/><text x="96" y="118" text-anchor="middle">B</text><text x="60" y="96" text-anchor="middle">A</text><path class="th" d="M 56 180 A 36 36 0 0 0 48.8 158.4"/><text x="62" y="172" class="s">37°</text></svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p49">顯示詳解</button>
+ <div class="sol" id="sol-p49" hidden>
+  <p class="ans">答案：(1) 53°　(2) 4：3</p>
+  <h3>觀念</h3><p>兩斜面底邊相同，設為 \(b\)，斜面長 \(\dfrac b{\cos\theta}\)：</p>
+\[\frac b{\cos\theta}=\frac12g\sin\theta\,t^2\Rightarrow t^2=\frac{4b}{g\sin2\theta}\]
+<p>時間相同 \(\Rightarrow\sin2\theta\) 相同，\(2\theta=74^\circ\) 或 \(106^\circ\)，A 較陡，所以 \(\theta_A=53^\circ\)（與 37° 互餘）。</p>
+<h3>計算</h3>\[\frac{v_A}{v_B}=\frac{g\sin53^\circ\,t}{g\sin37^\circ\,t}=\frac{0.8}{0.6}=\frac43\]
+  <div class="sim" data-sim="p49"><div class="fig" style="height:360px"><canvas aria-label="習題 49的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">拖動 A 斜角：只有 53° 時兩球同時到底，末速比 4：3。底邊取 40 m。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 50 ===================== -->
+<section class="ex" id="p50">
+ <div class="ex-h"><span class="tag">習題 50</span><h2>同高不同長的斜面</h2><span class="src">計算</span></div>
+ <div class="q nofig">
+  <div><p>兩球分別由長度為 20 m、30 m 之兩同高之光滑斜面上，由靜止下滑則 (1) 滑至底部時速率大小比為？(2) 滑至底部費時比為？</p></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p50">顯示詳解</button>
+ <div class="sol" id="sol-p50" hidden>
+  <p class="ans">答案：(1) 1：1　(2) 2：3</p>
+  <h3>計算</h3><p>(1) 同高 \(H\)：\(v^2=2a L=2g\frac HL L=2gH\)，末速都是 \(\sqrt{2gH}\)，比 1：1。</p>
+<p>(2) 平均速率都是 \(\frac v2\)，時間 \(t=\dfrac{L}{v/2}\propto L\)：</p>\[t_1:t_2=20:30=2:3\]
+  <div class="sim" data-sim="p50"><div class="fig" style="height:360px"><canvas aria-label="習題 50的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">取高 10 m：兩球到底速率都是 14.14 m/s，時間 2.83 s 與 4.24 s。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 51 ===================== -->
+<section class="ex" id="p51">
+ <div class="ex-h"><span class="tag">習題 51</span><h2>同底邊三斜面：45° 最快</h2><span class="src">單選</span></div>
+ <div class="q">
+  <div><p>如圖所示，在三個光滑斜面 a、b、c 底邊之長度相同，傾斜角度分別為 15°、45°、60°，一個滑塊分別從這三個斜面頂端靜止下滑。設從斜面 a、b、c 滑至底端所用時間分別為 \(t_A\)、\(t_B\)、\(t_C\)，則</p><ul class="opts"><li>(A) \(t_A&gt;t_C&gt;t_B\)</li><li>(B) \(t_A&lt;t_B&lt;t_C\)</li><li>(C) \(t_A&gt;t_B&gt;t_C\)</li><li>(D) \(t_A&lt;t_C&lt;t_B\)</li><li>(E) \(t_A=t_C&lt;t_B\)</li></ul></div>
+  <figure class="qfig"><svg viewBox="0 0 180 250" role="img" aria-label="三個光滑斜面底邊相同，斜角 15、45、60 度，分別標為 a、b、c"><line class="ln" x1="24" y1="236" x2="158" y2="236"/><line class="th" x1="144" y1="236" x2="144" y2="20"/><line class="ps" x1="24" y1="236" x2="144" y2="203.8"/><text x="152" y="208.8" class="v">a</text><line class="ns" x1="24" y1="236" x2="144" y2="116"/><text x="152" y="121" class="v">b</text><line class="ks" x1="24" y1="236" x2="144" y2="28.2"/><text x="152" y="33.2" class="v">c</text><path class="th" d="M 84 236 A 60 60 0 0 0 82 220.5"/><path class="th" d="M 68 236 A 44 44 0 0 0 55.1 204.9"/><path class="th" d="M 52 236 A 28 28 0 0 0 38 211.8"/><text x="88" y="232" class="s">15°</text><text x="70" y="210" class="s">45°</text><text x="26" y="188" class="s">60°</text></svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p51">顯示詳解</button>
+ <div class="sol" id="sol-p51" hidden>
+  <p class="ans">答案：(A) \(t_A&gt;t_C&gt;t_B\)</p>
+  <h3>觀念</h3><p>同習題 49：\(t^2=\dfrac{4b}{g\sin2\theta}\)，\(\sin2\theta\) 越大越快。</p>
+\[\sin30^\circ=0.5,\quad\sin90^\circ=1,\quad\sin120^\circ\approx0.866\]
+<p>\(t_B\) 最小、\(t_A\) 最大：\(t_A&gt;t_C&gt;t_B\)。</p>
+  <div class="sim" data-sim="p51"><div class="fig" style="height:360px"><canvas aria-label="習題 51的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">底邊取 20 m：三個滑塊同時放手，b（45°）最先到底。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 52 ===================== -->
+<section class="ex" id="p52">
+ <div class="ex-h"><span class="tag">習題 52</span><h2>斜面中點上滑再滑到底</h2><span class="src">計算</span></div>
+ <div class="q nofig">
+  <div><p>一光滑斜面，斜角為 30°，一物體由斜面中點以 4 m/s 之初速沿斜面上滑，經 2 秒滑至斜面底，試求：（設重力加速度 \(g=10\ \mathrm{m/s^2}\)）(1) 斜面長度？(2) 滑至斜面底之速率？(3) 最高可滑至距底端多遠？(4) 此 2 秒內平均速率為何？</p></div>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p52">顯示詳解</button>
+ <div class="sol" id="sol-p52" hidden>
+  <p class="ans">答案：(1) 4 m　(2) 6 m/s　(3) 3.6 m　(4) 2.6 m/s</p>
+  <h3>計算</h3><p>沿斜面 \(a=g\sin30^\circ=5\ \mathrm{m/s^2}\)（向下）。取向上為正，2 s 內位移 \(-\frac L2\)：</p>
+\[-\frac L2=4(2)-\frac12(5)(2)^2=-2\Rightarrow L=4\ \mathrm{m}\]
+\[v=4-5(2)=-6\ \mathrm{m/s}\ \Rightarrow\ 6\ \mathrm{m/s}\]
+\[\text{上滑 }\frac{4^2}{2\times5}=1.6\ \mathrm{m}\Rightarrow\text{距底端 }2+1.6=3.6\ \mathrm{m}\]
+\[\text{路徑 }1.6+3.6=5.2\ \mathrm{m},\qquad\bar v_{\text{率}}=\frac{5.2}{2}=2.6\ \mathrm{m/s}\]
+<h3>常見陷阱</h3><p>平均速率用路徑長；平均速度是 \(\frac{-2}{2}=-1\ \mathrm{m/s}\)，兩者不同。</p>
+  <div class="sim" data-sim="p52"><div class="fig" style="height:360px"><canvas aria-label="習題 52的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">物體從中點（2 m）上滑到 3.6 m，再滑到底；讀數為距底端的距離。</p>
+ </div>
+</section>
+
+<!-- ===================== 習題 53 ===================== -->
+<section class="ex" id="p53">
+ <div class="ex-h"><span class="tag">習題 53</span><h2>圓上的光滑弦：等時圓</h2><span class="src">單選</span></div>
+ <div class="q">
+  <div><p>如圖為一鉛直面的圓柱，A 為最高點，\(\overline{AB}\) 為鉛直的直徑，\(\overline{AC}\) 及 \(\overline{AD}\) 為兩任意光滑的弦，若質點由 A 沿 \(\overline{AC}\) 滑到 C 所需時間為 \(t_1\)，由 A 沿 \(\overline{AD}\) 滑到 D 所需時間為 \(t_2\)，則 \(t_1:t_2=\)？</p><ul class="opts"><li>(A) 1：1</li><li>(B) \(\cos\theta_1:\cos\theta_2\)</li><li>(C) \(\sin\theta_1:\sin\theta_2\)</li><li>(D) \(\cos^2\theta_1:\cos^2\theta_2\)</li><li>(E) \(\sin^2\theta_1:\sin^2\theta_2\)</li></ul></div>
+  <figure class="qfig"><svg viewBox="0 0 230 240" role="img" aria-label="鉛直圓，A 為最高點、B 為最低點，由 A 畫兩條光滑弦到 C 與 D，與鉛直直徑夾角分別為 θ1、θ2"><circle class="ln" cx="110" cy="120" r="90"/><line class="dsh" x1="110" y1="30" x2="110" y2="210"/><line class="ns" x1="110" y1="30" x2="25.4" y2="150.8"/><line class="ns" x1="110" y1="30" x2="190.9" y2="80.5"/><text x="110" y="22" text-anchor="middle">A</text><text x="110" y="228" text-anchor="middle">B</text><text x="11.4" y="156.8" text-anchor="middle">C</text><text x="204.9" y="86.5" text-anchor="middle">D</text><text x="90" y="72" class="s">θ₁</text><text x="116" y="66" class="s">θ₂</text></svg></figure>
+ </div>
+ <button class="reveal" aria-expanded="false" aria-controls="sol-p53">顯示詳解</button>
+ <div class="sol" id="sol-p53" hidden>
+  <p class="ans">答案：(A) 1：1</p>
+  <h3>觀念</h3><p>弦與鉛直直徑夾角 \(\theta\)：弦長 \(D\cos\theta\)（直徑所對圓周角為直角），沿弦的加速度 \(g\cos\theta\)。</p>
+<h3>計算</h3>\[D\cos\theta=\frac12g\cos\theta\,t^2\Rightarrow t=\sqrt{\frac{2D}{g}}\]
+<p>與 \(\theta\) 無關，所以 \(t_1:t_2=1:1\)，和自由落下直徑 AB 的時間相同（等時圓）。</p>
+  <div class="sim" data-sim="p53"><div class="fig" style="height:360px"><canvas aria-label="習題 53的運動模擬"></canvas></div><div class="ctl"></div><div class="out"></div></div>
+  <p class="note">拖動 θ₁、θ₂：兩弦長度不同，但兩顆球永遠同時到達圓周（直徑 20 m，2 s）。</p>
+ </div>
+</section>
+
+<p class="foot">題目取自《高一探究講義理論部分》（蔡萍實老師）P.12–24「直線等加速度運動及落體運動」的例題 1–7 與補充習題(二) 1–53，題目照講義原文，講義疑似誤植處在詳解中說明。網頁、詳解與模擬由 Claude 製作（Claude 版）；模擬中未給定的數值以文字標示所取的值。</p>
+</main>
+<script src="sims.js"></script>
+</body>
+</html>
