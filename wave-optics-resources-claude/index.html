@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物理光學（波動光學）教學資源地圖｜Claude 彙整</title>
+<meta name="claude:search" content="高中物理光學（波動光學）網路教學資源彙整：依教學脈絡分成七站（光是波嗎、波的疊加、雙狹縫干涉、單狹縫繞射、光柵、薄膜干涉、延伸），每站列出教案、互動動畫、影片、線上評量與實驗活動。每筆資源標註語言、授權、是否要登入與 Claude 實際開啟驗證的日期。由 Claude 彙整。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%232c5fc8%22/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f5f2ea;--card:#fffdf8;--ink:#1d2632;--muted:#5b6674;--line:#e2dccd;--accent:#23497a;--red:#cf3b35;--blue:#2c5fc8;--ok:#2f7d4f;--warn:#a86a00;--chip:#efe9db}
+@media (prefers-color-scheme:dark){:root{--bg:#161a20;--card:#1f242c;--ink:#e6e8ec;--muted:#a3abb7;--line:#343b46;--accent:#8fb3ec;--ok:#6cc08f;--warn:#e0a84a;--chip:#2a3039}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:26px 16px 48px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#1d2632;color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;letter-spacing:.05em}
+.badge i{width:8px;height:8px;border-radius:50%;background:#e8a33b}
+h1{font-size:clamp(23px,3.6vw,33px);margin:12px 0 4px;line-height:1.35}
+h2{font-size:21px;margin:34px 0 8px;padding-top:6px;border-top:2px solid var(--line)}
+h3{font-size:17px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 6px}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;margin:14px 0;font-size:14.5px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted);margin:6px 0}
+.v-ok{color:var(--ok);font-weight:700}.v-s{color:var(--warn);font-weight:700}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+nav.toc a{font-size:13.5px;background:var(--chip);border-radius:999px;padding:3px 11px;text-decoration:none;color:var(--ink)}
+/* 脈絡圖 */
+.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0 4px}
+.flow a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 8px 6px;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.4;position:relative}
+.flow a b{display:block;font-size:12px;color:var(--accent)}
+.flow a:hover{border-color:var(--accent)}
+@media (max-width:760px){.flow{grid-template-columns:repeat(2,1fr)}}
+/* 站 */
+.station{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.station .q{color:var(--muted);font-size:14.5px;margin:0 0 8px}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:860px){.cols{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.cols{grid-template-columns:1fr}}
+.col h4{margin:0 0 4px;font-size:13.5px;color:var(--muted);letter-spacing:.04em}
+.col ul{margin:0;padding-left:18px;font-size:14px}
+.col li{margin:2px 0}
+.tip{font-size:13.5px;margin:8px 0 0;color:var(--muted)}
+.tip b{color:var(--ink)}
+/* 資源庫 */
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.tools button{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:3px 12px;cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tools input{font:inherit;font-size:14px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:200px;flex:1;max-width:320px}
+#count{font-size:13.5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.res{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:4px}
+.res .top{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.res .type{font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px;color:#fff}
+.t-教案{background:#7a3db8}.t-動畫{background:#2c5fc8}.t-影片{background:#cf3b35}.t-評量{background:#a35d00}.t-實驗{background:#2f8f6b}.t-GitHub{background:#3d4652}.t-雄中{background:#1d2632}
+.res .tag{font-size:11.5px;background:var(--chip);border-radius:6px;padding:1px 7px}
+.res a.t{font-weight:700;font-size:15.5px;text-decoration:none}
+.res a.t:hover{text-decoration:underline}
+.res .meta{font-size:12.5px;color:var(--muted)}
+.res .use{font-size:14px}
+table.sum{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
+table.sum th,table.sum td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.sum th{background:var(--chip)}
+.scroll{overflow-x:auto}
+footer{color:var(--muted);font-size:13px;margin-top:32px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="badge"><i></i>Claude 彙整</span>
+<h1>物理光學（波動光學）教學資源地圖</h1>
+<p class="sub">從「光是粒子還是波？」走到干涉、繞射、光柵與薄膜。依高中選修物理的教學順序整理網路上可用的教案、互動動畫、影片、線上評量與實驗活動，每一站都標出「這節課先用哪個」。</p>
+<div class="legend">
+  <span><span class="v-ok">✔ 已開啟</span>：Claude 用雲端瀏覽器實際打開，確認頁面可用（2026-12-17～21）</span>
+  <span><span class="v-s">◎ 搜尋確認</span>：從搜尋結果或官方頁面確認存在，未逐頁操作</span>
+</div>
+<nav class="toc">
+  <a href="#map">一、教學脈絡七站</a><a href="#lib">二、資源庫（可篩選）</a><a href="#pick">三、Claude 推薦組合</a><a href="#care">四、使用注意</a>
+</nav>
+
+<h2 id="map">一、教學脈絡：七站學習路徑</h2>
+<p class="sub">每一站都按「先看現象 → 動手模擬 → 建立模型 → 檢核理解」排。點站名跳到該站。</p>
+<div class="flow">
+  <a href="#s1"><b>第 1 站</b>光是波嗎？</a>
+  <a href="#s2"><b>第 2 站</b>波的疊加與水波干涉</a>
+  <a href="#s3"><b>第 3 站</b>雙狹縫干涉</a>
+  <a href="#s4"><b>第 4 站</b>單狹縫繞射與解析度</a>
+  <a href="#s5"><b>第 5 站</b>多狹縫與光柵</a>
+  <a href="#s6"><b>第 6 站</b>薄膜干涉與結構色</a>
+  <a href="#s7"><b>第 7 站</b>延伸：干涉儀、偏振、光的二象性</a>
+</div>
+
+<div id="stations"></div>
+
+<h2 id="lib">二、資源庫</h2>
+<p class="sub">依類型或關鍵字篩選。每張卡片寫了語言、授權、是否需要登入與驗證狀態。</p>
+<div class="tools" id="filters"></div>
+<div class="tools"><input id="q" type="search" placeholder="搜尋：例如 薄膜、光柵、繁中、免登入…" aria-label="搜尋資源"><span id="count"></span></div>
+<div class="grid" id="grid"></div>
+
+<h2 id="pick">三、Claude 推薦組合</h2>
+<div class="scroll"><table class="sum">
+<tr><th>情境</th><th>建議組合</th><th>理由</th></tr>
+<tr><td>只有 3 節課、要完整走一遍</td><td>「干涉與繞射｜線上互動教材」前測 → 三節 → 後測；課中搭配 PhET 波的干涉（繁中）</td><td>台灣老師設計、全中文、有前後測與 CER，學生紀錄可下載交老師，不需帳號。</td></tr>
+<tr><td>雙狹縫的定量練習</td><td>Walter Fendt 雙狹縫（讀角度）→ Physics Classroom Young's Experiment（量測算波長，有回饋）</td><td>前者直接顯示亮暗紋角度條件，後者像真的實驗要量 3 個長度，適合當總結性評量。</td></tr>
+<tr><td>實作課（雷射）</td><td>PSU 卡片自製雙狹縫 → LIGO 頭髮寬度 → 惠文高中繞射模擬器對照</td><td>材料便宜，量完再和模擬比，討論誤差。</td></tr>
+<tr><td>段考／分科前複習</td><td>雄中 11-3 例題練習題（36 題）＋ 第 11 章歷屆試題（26 題）→ 大考中心歷屆分科物理</td><td>題目都已驗算、有模擬詳解，學生可自學。</td></tr>
+<tr><td>科學班／延伸探究</td><td>OpenLyceum 干涉儀實驗室、Dudley 薄膜模擬（白光色彩）、diffractsim（Python）</td><td>可接到 IYPT／TYPT 光學題、科展的定量分析。</td></tr>
+</table></div>
+
+<h2 id="care">四、使用注意</h2>
+<div class="note">
+<b>雷射安全：</b>課堂只用低功率雷射筆（Class 2 以下），不直視光束、不照向他人；反射面（手錶、鏡子、光碟）要注意二次反射。<br>
+<b>授權：</b>Walter Fendt 為 CC BY-NC-SA 4.0（可教學使用，不可商用）；PhET 可免費課堂使用；Physics Classroom 部分功能（Task Tracker 追蹤成績）需付費帳號，訪客可直接操作。<br>
+<b>常見迷思（備課可對照）：</b>單狹縫中央亮帶寬度是其他亮紋的 2 倍；單狹縫「暗紋」公式和雙狹縫「亮紋」公式長得一樣但意義不同；光碟彩虹是繞射（光柵）不是薄膜干涉；肥皂膜最上方變黑是因為一次反射有半波損失。<br>
+<b>連結狀態：</b>Exploratorium Science Snacks（光學小實驗）網站開啟時要做人機驗證，Claude 沒有代為通過，請老師自行開啟；Physics Classroom「Two-Point Source Interference Patterns」舊網址目前顯示 404，改列其「Light Waves and Colors」總頁。
+</div>
+
+<footer>Claude 彙整｜2026-12-21 最後檢查連結｜收錄的外部資源著作權屬原作者，本頁只提供連結與教學建議｜<a href="../">回 claude-sims 總目錄</a></footer>
+</div>
+
+<script>
+// 資源資料：type = 教案／動畫／影片／評量／實驗／GitHub／雄中；st = 對應站（1–7）；v = ok／s
+const R=[
+// ── 教案與課程模組
+{id:'sanman',type:'教案',st:[1,2,3,4,6],v:'ok',t:'干涉與繞射｜線上互動教材（光學偵探社）',u:'https://sanman931020.github.io/interference-diffraction-courseware/',src:'教師自製（GitHub Pages）',lang:'繁中',lic:'免費；素材多為 CC 授權並列出處',login:'不需帳號（學生代碼或訪客）',use:'高一 3 節課：繩波疊加 → 水波干涉 → 雙狹縫 → 單狹縫與薄膜。每節「預測→觀察→解釋→CER→修訂」，附前測與後測各 14 題、徽章與教師端，學習紀錄可下載。',tags:['繁中','前後測','CER']},
+{id:'k20',type:'教案',st:[2,3],v:'ok',t:'K20 LEARN：Wave Properties of Light（5E 教案）',u:'https://learn.k20center.ou.edu/lesson/3114',src:'K20 Center（美國奧克拉荷馬大學）',lang:'英文（兩份學習單另有西文版）',lic:'頁面標 CC BY-SA 4.0，連結指向 BY-NC-SA（未說明）',login:'免登入瀏覽',use:'高二、三 5E 流程約 190 分鐘：彈簧圈引起動機 → PhET 雙狹縫探索 → 說明 → 延伸到光電效應 → 雷射與光柵出場券（附教師參考答案）。',tags:['5E','出場券']},
+{id:'psu',type:'教案',st:[3,4],v:'ok',t:'Single-Slit and Double-Slit Diffraction（實驗教案）',u:'https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/3/19618/files/2019/02/2018-RET-Lesson-Plan_Graham_Diffraction-284g222.pdf',src:'Penn State RET 教師研習成果',lang:'英文 PDF',lic:'公開下載',login:'免登入',use:'一堂 90 分鐘：用索引卡、細銅線自製雙狹縫，雷射照牆量亮紋間距算波長；附 100 分實驗報告評分規準與各段時間分配。',tags:['實作','評分規準']},
+{id:'phetguide',type:'教案',st:[2,3,4],v:'ok',t:'PhET Wave Interference 教師指南',u:'https://phet.colorado.edu/files/teachers-guide/wave-interference-html-guide_en.pdf',src:'PhET（科羅拉多大學）',lang:'英文 PDF',lic:'免費',login:'免登入',use:'說明四個畫面的操作、建議提問，以及模擬的簡化處（例如雷射畫成點光源的圓形波、繞射圖樣用 FFT 計算），備課前看可避免學生誤解。',tags:['備課']},
+{id:'bilingual',type:'教案',st:[3,4],v:'ok',t:'高中自然雙語教學資源手冊：物理科（主題四 光的干涉與繞射）',u:'https://teachernet.moe.edu.tw/storage/files/dzZw4KBNHkVk0TKNaBzW9b26qRUoPwlJprvP7uoP.pdf',src:'教育部師資培育及藝術教育司、彰師大雙語教學研究中心',lang:'中英對照',lic:'公開下載',login:'免登入',use:'4-1 光的干涉（14 組詞彙、2 例題）、4-2 光的繞射（5 組詞彙、2 例題），含課堂英語句型，適合雙語班或科學班。',tags:['繁中','雙語']},
+{id:'thu',type:'教案',st:[3,6],v:'s',t:'東海大學普通物理 CH35 波動光學 1：干涉（網頁講義）',u:'https://physexp.thu.edu.tw/~AP/YC/GP2/HTML/CH35-YC.html',src:'東海大學應用物理系',lang:'繁中',lic:'公開網頁',login:'免登入',use:'從相干性推導雙狹縫強度分布 4I₀cos²，並談閃蝶與鈔票變色油墨；可當資優學生的延伸閱讀。',tags:['繁中','延伸閱讀']},
+{id:'nycu',type:'教案',st:[3,4,5],v:'s',t:'陽明交大物理實驗（二）實驗三：光的干涉與繞射',u:'https://physlab.ep.nycu.edu.tw/wp-content/uploads/2016/11/110II_d03-光的繞射與干涉.pdf',src:'國立陽明交通大學 物理實驗室',lang:'繁中 PDF',lic:'公開下載',login:'免登入',use:'單／雙狹縫、圓孔與光柵，用光感測器量強度分布求波長；可改寫成高中探究實作的進階版。',tags:['繁中','實作']},
+{id:'fg',type:'教案',st:[4],v:'s',t:'選修物理（上）5-3 光的繞射現象（課本節錄 PDF）',u:'https://moodle.fg.tp.edu.tw/~tfgcoocs/blog/wp-content/uploads/2015/11/%E9%AB%98%E4%B8%89%E7%89%A9%E7%90%865-3%E5%85%89%E7%9A%84%E7%B9%9E%E5%B0%84%E7%8F%BE%E8%B1%A1%E8%AA%B2%E6%9C%AC.pdf',src:'北一女中 課程網站',lang:'繁中 PDF',lic:'公開下載',login:'免登入',use:'單狹縫強度圖、紅綠藍與白光圖樣比較、兩題計算例題，可對照本校講義。',tags:['繁中']},
+{id:'xu',type:'教案',st:[5],v:'s',t:'徐國誠〈多狹縫的干涉與繞射〉（科學教育月刊）',u:'https://www.sec.ntnu.edu.tw/uploads/asset/data/62564127381784d09345bdd6/2003-260-03(19-23).pdf',src:'臺師大科教中心《科學教育月刊》260 期',lang:'繁中 PDF',lic:'公開下載',login:'免登入',use:'以 91 指考題為例，說明縫寬不夠小時近似公式失效、繞射造成主極大偏移；教師備課與資優討論用。',tags:['繁中','教師進修']},
+// ── 互動動畫
+{id:'phet',type:'動畫',st:[2,3,4],v:'ok',t:'PhET：波的干涉（Wave Interference，繁中版）',u:'https://phet.colorado.edu/sims/html/wave-interference/latest/wave-interference_zh_TW.html',src:'PhET（科羅拉多大學）',lang:'繁中介面',lic:'免費課堂使用',login:'免登入，手機平板可用',use:'四個畫面：波的介紹、干涉（兩波源）、狹縫（單／雙）、繞射（各種孔徑形狀）。水波、聲波、光波同一畫面切換，最適合做「從水波遷移到光」。',tags:['繁中','手機可用']},
+{id:'fendt2',type:'動畫',st:[3],v:'ok',t:'Walter Fendt：雙狹縫的光干涉',u:'https://www.walter-fendt.de/html5/phen/doubleslit_en.htm',src:'Walter Fendt（德國物理教師）',lang:'英文（另有多語版本）',lic:'CC BY-NC-SA 4.0',login:'免登入',use:'調波長、縫距、角度，即時列出各級亮紋與暗紋角度並可切換強度曲線；學生驗證 d sinθ = kλ 最直接。',tags:['公式驗證']},
+{id:'fendt1',type:'動畫',st:[4],v:'ok',t:'Walter Fendt：單狹縫的光繞射',u:'https://www.walter-fendt.de/html5/phen/singleslit_en.htm',src:'Walter Fendt',lang:'英文',lic:'CC BY-NC-SA 4.0',login:'免登入',use:'同上版面，可直接和雙狹縫對照「暗紋條件 b sinθ = kλ」與雙狹縫亮紋條件的差別。',tags:['公式驗證','迷思']},
+{id:'falstad',type:'動畫',st:[2,3,4],v:'ok',t:'Falstad Ripple Tank（水波槽模擬）',u:'https://www.falstad.com/ripple/',src:'Paul Falstad',lang:'英文',lic:'免費；原始碼在 GitHub',login:'免登入（需 WebGL）',use:'右上 Example 選單有單縫、雙縫、多縫、折射、都卜勒等預設，可自己畫牆和波源，3D 檢視看波峰波谷。',tags:['水波','3D']},
+{id:'ophys',type:'動畫',st:[3,5,6],v:'ok',t:'oPhysics：Light 光學模擬集',u:'https://ophysics.com/l.html',src:'Tom Walsh（oPhysics）',lang:'英文',lic:'免費',login:'免登入',use:'雙狹縫（看波峰波谷相遇點）、雙狹縫干涉圖樣、光柵雷射實驗（3D 架設）、薄膜干涉、偏振。每個都附操作說明，適合學生回家自學。',tags:['光柵','薄膜','偏振']},
+{id:'pcyoung',type:'動畫',st:[3],v:'ok',t:'Physics Classroom：Young’s Experiment',u:'https://www.physicsclassroom.com/interactive/light-waves-and-colors/youngs-experiment/launch',src:'The Physics Classroom',lang:'英文',lic:'免費操作；Task Tracker 追蹤需付費帳號',login:'訪客可用（不記錄成績）',use:'選雷射、照雙狹縫、量三個長度算波長並核對答案，官方建議當總結性評量。另有配套課堂學習單。',tags:['量測','評量']},
+{id:'pclight',type:'動畫',st:[3,6],v:'s',t:'Physics Classroom：Light Waves and Colors 互動總頁',u:'https://physicsclassroom.com/interactive/light-waves-and-colors',src:'The Physics Classroom',lang:'英文',lic:'免費操作',login:'訪客可用',use:'含 Young’s Experiment、3D 薄膜干涉（Martin Kirby 提供）、色光混合等；兩點波源干涉模擬附 Concept Checker。',tags:['薄膜']},
+{id:'hwsh',type:'動畫',st:[4,5],v:'ok',t:'多光源與多孔徑的繞射干涉模擬器',u:'https://sites.google.com/view/earthscienceworld/codelab/diffraction',src:'惠文高中 吳秉勳老師（地球科學）',lang:'繁中／英／日／韓等多語',lic:'免費',login:'免登入',use:'圓孔或長方孔、單孔或雙孔、1／2／10／30 個光源，同時看二維圖樣和強度剖面；可談望遠鏡解析度與空間相干性，白光模式看彩色條紋。',tags:['繁中','解析度','白光']},
+{id:'visuphy',type:'動畫',st:[5],v:'ok',t:'VisuPhy：Diffraction Grating Simulator',u:'https://visuphy.org/DiffractionGrating/',src:'VisuPhy（開源光學教學工具）',lang:'英文',lic:'開源（GitHub）',login:'免登入',use:'調入射角、波長、頻寬、刻線密度，反射式或穿透式光柵；點選各級可讀出繞射角與解析力。',tags:['光柵','開源']},
+{id:'logan',type:'動畫',st:[6],v:'ok',t:'Thin-Film Interference Simulation',u:'https://loganms.github.io/ThinFilmInterferenceSimulation/',src:'Logan Scheiner；原作 Andrew Duffy（波士頓大學）',lang:'英文',lic:'公開網頁',login:'免登入',use:'紅綠藍三色可選，調膜厚與三層折射率看兩道反射波疊加；頁面附 5 個引導活動（含半波損失判斷），可直接翻成學習單。',tags:['薄膜','半波損失']},
+{id:'dudley',type:'動畫',st:[6],v:'ok',t:'John M. Dudley：薄膜干涉模擬（白光色彩）',u:'https://john-m-dudley.github.io/optics-physics-simulations/',src:'John M. Dudley（法國 Université Marie et Louis Pasteur）',lang:'英文',lic:'公開網頁（單一 HTML 可下載離線用）',login:'免登入',use:'厚度漸變的肥皂膜在白光或多條雷射下的真實顏色（CIE 色彩），另附〈Interference colours in daily life〉簡報 PDF 談鴿子羽毛、閃蝶結構色。',tags:['薄膜','結構色','離線']},
+{id:'pompa',type:'動畫',st:[6],v:'ok',t:'Simulador de la iridiscencia de una pompa（肥皂泡彩虹）',u:'https://santiagogr11.github.io/pompa-iridiscencia/',src:'西班牙大學物理系學生專題',lang:'西班牙文（介面簡單）',lic:'開源（GitHub）',login:'免登入（需 WebGL）',use:'調折射率、頂端與平均膜厚、白光或單色光，看 3D 肥皂泡顏色；可當引起動機或課後自學。',tags:['薄膜','3D']},
+{id:'sundalik',type:'動畫',st:[3],v:'ok',t:'Double-Slit Simulator（含介質折射率）',u:'https://sundalik.github.io/Interference-simulator/',src:'GitHub 開源專題',lang:'英文',lic:'開源',login:'免登入',use:'可把整個裝置放進水、玻璃、鑽石，看介質中波長變短、條紋間距變小；對應「水中雙狹縫」考題。',tags:['介質','考題對應']},
+{id:'interactwave',type:'動畫',st:[4,7],v:'s',t:'Interact Wave（即時傅立葉光學波動）',u:'https://chiuhans111.github.io/interactwave/',src:'Hans Chiu（GitHub 134★）',lang:'英文',lic:'開源',login:'免登入（需 GPU／WebGL）',use:'拖曳就能即時看波的傳播與繞射。雲端瀏覽器（無 GPU）停在 Loading，請在一般電腦瀏覽器開。',tags:['WebGL']},
+{id:'ol-int',type:'動畫',st:[7],v:'ok',t:'OpenLyceum：Interferometry Lab（干涉儀實驗室）',u:'https://openlyceum.github.io/InterferometryLab/',src:'OpenLyceum（以 PhET 的 SceneryStack 製作）',lang:'英文',lic:'開源',login:'免登入',use:'邁克生、馬赫-曾德、法布立-培若三種干涉儀；可接 LIGO 重力波偵測與科學班延伸。',tags:['干涉儀','延伸']},
+{id:'ol-pol',type:'動畫',st:[7],v:'ok',t:'OpenLyceum：Light Propagation（偏振與波片）',u:'https://openlyceum.github.io/LightPropagation/',src:'OpenLyceum',lang:'英文',lic:'開源',login:'免登入',use:'Intro、Polarization、Wave Plates、Lab 四個畫面，看偏振片與波片如何改變電場振動方向。',tags:['偏振']},
+{id:'qwi',type:'動畫',st:[7],v:'ok',t:'PhET：Quantum Wave Interference（量子波干涉）',u:'https://phet.colorado.edu/sims/html/quantum-wave-interference/latest/quantum-wave-interference_all.html',src:'PhET',lang:'多語（含中文）',lic:'免費',login:'免登入',use:'Single Particles 畫面讓光子一顆一顆打到屏上累積出干涉條紋，銜接近代物理的波粒二象性。',tags:['二象性','延伸']},
+// ── 影片
+{id:'veri',type:'影片',st:[1,3],v:'s',t:'Veritasium：The Original Double Slit Experiment（約 7.5 分鐘）',u:'https://www.youtube.com/results?search_query=Veritasium+The+Original+Double+Slit+Experiment',src:'Veritasium（YouTube）',lang:'英文（可開自動字幕）',lic:'YouTube 播放',login:'免登入',use:'用陽光和卡片重做楊氏 1801 年的實驗，引起動機：「為什麼這個實驗讓大家相信光是波？」（連結為 YouTube 搜尋頁）',tags:['引起動機','史觀']},
+{id:'3b1b-holo',type:'影片',st:[5,7],v:'ok',t:'3Blue1Brown：How are holograms possible?',u:'https://www.3blue1brown.com/lessons/holograms',src:'Grant Sanderson',lang:'英文',lic:'YouTube 播放；動畫原始碼公開',login:'免登入',use:'從繞射光柵講到全像片如何記錄波前，適合光柵之後的延伸。',tags:['光柵','延伸']},
+{id:'3b1b-pole',type:'影片',st:[7],v:'ok',t:'3Blue1Brown：The barber pole effect（偏振光穿過糖水）',u:'https://www.3blue1brown.com/lessons/barber-pole-1',src:'Grant Sanderson',lang:'英文',lic:'YouTube 播放',login:'免登入',use:'偏振光穿過糖水出現斜向彩色條紋，系列下一集講光的來源；適合科學班延伸。',tags:['偏振','延伸']},
+// ── 評量
+{id:'mh',type:'評量',st:[3,4,5,6],v:'ok',t:'Giambattista《Physics》第 25 章 選擇題線上測驗（10 題）',u:'https://highered.mheducation.com/sites/0073512141/student_view0/chapter25/multiple_choice_quiz.html',src:'McGraw-Hill 教科書網站',lang:'英文',lic:'公開練習',login:'免登入，送出即評分',use:'雙狹縫角度、第三暗紋位置、空氣楔 42 條暗紋、單狹縫求波長、光柵刻線數與重疊級數，計算題偏多，適合程度好的班級。',tags:['自動評分']},
+{id:'ostax3',type:'評量',st:[3,6],v:'s',t:'OpenStax University Physics Vol.3 第 3 章（干涉）觀念題與習題',u:'https://openstax.org/books/university-physics-volume-3/pages/3-conceptual-questions',src:'OpenStax（萊斯大學）',lang:'英文',lic:'CC BY 4.0',login:'免登入',use:'「兩個車頭燈能否干涉」「水中做雙狹縫」等觀念題；奇數題答案在章末 Answer Key，可改編成中文題。',tags:['觀念題','可改編']},
+{id:'ostax4',type:'評量',st:[4,5],v:'s',t:'OpenStax University Physics Vol.3 第 4 章（繞射）觀念題與習題',u:'https://openstax.org/books/university-physics-volume-3/pages/4-conceptual-questions',src:'OpenStax',lang:'英文',lic:'CC BY 4.0',login:'免登入',use:'「縫寬變小圖樣如何變」「整套裝置放進水中」「對講機與手電筒」等觀念題，另有單雙狹縫合成圖樣的計算。',tags:['觀念題','可改編']},
+{id:'ceec',type:'評量',st:[3,4,5,6],v:'ok',t:'大考中心：分科測驗（110 前指考）歷年試題',u:'https://www.ceec.edu.tw/xmfile?xsmsid=0J052427633128416650',src:'大學入學考試中心',lang:'繁中',lic:'公開下載',login:'免登入',use:'選「物理」篩選，下載試題、選擇題答案與非選評分原則（91–115 年）。',tags:['繁中','歷屆']},
+{id:'adl',type:'評量',st:[3,4],v:'ok',t:'教育部因材網',u:'https://adl.edu.tw/HomePage/home/',src:'教育部',lang:'繁中',lic:'免費',login:'需教育雲帳號',use:'普高物理有教學影片、診斷試題與動態評量，可派送任務並看學生作答紀錄（需登入後搜尋「干涉」「繞射」節點）。',tags:['繁中','派題']},
+// ── 實驗與探究
+{id:'ligo',type:'實驗',st:[7],v:'s',t:'LIGO Classroom Activities（自製邁克生干涉儀等）',u:'https://ligo.caltech.edu/page/classroom-activities',src:'LIGO（加州理工）',lang:'英文',lic:'公開',login:'免登入',use:'用膠水或磁鐵自製邁克生干涉儀、簡易分光鏡；可配合干涉儀模擬一起上。',tags:['干涉儀','自製']},
+{id:'ligohair',type:'實驗',st:[4],v:'s',t:'LIGO：What is the width of a hair?（頭髮寬度）',u:'https://ligo.caltech.edu/LA/system/media_files/binaries/278/original/Width_of_a_hair.pdf',src:'LIGO 教育推廣',lang:'英文 PDF',lic:'公開',login:'免登入',use:'雷射照一根頭髮，量繞射暗點間距算頭髮直徑（巴比涅原理）；一頁學習單，附「頭髮尺」量法。',tags:['實作','低成本']},
+{id:'ligolight',type:'實驗',st:[3,5,6],v:'s',t:'LIGO LA-STEM：Light Interference 活動集',u:'https://ligo.caltech.edu/LA/page/lastem-ligo-2024',src:'LIGO',lang:'英文',lic:'公開',login:'免登入',use:'雷射斑點、光柵與光譜、頭髮繞射、肥皂膜薄膜干涉、聲波干涉，依主題列出，附對應美國課綱。',tags:['活動集']},
+{id:'expl',type:'實驗',st:[3,4,6,7],v:'s',t:'Exploratorium Science Snacks：Light（光學小實驗）',u:'https://www.exploratorium.edu/snacks/subject/light',src:'舊金山探索館',lang:'英文',lic:'公開',login:'開啟時需人機驗證',use:'40 多個低成本光學小實驗（偏振、繞射、針孔等），每個附材料、步驟與原理。',tags:['低成本']},
+// ── GitHub 開源（自架、改作、程式分析）
+{id:'diffractsim',type:'GitHub',st:[4,5],v:'ok',t:'rafael-fuente/diffractsim（Python 繞射模擬，1.1k★）',u:'https://github.com/rafael-fuente/diffractsim',src:'GitHub',lang:'Python',lic:'見 LICENSE',login:'pip install diffractsim',use:'任意孔徑形狀、多色光（CIE 色彩）、透鏡與全像；科學班可用來做科展或 IYPT 光學題的數值對照。',tags:['Python','科學班']},
+{id:'torchoptics',type:'GitHub',st:[7],v:'s',t:'MatthewFilipovich/torchoptics（PyTorch 波動光學）',u:'https://github.com/MatthewFilipovich/torchoptics',src:'GitHub（187★）',lang:'Python',lic:'MIT',login:'pip 安裝',use:'可微分的波動光學模擬庫；適合大學程度或有程式底子的學生延伸。',tags:['Python','大學']},
+{id:'lightpipes',type:'GitHub',st:[3,4],v:'s',t:'yanshengyuan/Optical_Simulations-LightPipes_demos',u:'https://github.com/yanshengyuan/Optical_Simulations-LightPipes_demos',src:'GitHub',lang:'Python',lic:'MIT',login:'—',use:'以 LightPipes 套件做雙狹縫、繞射的範例腳本，可改寫成課堂 Colab。',tags:['Python']},
+{id:'jupyter',type:'GitHub',st:[3,4,6],v:'s',t:'jupyterphysics/WaveOptics（Jupyter 筆記本）',u:'https://github.com/jupyterphysics/WaveOptics',src:'荷蘭大學物理系「Optica」課程',lang:'Python 筆記本',lic:'MIT',login:'—',use:'大學光學課的互動筆記本，可挑干涉、繞射幾本改成中文給科學班。',tags:['Jupyter']},
+{id:'maurer',type:'GitHub',st:[3,4],v:'s',t:'lnmaurer/Interference-Diffraction-Worksheet',u:'https://github.com/lnmaurer/Interference-Diffraction-Worksheet',src:'Leon Maurer（論文 arXiv:1208.1027 的配套）',lang:'英文',lic:'見 repo',login:'—',use:'以 FDTD 電磁模擬為核心的干涉繞射學習單，示範「用模擬推論」的教學設計。',tags:['學習單']},
+{id:'ove',type:'GitHub',st:[3,4],v:'s',t:'LiuBiao-CN/ove-teaching（光學虛擬實驗教學平台）',u:'https://github.com/LiuBiao-CN/ove-teaching',src:'GitHub',lang:'簡中，Matlab GUI（Windows）',lic:'AGPL-3.0',login:'需下載安裝',use:'楊氏雙縫、雙孔、孔與縫的干涉等虛擬實驗；需在 Windows 執行。',tags:['簡中']},
+{id:'stand',type:'GitHub',st:[3,4],v:'s',t:'fengphy73/laser-slit-stand（雷射與狹縫架 3D 列印設計器）',u:'https://github.com/fengphy73/laser-slit-stand',src:'GitHub',lang:'繁中',lic:'見 repo',login:'—',use:'單狹縫／雙狹縫實驗用的 3D 列印雷射架，靜態網頁可調尺寸；學校實驗器材不足時可自印。',tags:['繁中','3D列印']},
+// ── 雄中自製（claude-sims）
+{id:'k113',type:'雄中',st:[4],v:'ok',t:'11-3 光的繞射：例題 1–3、練習題 1–33 互動詳解',u:'../diffraction-11-3-claude/',src:'claude-sims（Claude 製作）',lang:'繁中',lic:'MIT',login:'免登入',use:'36 題全部驗算，題目先顯示、詳解與模擬按鈕展開：半波帶、相位向量、白光、介質中與斜向入射。',tags:['繁中','講義對應']},
+{id:'k11exam',type:'雄中',st:[3,4,5],v:'ok',t:'第 11 章物理光學歷屆試題 1–26 互動詳解',u:'../wave-optics-exam-11-claude/',src:'claude-sims（Claude 製作）',lang:'繁中',lic:'MIT',login:'免登入',use:'78 聯考～109 指考：單雙狹縫、光碟凹點、閃光攝影、氫燈光譜、微粒說與波動說，每題有模擬。',tags:['繁中','歷屆']},
+{id:'cdline',type:'雄中',st:[5],v:'ok',t:'光碟彩線模擬（科展作品）',u:'../cd-color-line/',src:'claude-sims（Claude 製作）',lang:'繁中',lic:'MIT',login:'免登入',use:'三維光柵方程式模擬點光源照 CD／DVD 的彩色直線，對照學生實測 20 組顏色數據。',tags:['繁中','光柵','科展']},
+{id:'phaioptics',type:'雄中',st:[3,4],v:'s',t:'addielu-phy/phai-optics-sim（PhAI 光學模擬）',u:'https://github.com/addielu-phy/phai-optics-sim',src:'addielu-phy GitHub',lang:'繁中',lic:'見 repo',login:'—',use:'PhAI 共備社群的光學模擬原始碼。',tags:['繁中','PhAI']}
+];
+const ST=[
+ {n:1,t:'光是波嗎？',q:'牛頓的微粒說和惠更斯的波動說，要靠什麼證據分出勝負？先讓學生看到「光繞過障礙物」與「亮暗條紋」。',
+  look:['veri','sanman'],sim:['phet'],plan:['sanman','k20'],test:['sanman'],tip:'<b>開場建議：</b>先做「干涉與繞射｜線上互動教材」的前測（25～30 分），診斷學生是否以為光只走直線；播 Veritasium 楊氏原始實驗當問題情境。'},
+ {n:2,t:'波的疊加與水波干涉',q:'兩個波源的波峰遇波峰、波峰遇波谷會怎樣？腹線與節線的位置由什麼決定？',
+  look:['falstad'],sim:['phet','falstad'],plan:['sanman','k20','phetguide'],test:['pclight'],tip:'<b>關鍵：</b>先在水波建立「路程差 = 整數倍波長 → 加強」，第 3 站再遷移到光。PhET「干涉」畫面可放偵測器量兩點振幅。'},
+ {n:3,t:'雙狹縫干涉',q:'亮紋間距 Δy = Lλ/d 從哪來？換顏色、換縫距、放進水中條紋怎麼變？',
+  look:['veri'],sim:['phet','fendt2','ophys','sundalik','pcyoung'],plan:['psu','k20','bilingual','nycu','thu'],test:['pcyoung','mh','ostax3','k11exam','ceec'],tip:'<b>動手：</b>PSU 教案用索引卡＋細銅線自製雙狹縫，量完再到 Physics Classroom Young’s Experiment 做一次「模擬量測」當評量。'},
+ {n:4,t:'單狹縫繞射與解析度',q:'為什麼中央亮帶是其他亮紋的兩倍寬？為什麼望遠鏡口徑越大看得越清楚？',
+  look:['ligohair'],sim:['fendt1','phet','hwsh','interactwave'],plan:['psu','fg','bilingual','nycu'],test:['k113','ostax4','mh','adl'],tip:'<b>迷思提醒：</b>單狹縫暗紋 b sinθ = kλ 與雙狹縫亮紋同形不同義。用 Fendt 單、雙狹縫兩頁並排比較；惠文高中模擬器的圓孔模式可接解析度與望遠鏡。'},
+ {n:5,t:'多狹縫與光柵',q:'狹縫數變多，亮紋為什麼變細變亮？光碟上的彩虹是怎麼來的？',
+  look:['cdline','3b1b-holo'],sim:['visuphy','ophys','hwsh'],plan:['xu','nycu'],test:['mh','ostax4','k11exam'],tip:'<b>生活連結：</b>光碟彩虹是光柵繞射（不是薄膜干涉）；oPhysics 光柵雷射實驗有 3D 架設，可在模擬中量點距算刻線密度。'},
+ {n:6,t:'薄膜干涉與結構色',q:'肥皂泡、油膜、蝴蝶翅膀的顏色從哪裡來？什麼情況會有半波損失？',
+  look:['dudley','pompa'],sim:['logan','dudley','ophys','pclight'],plan:['sanman','thu'],test:['mh','ostax3'],tip:'<b>引導：</b>Logan 模擬頁附 5 個引導活動（含半波損失判斷），可直接翻成學習單；Dudley 的白光模擬可看到膜很薄處反射變暗，對應一次反射的半波損失。'},
+ {n:7,t:'延伸：干涉儀、偏振、光的二象性',q:'LIGO 怎麼用干涉量到比質子還小的長度變化？一顆一顆的光子也會干涉嗎？',
+  look:['3b1b-pole','3b1b-holo'],sim:['ol-int','ol-pol','qwi'],plan:['ligo','ligolight'],test:['ostax3'],tip:'<b>科學班／IYPT：</b>diffractsim、torchoptics 可做數值對照；OpenLyceum 干涉儀實驗室接重力波偵測，PhET 量子波干涉接近代物理。'}
+];
+const byId=Object.fromEntries(R.map(r=>[r.id,r]));
+const li=id=>{const r=byId[id];if(!r)return'';return `<li><a href="${r.u}" target="_blank" rel="noopener">${r.t}</a>${r.v==='ok'?' <span class="v-ok" title="已開啟驗證">✔</span>':' <span class="v-s" title="搜尋確認">◎</span>'}</li>`};
+document.getElementById('stations').innerHTML=ST.map(s=>`<section class="station" id="s${s.n}">
+<h3>第 ${s.n} 站｜${s.t}</h3><p class="q">核心問題：${s.q}</p>
+<div class="cols">
+<div class="col"><h4>① 先看現象</h4><ul>${s.look.map(li).join('')}</ul></div>
+<div class="col"><h4>② 動畫模擬</h4><ul>${s.sim.map(li).join('')}</ul></div>
+<div class="col"><h4>③ 教案／實驗</h4><ul>${s.plan.map(li).join('')}</ul></div>
+<div class="col"><h4>④ 線上評量</h4><ul>${s.test.map(li).join('')}</ul></div>
+</div><p class="tip">${s.tip}</p></section>`).join('');
+const TYPES=['全部','教案','動畫','影片','評量','實驗','GitHub','雄中'];
+let cur='全部';
+const F=document.getElementById('filters');
+F.innerHTML=TYPES.map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===cur}">${t==='雄中'?'雄中自製':t}${t==='全部'?'':'（'+R.filter(r=>r.type===t).length+'）'}</button>`).join('');
+F.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.t;F.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()});
+const Q=document.getElementById('q');Q.addEventListener('input',draw);
+function draw(){const q=Q.value.trim().toLowerCase();
+ const list=R.filter(r=>(cur==='全部'||r.type===cur)&&(!q||[r.t,r.src,r.lang,r.lic,r.login,r.use,r.tags.join(' '),ST.filter(s=>r.st.includes(s.n)).map(s=>s.t).join(' ')].join(' ').toLowerCase().includes(q)));
+ document.getElementById('count').textContent=`顯示 ${list.length} ／ ${R.length} 筆`;
+ document.getElementById('grid').innerHTML=list.map(r=>`<article class="res">
+ <div class="top"><span class="type t-${r.type}">${r.type==='雄中'?'雄中自製':r.type}</span>${r.st.map(n=>`<span class="tag">第${n}站</span>`).join('')}${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+ <a class="t" href="${r.u}" target="_blank" rel="noopener">${r.t}</a>
+ <div class="meta">${r.src}｜${r.lang}｜${r.lic}｜${r.login}｜${r.v==='ok'?'<span class="v-ok">✔ 已開啟</span>':'<span class="v-s">◎ 搜尋確認</span>'}</div>
+ <div class="use">${r.use}</div></article>`).join('')}
+draw();
+</script>
+</body>
+</html>
