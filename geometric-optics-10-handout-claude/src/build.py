@@ -49,7 +49,7 @@ for i,p in enumerate(d,1):
                 o.append(f'<canvas class="fig" data-f="{k}" data-w="{w}" data-h="{hh}"{ex} style="left:{pc(b[0]/W)};top:{pc((b[1]-y0)/h)};width:{pc(w/W)};height:{pc(hh/h)}"></canvas>')
         for s in sol:
             if y0<=s['btn'][1]<y1:
-                o.append(f'<button class="show" type="button" data-id="{s["id"]}" aria-expanded="false" aria-controls="sol-{s["id"]}" aria-label="{esc(re.sub(r"[　 ].*","",s["title"]))} 顯示詳解" style="left:{pc(s["btn"][0]/W)};top:{pc((s["btn"][1]-y0)/h)}">顯示詳解</button>')
+                o.append(f'<button class="show" type="button" data-id="{s["id"]}" aria-expanded="false" aria-controls="sol-{s["id"]}" aria-label="{esc(s["title"])} 顯示詳解" style="left:{pc(s["btn"][0]/W)};top:{pc((s["btn"][1]-y0)/h)}">顯示詳解</button>')
         o.append('</div>'); out.append(''.join(o))
         if a<len(sol):
             s=sol[a]; sm=''
@@ -66,7 +66,7 @@ page=f'''<!DOCTYPE html>
 <meta name="claude:search" content="高中選修物理第十章幾何光學的動態講義，版面與張峻輔老師原講義相同，共 43 頁。講義中的圖改成可放大操作的動畫，包含折射、全反射、色散、虹與霓、薄透鏡成像。34 題範例、例題與類題附可展開的詳解與互動模擬。">
 <meta name="description" content="第十章幾何光學動態講義：版面與原講義相同，圖都會動，34 題例題與類題附可展開的詳解與模擬。Claude 製作。">
 <style>/*KATEX_CSS*/</style>
-<link rel="stylesheet" href="css/style.css"></head><body>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%238f1022%22/%3E%3C/svg%3E"><link rel="stylesheet" href="css/style.css"></head><body>
 <div class="top"><b>動態講義｜Claude 製作</b>　原講義：張峻輔老師《第十章 幾何光學》（111）。圖點一下可放大操作；例題按「顯示詳解」看解說與模擬。</div>
 <main class="book">
 {chr(10).join(out)}
