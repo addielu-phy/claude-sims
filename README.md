@@ -7,6 +7,7 @@
 | 模擬 | 主題 | 線上版 |
 |---|---|---|
 | [pulley-4-2](pulley-4-2/) | 第 4 章 §4-2 牛頓第二運動定律：講義練習題中全部 9 題滑輪題互動解說（每題一頁：兩斜面交換、阿特午機落地、車上靜止、桌面＋動滑輪、上拉動滑輪、兩桌之間的動滑輪、天平上的滑輪、雙層滑輪、電梯中的阿特午機），附引導提示與詳細解說 | <https://addielu-phy.github.io/claude-sims/pulley-4-2/> |
+| [geometric-optics-10-handout-claude](geometric-optics-10-handout-claude/) | 第 10 章 幾何光學動態講義（張峻輔老師講義，43 頁）：版面與原講義相同，101 張圖全部改成可放大操作的動畫（折射、視深、全反射、色散、虹與霓、薄透鏡成像），34 題範例、例題與類題以按鈕展開詳解與互動模擬 | <https://addielu-phy.github.io/claude-sims/geometric-optics-10-handout-claude/> |
 | [efield-12-2](efield-12-2/) | 第 12 章 §12-2 電場與電力線：例題 1–5 互動解說（每題一頁：兩點電荷疊加、帶電圓環、金屬球與同心球殼、平行板加速＋帶電單擺、感應電荷與靜電屏蔽），附引導提示、詳細解說與類題 | <https://addielu-phy.github.io/claude-sims/efield-12-2/> |
 | [potential-12-3-claude](potential-12-3-claude/) | 第 12 章 §12-3 電位能、電位與電位差：例題 1–8 與 9 個類題互動解說（同一頁；外力作功與路徑、同性電荷互斥、帶電圓環的位能谷與位能山、金屬球孔道、電荷的圓與橢圓軌道、散射與曲率半徑、電場為零與電位為零、同心球殼電位、電子束偏向、導線連接的電荷分配），題目先顯示、詳解以按鈕展開 | <https://addielu-phy.github.io/claude-sims/potential-12-3-claude/> |
 | [current-13-1-claude](current-13-1-claude/) | 第 13 章 §13-1 電動勢與電流：例題 1–4 互動解說（同一頁；導線漂移速度、放電管正負電荷反向的電流、I–t 圖面積求電量、氫原子環形電流、α 粒子束電流），題目先顯示、詳解以按鈕展開 | <https://addielu-phy.github.io/claude-sims/current-13-1-claude/> |
