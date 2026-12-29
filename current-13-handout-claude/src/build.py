@@ -44,8 +44,8 @@ for i,p in enumerate(DOC,1):
                 assert m[3]<=y1+3,(s['id'],m,y1)
                 o.append(f'<div class="mask" data-m="{s["id"]}" style="left:{pc(m[0]/W)};top:{pc((m[1]-y0)/h)};width:{pc((m[2]-m[0])/W)};height:{pc((min(m[3],y1)-m[1])/h)}"></div>')
         for k,b in figs:
-            if y0<=b[1]<y1:
-                assert b[3]<=y1+.6,(k,b,y1)
+            if b[1]<y1-.6 and b[3]>y0+.6:  # 跨過切線的圖兩段都放，由 band 的 overflow 裁切
+                if b[3]>y1+.6: print('圖跨過切線：',k,b,y1)
                 w,hh=b[2]-b[0],b[3]-b[1]; ex=f' data-ex="{exf[k]}"' if k in exf else ''
                 o.append(f'<canvas class="fig" data-f="{k}" data-w="{w}" data-h="{hh}"{ex} style="left:{pc(b[0]/W)};top:{pc((b[1]-y0)/h)};width:{pc(w/W)};height:{pc(hh/h)}"></canvas>')
         for s in sol:
